@@ -1,0 +1,152 @@
+import Link from "next/link";
+import { requireAdmin } from "@/lib/auth";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { PRODUCTS, money, type ProductId } from "@/lib/products";
+import { grantAccess, revokeAccess, setRole, deleteLesson } from "./actions";
+import { LessonForm, type LessonRow } from "./LessonForm";
+
+export const metadata = { title: "Admin · Chainsawsforguns" };
+
+type P = { id: string; email: string; full_name: string | null; role: string; created_at: string; agreed_disclaimer_at: string | null };
+type Hat = { stage: "tried" | "email"; email: string | null; style: string; color: string; band: string; size: string; qty: number; created_at: string };
+const NAMES: Record<string, string> = { cattleman: "Cattleman", gambler: "Gambler", pinch: "Pinch front", openroad: "Open road", silverbelly: "Silverbelly", black: "Black", chocolate: "Chocolate", sand: "Sand", granite: "Granite", ribbon: "Plain ribbon", leather: "Leather", rope: "Climbing rope" };
+function tally(rows: Hat[], key: "style" | "color" | "band" | "size") {
+  const m = new Map<string, number>();
+  rows.forEach((r) => m.set(r[key], (m.get(r[key]) ?? 0) + r.qty));
+  return [...m.entries()].sort((a, b) => b[1] - a[1]);
+}
+
+type Buy = { user_id: string; product_id: ProductId; amount_cents: number; source: string; revoked_at: string | null; created_at: string };
+
+export default async function Admin({ searchParams }: PageProps<"/admin">) {
+  const me = await requireAdmin();
+  const q = String((await searchParams).q ?? "").toLowerCase().trim();
+  const db = createAdminClient();
+  const [{ data: people }, { data: buys }, { data: lessons }, { data: hatRows }] = await Promise.all([
+    db.from("profiles").select("id,email,full_name,role,created_at,agreed_disclaimer_at").order("created_at", { ascending: false }),
+    db.from("purchases").select("user_id,product_id,amount_cents,source,revoked_at,created_at"),
+    db.from("lessons").select("id,product_id,module,position,title,description,video_path").order("product_id").order("position").order("id"),
+    db.from("hat_interest").select("stage,email,style,color,band,size,qty,created_at").order("created_at", { ascending: false }).limit(5000),
+  ]);
+  const hatAll = (hatRows ?? []) as Hat[];
+  const tries = hatAll.filter((h) => h.stage === "tried");
+  const hats = hatAll.filter((h) => h.stage === "email");
+  const hatPeople = new Set(hats.map((h) => h.email)).size;
+  const triedHats = tries.reduce((a, h) => a + h.qty, 0);
+  const all = (people ?? []) as P[];
+  const sales = (buys ?? []) as Buy[];
+  const active = sales.filter((b) => !b.revoked_at);
+  const ownsBy = (uid: string) => new Set(active.filter((b) => b.user_id === uid).map((b) => b.product_id));
+  const revenue = sales.filter((b) => b.source === "stripe").reduce((a, b) => a + b.amount_cents, 0);
+  const shown = q ? all.filter((p) => p.email.toLowerCase().includes(q) || (p.full_name ?? "").toLowerCase().includes(q)) : all;
+  const day = (s: string) => new Date(s).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+
+  return (
+    <main className="page">
+      <div className="row" style={{ justifyContent: "space-between" }}>
+        <h1>Admin</h1>
+        <div className="row"><Link className="btn ghost small" href="/dashboard">Student view</Link>
+          <form action="/auth/signout" method="post"><button className="btn ghost small">Log out</button></form></div>
+      </div>
+
+      <div className="stats">
+        <div className="stat"><b>{all.length}</b>accounts</div>
+        <div className="stat"><b>{active.filter((b) => b.product_id === "course").length}</b>own the course</div>
+        <div className="stat"><b>{active.filter((b) => b.product_id === "guide").length}</b>own the guide</div>
+        <div className="stat"><b>{money(revenue)}</b>sales through Stripe</div>
+      </div>
+
+      <h2>Students</h2>
+      <form className="row" style={{ margin: "0 0 12px" }}>
+        <input type="text" name="q" defaultValue={q} placeholder="Search name or email" aria-label="Search students" style={{ maxWidth: 320 }} />
+        <button className="btn small">Search</button>
+      </form>
+      <div className="scroll">
+        <table>
+          <thead><tr><th>Student</th><th>Joined</th><th>Owns</th><th>Give or remove access</th></tr></thead>
+          <tbody>
+            {shown.map((p) => {
+              const owns = ownsBy(p.id);
+              return (
+                <tr key={p.id}>
+                  <td><b>{p.full_name || "No name"}</b>{p.role === "admin" && <> <span className="tag admin">admin</span></>}<br /><span className="muted">{p.email}</span>
+                    {!p.agreed_disclaimer_at && <><br /><span className="muted" style={{ fontSize: 13 }}>Hasn&apos;t agreed to disclaimer</span></>}</td>
+                  <td style={{ whiteSpace: "nowrap" }}>{day(p.created_at)}</td>
+                  <td>{owns.size ? [...owns].map((o) => <span key={o} className="tag">{o === "course" ? "Course" : "Guide"}</span>) : <span className="muted">Nothing yet</span>}</td>
+                  <td>
+                    <div className="row">
+                      {(Object.keys(PRODUCTS) as ProductId[]).map((pid) => (
+                        <form key={pid} action={owns.has(pid) ? revokeAccess : grantAccess}>
+                          <input type="hidden" name="user_id" value={p.id} /><input type="hidden" name="product_id" value={pid} />
+                          <button className="btn ghost small">{owns.has(pid) ? "Remove" : "Give"} {pid === "course" ? "course" : "guide"}</button>
+                        </form>
+                      ))}
+                      {p.id !== me.id && (
+                        <form action={setRole}>
+                          <input type="hidden" name="user_id" value={p.id} /><input type="hidden" name="role" value={p.role === "admin" ? "student" : "admin"} />
+                          <button className="btn ghost small">{p.role === "admin" ? "Remove admin" : "Make admin"}</button>
+                        </form>
+                      )}
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+            {!shown.length && <tr><td colSpan={4} className="muted">No students {q ? "match that search" : "yet"}.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 style={{ marginTop: 40 }}>Cowboy hat interest</h2>
+      <p className="muted">Demand test: hats show as buyable, &quot;Buy now&quot; says out of stock, and nobody is charged.</p>
+      <div className="stats">
+        <div className="stat"><b>{tries.length}</b>tapped Buy now</div>
+        <div className="stat"><b>{triedHats}</b>hats they tried to buy</div>
+        <div className="stat"><b>{hatPeople}</b>left an email</div>
+        <div className="stat"><b>{tries.length ? Math.round((hatPeople / tries.length) * 100) : 0}%</b>of tries left an email</div>
+      </div>
+      {tries.length ? (
+        <>
+          <div className="grid" style={{ margin: "12px 0 20px" }}>
+            {(["style", "color", "band", "size"] as const).map((k) => {
+              const rows = tally(tries, k);
+              const top = rows[0]?.[1] ?? 1;
+              return (
+                <div key={k} className="panel">
+                  <h3>Tries by {k}</h3>
+                  {rows.map(([v, n]) => (
+                    <div key={v} style={{ margin: "6px 0" }}>
+                      <div className="row" style={{ justifyContent: "space-between" }}><span>{NAMES[v] ?? v}</span><b>{n}</b></div>
+                      <div style={{ height: 8, borderRadius: 4, background: "var(--green2)" }}><div style={{ width: `${(n / top) * 100}%`, height: 8, borderRadius: 4, background: "var(--orange)" }} /></div>
+                    </div>
+                  ))}
+                </div>
+              );
+            })}
+          </div>
+          <details>
+            <summary>Emails to contact when hats are ready ({hats.length})</summary>
+            <div className="scroll"><table>
+              <thead><tr><th>Email</th><th>Hat</th><th>Size</th><th>How many</th><th>When</th></tr></thead>
+              <tbody>{hats.slice(0, 500).map((h, i) => (
+                <tr key={i}><td>{h.email}</td><td>{NAMES[h.color]} {NAMES[h.style]}, {NAMES[h.band]?.toLowerCase()} band</td><td style={{ whiteSpace: "nowrap" }}>{h.size}</td><td>{h.qty}</td><td style={{ whiteSpace: "nowrap" }}>{day(h.created_at)}</td></tr>
+              ))}</tbody>
+            </table></div>
+          </details>
+        </>
+      ) : <p className="muted">Nobody has tapped Buy now yet.</p>}
+
+      <h2 style={{ marginTop: 40 }}>Lessons</h2>
+      <p className="muted">Students only see lessons for what they own. Videos stay private and play through short-lived links.</p>
+      {((lessons ?? []) as LessonRow[]).map((l) => (
+        <details key={l.id} style={{ borderBottom: "1px solid var(--line)", padding: "10px 0" }}>
+          <summary><b>{l.product_id === "course" ? "Course" : "Guide"} · {l.module}</b> · {l.title} {l.video_path ? "" : <span className="tag">no video</span>}</summary>
+          <div style={{ marginTop: 12 }}><LessonForm lesson={l} /></div>
+          <form action={deleteLesson} style={{ marginTop: 8 }}><input type="hidden" name="id" value={l.id} /><button className="btn ghost small">Delete lesson</button></form>
+        </details>
+      ))}
+      <h3 style={{ marginTop: 24 }}>Add a lesson</h3>
+      <LessonForm />
+    </main>
+  );
+}

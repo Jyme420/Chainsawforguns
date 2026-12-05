@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chainsawsforguns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a working tree man's straight talk, loud but honest
+   IDEA a crew truck door and a climber's gear tag: forest green paint, hi-vis orange, stencil-tall lettering
+   PICTURE the viral video in a tall phone frame beside the headline; on the hat page, the chosen hat drawn large and live
+   COLOUR forest green ground, white, safety orange accent, bark brown support
+   TYPE Big Shoulders Display (tall truck lettering) + Archivo
+   LAYOUT pitch left, vertical video right on a laptop; phone stacks headline, video, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1712);--ink:light-dark(#14201a,#eef3ef);--soft:light-dark(#4b5a52,#a9b8ae);--green:#14452f;--green2:light-dark(#e8f1ec,#14261d);--orange:#ff6a13;--bark:#5b3a24;--line:light-dark(#d6e0da,#24392e);--card:light-dark(#f4f7f5,#122019)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,76px);font-weight:900}
+h2{font-size:clamp(32px,4.4vw,50px);font-weight:800}
+h3{font-size:24px;font-weight:800}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;border:2px solid transparent;font:700 16px Archivo,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.go{background:var(--orange);color:#1a0d04}
+.go:hover{background:#ff7f35}
+.ghost{background:transparent;color:inherit;border-color:currentColor}
+.ghost:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+nav{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px)}
+.logo{font:900 26px "Big Shoulders Display",Impact,sans-serif;margin-right:auto;background:none;border:0;color:#fff;cursor:pointer;padding:0}
+.logo b{color:var(--orange)}
+nav .tab{background:none;border:0;color:#fff;font:500 16px Archivo,sans-serif;min-height:44px;padding:0 10px;cursor:pointer;border-bottom:3px solid transparent}
+nav .tab[aria-current=page]{border-bottom-color:var(--orange)}
+.cartbtn{background:#fff;color:var(--green);border:0;border-radius:20px;min-height:40px;padding:0 14px;font:700 15px Archivo,sans-serif;cursor:pointer}
+.hero{background:var(--green);color:#fff;padding-top:clamp(24px,4vw,56px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px 56px;align-items:center}
+.pitch p{color:#d3e4d9;font-size:18px;margin:20px 0 0}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:12px 28px;padding:20px 0 0;margin:20px 0 0;border-top:1px solid #2f6a4e;color:#d3e4d9}
+.facts b{display:block;font:900 40px/1 "Big Shoulders Display",sans-serif;color:var(--orange)}
+.video{justify-self:center;width:min(100%,420px);aspect-ratio:9/16;max-height:82svh;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 5px var(--orange)}
+.video video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:24px 0 8px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+.card h3{margin-bottom:6px}
+.card p{color:var(--soft);margin:0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:start}
+.mods{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.mods li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.mods .n{font:800 28px "Big Shoulders Display",sans-serif;color:var(--orange);width:1.4em}
+.mods b{display:block;font-size:17px}
+.mods span{color:var(--soft);font-size:15px}
+.mods em{font-style:normal;color:var(--soft);font-size:14px;white-space:nowrap}
+.price{background:var(--green);color:#fff;border-radius:10px;padding:28px;position:sticky;top:84px}
+.price .amt{font:900 clamp(56px,8vw,84px)/1 "Big Shoulders Display",sans-serif;margin:8px 0}
+.price ul{padding-left:20px;margin:12px 0 20px}
+.price li{margin-bottom:4px}
+.price form{display:flex;flex-wrap:wrap;gap:8px}
+.price input{flex:1 1 200px;min-height:48px;font:16px Archivo,sans-serif;border-radius:6px;border:2px solid #fff;padding:0 12px}
+.note{font-size:14px;color:var(--soft)}
+.price .note{color:#cfe0d5;margin-top:10px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#d3e4d9;width:100%;margin-top:6px}
+.agree input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px}
+.agree a{color:#fff}
+.legal{max-width:820px}
+.legal h3{margin:28px 0 8px}
+.legal li{margin-bottom:6px}
+footer a{color:#fff}
+.guide{border-top:1px solid #2f6a4e;margin-top:22px;padding-top:20px}
+.guide .gamt{font:900 48px/1 "Big Shoulders Display",sans-serif;color:var(--orange);margin:6px 0 10px}
+.guide p{color:#d3e4d9}
+.safety{background:var(--bark);color:#fff}
+.safety p{color:#f1e6dc}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:700;cursor:pointer;font-size:17px;min-height:28px}
+details p{margin:10px 0 0;color:var(--soft)}
+footer{background:var(--green);color:#d3e4d9;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+[hidden]{display:none!important}
+/* hat shop */
+.intro{color:var(--soft);margin:0 0 22px;max-width:60ch}
+.shop{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.stage{background:radial-gradient(120% 80% at 50% 20%,#1d5a3e,var(--green) 70%);border-radius:18px;color:#f4efe4;padding:22px 22px 18px;position:sticky;top:86px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;aspect-ratio:400/280}
+.stage .meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px}
+.stage .nm{font:800 clamp(30px,3.4vw,40px)/1.1 "Big Shoulders Display",Impact,sans-serif}
+.stage .pr{font-size:clamp(26px,3vw,34px);font-weight:700;white-space:nowrap}
+.stage p{margin:6px 0 0;color:#d6dccf;max-width:52ch}
+.snote{font-size:13px;color:#b9c7b4;margin-top:12px}
+#hat{transform-origin:50% 90%}
+#hat.drop{animation:drop .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes drop{from{transform:translateY(-14px) rotate(-2deg)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){#hat.drop{animation:none}}
+.ticket{display:grid;gap:22px}
+fieldset{border:0;padding:0;margin:0}
+legend,.lab{font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between;width:100%;gap:12px}
+legend span,.lab span{font-weight:400;color:var(--soft)}
+.styles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.oc{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);min-height:64px}
+.oc svg{width:56px;height:40px;grid-row:span 2}
+.oc b{font-weight:600}
+.oc small{color:var(--soft);font-size:14px;white-space:nowrap}
+.opt input:checked+.oc{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
+.opt input:focus-visible+.oc{outline:3px solid var(--orange);outline-offset:2px}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.sw .oc{display:flex;gap:10px;min-height:48px;padding:8px 14px 8px 8px;border-radius:999px}
+.dot{width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.25);flex:none}
+.bands .oc{grid-template-columns:40px minmax(0,1fr) auto;min-height:52px}
+.bands .dot{width:40px;height:14px;border-radius:4px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+select{font:16px Archivo,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;min-width:13em}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+.qty button{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.qty output{min-width:2ch;text-align:center;font-weight:600}
+.ticket details{border-top:1px solid var(--line);padding-top:10px}
+.ticket summary{cursor:pointer;font-weight:500;min-height:32px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+td:not(:first-child),th:not(:first-child){text-align:right;white-space:nowrap}
+.buy{position:sticky;bottom:0;background:var(--bg);padding:12px 0;border-top:1px solid var(--line);display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.buy .tot{font-size:22px;font-weight:700;white-space:nowrap}
+.buy .tot small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+.primary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--orange);color:#1a0d04;border:0;border-radius:12px;font:700 17px Archivo,sans-serif;padding:12px 26px;min-height:50px;cursor:pointer}
+.cart{background:var(--card);border-top:1px solid var(--line)}
+.cart h2,.pair h2{font:800 36px/1.1 "Big Shoulders Display",Impact,sans-serif;margin:0 0 14px}
+.items{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.item svg{width:72px;height:50px;background:var(--green);border-radius:8px}
+.item .d{color:var(--soft);font-size:14px}
+.item .r{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.item .p{font-weight:700;white-space:nowrap;min-width:4.5em;text-align:right}
+.rm{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px;font:14px Archivo,sans-serif}
+.sum{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-top:16px}
+.sum .tot{font-size:22px;font-weight:700}
+.empty{color:var(--soft);padding:18px;border:1.5px dashed var(--line);border-radius:14px;text-align:center}
+.pair{background:var(--green);color:#f4efe4}
+.pair .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+.pair p{margin:0;color:#d6dccf;max-width:60ch}
+dialog{border:0;border-radius:16px;padding:24px;max-width:min(460px,92vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(10,20,14,.6)}
+dialog h3{font:800 28px "Big Shoulders Display",Impact,sans-serif;margin:0 0 8px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.toast.on{opacity:1}
+@media(max-width:860px){.shop{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:0}.pair .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.styles{grid-template-columns:minmax(0,1fr)}.item{grid-template-columns:56px minmax(0,1fr)}.item svg{width:56px;height:40px}.item .r{grid-column:1/-1;justify-content:space-between}select{width:100%}}
+@media(max-width:860px){.hgrid,.split,.shop{grid-template-columns:minmax(0,1fr)}.price{position:static}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.pitch{display:contents}.pitch h1{order:1}.video{order:2}.pitch p{order:3;margin-top:0}.pitch .ctas{order:4;padding-top:0}.facts{order:5;margin-top:0}}
+@media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}.video{width:min(100%,360px)}.mods li{grid-template-columns:auto minmax(0,1fr)}.mods em{grid-column:2}}
+</style>
+</head>
+<body>
+<nav>
+  <button class="logo" data-go="home">Chainsaws<b>for</b>guns</button>
+  <button class="tab" data-go="home">Home</button>
+  <button class="tab" data-go="home" data-to="course">The course</button>
+  <button class="tab" data-go="hats">Cowboy hats</button>
+  <a class="tab" href="/login" style="text-decoration:none;display:inline-flex;align-items:center">Log in</a>
+  
+</nav>
+
+<main id="home">
+<section class="hero band">
+  <div class="wrap hgrid">
+    <div class="pitch">
+      <h1>Climb trees and get paid without picking up a chainsaw</h1>
+      <p>The video you came here from is just the start. This course shows you how to get up a tree safely, move around in it, and turn that skill into paying work.</p>
+      <div class="ctas">
+        <button class="btn go" data-go="home" data-to="enroll">Join the course</button>
+        <button class="btn ghost" data-go="hats">Shop cowboy hats</button>
+      </div>
+      <ul class="facts"><li><b>7</b> modules</li><li><b>40</b> video lessons</li><li><b>0</b> chainsaws needed</li></ul>
+    </div>
+    <div class="video"><video id="vid" src="viral.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Ways to earn up in the tree, saw stays on the truck</h2>
+    <p class="note" style="margin-top:8px">Most tree work money goes to whoever can climb. Plenty of it never needs a chainsaw.</p>
+    <div class="grid3">
+      <div class="card"><h3>Hand pruning and deadwood</h3><p>Clearing dead limbs and shaping trees with a handsaw and pole pruner. Homeowners pay for this every season.</p></div>
+      <div class="card"><h3>Climbing for a crew</h3><p>Tree companies always need climbers. Set rigging, tie in limbs, and let the ground crew handle the cutting.</p></div>
+      <div class="card"><h3>Holiday lights and installs</h3><p>Stringing lights, swings, birdhouses and cameras high in trees. Fast jobs with good money per hour.</p></div>
+      <div class="card"><h3>Rescues and retrievals</h3><p>Cats, drones, kites and stuck lines. People will pay to get them down today.</p></div>
+      <div class="card"><h3>Cabling and bracing</h3><p>Installing support systems on weak trees so they stay standing. Skilled work that pays like it.</p></div>
+      <div class="card"><h3>Estimates and sales</h3><p>Walk properties, spot problems from the canopy, and sell the job. Some climbers earn most of their money here.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="course" style="background:var(--green2)">
+  <div class="wrap split">
+    <div>
+      <h2>What's inside the course</h2>
+      <p style="margin-top:12px">Seven modules, from your first knot to your first paid job. Watch on your phone, practice in your yard.</p>
+      <ol class="mods" id="mods"></ol>
+    </div>
+    <aside class="price" id="enroll">
+      <h3>Full course access</h3>
+      <div class="amt num">$750</div>
+      <ul>
+        <li>All 7 modules, watch any time</li>
+        <li>Gear checklist with what to buy first</li>
+        <li>Pricing sheet for your first jobs</li>
+        <li>Lifetime updates</li>
+      </ul>
+      <a class="btn go" href="/buy/course">Enroll for $750</a>
+      <p class="note">You will make a student account, agree to the safety disclaimer, then pay securely with Stripe. Already enrolled? <a href="/login" style="color:#fff">Log in</a>.</p>
+      <div class="guide">
+        <h3>The "Six Figure" Tree Climber Guide</h3>
+        <div class="gamt num">$197</div>
+        <p>Jyme's guide to growing tree climbing into a full-time income. Get it on its own, or start here before the full course.</p>
+        <a class="btn ghost" href="/buy/guide">Get the guide for $197</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="band safety">
+  <div class="wrap split">
+    <h2>Climbing is dangerous. We teach it like it is.</h2>
+    <div>
+      <p>Every module starts with safety: inspecting your gear, two points of attachment, staying clear of power lines, and knowing when to walk away. Video teaches the moves, but practice low and slow, and get hands-on time with an experienced climber before you take paid work.</p>
+      <p>Read the full <a href="#disclaimer" data-go="disclaimer" style="color:#fff">safety disclaimer</a> before you climb. Look into your local rules too. Some states and cities need a license or insurance before you work on someone else's trees.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div id="faq" style="margin-top:12px;max-width:820px"></div>
+    <div class="ctas"><button class="btn go" data-go="home" data-to="enroll">Join the course</button></div>
+  </div>
+</section>
+</main>
+
+<main id="hats" hidden>
+<section class="band" id="shop">
+  <div class="wrap">
+    <h2 style="margin-bottom:6px">Pick your cowboy hat</h2>
+    <p class="intro">Choose a crown style, a colour, a band and your size. The hat on the left changes as you go.</p>
+    <div class="shop">
+      <div class="stage" aria-live="polite">
+        <svg id="stage" viewBox="0 0 400 280" role="img" aria-label="Your hat"></svg>
+        <div class="meta"><span class="nm" id="sName">Cattleman</span><span class="pr" id="sPrice">$0</span></div>
+        <p id="sBlurb"></p>
+        <div class="snote">Preview: hat drawings and prices are placeholders until real photos are in.</div>
+      </div>
+
+      <form class="ticket" id="ticket">
+        <fieldset><legend>Crown style <span id="lStyle"></span></legend><div class="styles" id="styles"></div></fieldset>
+        <fieldset><legend>Colour <span id="lColor"></span></legend><div class="swatches" id="colors"></div></fieldset>
+        <fieldset><legend>Hat band <span id="lBand"></span></legend><div class="styles bands" id="bands"></div></fieldset>
+        <div class="row">
+          <div><label class="lab" for="size">Size</label><select id="size"></select></div>
+          <div><span class="lab">Quantity</span><div class="qty"><button type="button" id="qMinus" aria-label="One less">−</button><output id="qty">1</output><button type="button" id="qPlus" aria-label="One more">+</button></div></div>
+        </div>
+        <details>
+          <summary>How to find your size</summary>
+          <p>Wrap a soft tape measure around your head, just above the ears and across the middle of your forehead. Pick the size that matches. Between two sizes? Go up one.</p>
+          <div class="scroll"><table><thead><tr><th>Hat size</th><th>Inches</th><th>Centimetres</th></tr></thead><tbody id="sizeRows"></tbody></table></div>
+        </details>
+        
+        <div class="buy">
+          <div class="tot" id="bTot">$0<small id="bSub"></small></div>
+          <button class="primary" type="submit" id="wantBtn">Buy now</button>
+        </div>
+        <div id="oos" hidden style="border:2px solid var(--orange);border-radius:12px;padding:16px">
+          <p style="margin:0 0 4px;font-weight:700;font-size:18px">Out of stock right now</p>
+          <p style="margin:0 0 12px;color:var(--soft)" id="oosText">Leave your email and we'll save you one from the next batch. You won't be charged.</p>
+          <div class="row" style="align-items:stretch"><input id="hemail" type="email" autocomplete="email" placeholder="you@email.com" aria-label="Your email" style="flex:1 1 220px;font:16px Archivo,sans-serif;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)"><button class="primary" type="button" id="notifyBtn">Notify me</button></div>
+          <p id="hmsg" role="status" style="margin:10px 0 0;font-weight:600"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="band pair">
+  <div class="wrap">
+    <div><h2>Wear it up the tree</h2><p>The hat is the uniform. The climbing course is how you earn in tree work without running the saw: ropes, rigging, and getting paid to climb.</p></div>
+    <div><button class="primary" type="button" data-go="home" data-to="course">See the climbing course</button></div>
+  </div>
+</section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+
+
+<main id="disclaimer" hidden>
+<section class="band">
+  <div class="wrap legal">
+    <h2>Safety disclaimer and assumption of risk</h2>
+    <p class="note">Last updated December 5, 2026</p>
+    <p><b>Tree climbing is dangerous.</b> Climbing, rigging and working at height can lead to serious injury, permanent disability or death. Risks include falls, gear failure, falling limbs, contact with power lines, weather, insects and animals, and mistakes by you or people around you.</p>
+    <h3>For education only</h3>
+    <p>Everything in this course, the "Six Figure" Tree Climber Guide, our videos and our social media is general information and entertainment. It is not professional training, a certification or a license, and it does not replace hands-on instruction from a qualified, experienced climber or arborist. Watching a video does not make you qualified to climb or to do paid tree work.</p>
+    <h3>You are responsible for your safety</h3>
+    <ul>
+      <li>You choose to climb, and you do so at your own risk.</li>
+      <li>You are responsible for buying, inspecting and correctly using your own safety gear, and for following the manufacturer's instructions.</li>
+      <li>Never climb near power lines. Only qualified line-clearance workers may work near energized lines.</li>
+      <li>Do not climb alone. Have a trained ground person and a rescue plan every time.</li>
+      <li>Check with your doctor before starting a physically demanding activity.</li>
+      <li>Follow all laws, licensing, permit and insurance rules where you live and work, including OSHA and ANSI Z133 safety standards in the United States.</li>
+    </ul>
+    <h3>Release of liability</h3>
+    <p>To the fullest extent allowed by law, by buying, watching or using any of our content you agree that Jyme Mclaurin, any business owned by Jyme Mclaurin, and their employees and partners are not responsible for any injury, death, property damage or financial loss that results from your use of this information or from any climbing or tree work you do. You agree not to bring any claim against them for those losses.</p>
+    <h3>No promise of income</h3>
+    <p>Any money we talk about, including in the name of the "Six Figure" Tree Climber Guide, describes what is possible, not what you will earn. Results depend on your skill, effort, location and market. We make no guarantee that you will earn any amount.</p>
+    <h3>Hats</h3>
+    <p>Cowboy hats sold here are fashion items, not safety helmets. Always wear a properly rated climbing helmet when climbing or working in trees.</p>
+    <div class="ctas"><button class="btn go" data-go="home" data-to="enroll">Back to the course</button></div>
+  </div>
+</section>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <div><b style="color:#fff">Chainsawsforguns</b><br>Tree climbing course and cowboy hats by Jyme.</div>
+    <div>Questions: <a href="mailto:jyme@thearboristgroup.com" style="color:#fff">jyme@thearboristgroup.com</a></div>
+    <div><a href="#disclaimer" data-go="disclaimer">Safety disclaimer</a></div>
+  </div>
+</footer>
+
+<script>
+{
+const mods=[["Gear that keeps you alive","Harness, ropes, helmet, carabiners. What to buy first and what to skip.","6 lessons"],["Knots you will use every day","Blake's hitch, figure eight, running bowline, and how to check them.","5 lessons"],["Getting up the tree","Throwline, setting your line, and your first ascent.","7 lessons"],["Moving around the canopy","Limb walking, redirects, staying tied in two ways.","6 lessons"],["Hand saw and pole saw work","Pruning cuts, deadwooding and clean-up without a chainsaw.","5 lessons"],["Rigging basics","Lowering limbs safely so the ground crew can cut.","5 lessons"],["Turning it into money","Finding jobs, pricing, insurance and working with crews.","6 lessons"]];
+document.getElementById('mods').innerHTML=mods.map((m,i)=>`<li><span class="n">${i+1}</span><div><b>${m[0]}</b><span>${m[1]}</span></div><em>${m[2]}</em></li>`).join('');
+const faq=[["Do I need any experience?","No. The course starts on the ground with gear and knots, and climbing begins low."],["How much does the gear cost?","A basic starter setup usually runs about $600 to $1,200 new. Module 1 shows what to buy first."],["Can I really make money without a chainsaw?","Yes. Climbing, rigging, pruning with hand tools, installs and retrievals are all paid work that does not need a saw. How much you earn depends on your area and how much you work."],["Is this a certification?","No. It is a video course. If you want a certificate, look into your local arborist or tree care association."]];
+document.getElementById('faq').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+const views=['home','hats','disclaimer'];
+function show(v,to){
+  if(!views.includes(v))v='home';
+  for(const id of views)document.getElementById(id).hidden=id!==v;
+  document.querySelectorAll('nav .tab').forEach(t=>t.setAttribute('aria-current',t.dataset.go===v&&!t.dataset.to?'page':'false'));
+  if(to)document.getElementById(to)?.scrollIntoView({behavior:'smooth'});else window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const v=b.dataset.go;if(location.hash!=='#'+v&&v!=='home')location.hash=v;else if(v==='home'&&location.hash)history.replaceState(null,'',' ');show(v,b.dataset.to)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+
+}
+{
+const STYLES=[
+  {id:'cattleman',name:'Cattleman',price:89,brim:172,ry:34,curl:14,blurb:'Tall crown with a center crease and two side dents. The classic ranch hat.',
+   crown:'M122,192 C118,140 124,96 138,74 Q168,84 200,98 Q232,84 262,74 C276,96 282,140 278,192 A78 14 0 0 1 122 192Z',
+   lines:'M200,99 L200,124 M142,108 Q152,128 147,152 M258,108 Q248,128 253,152'},
+  {id:'gambler',name:'Gambler',price:95,brim:180,ry:30,curl:2,blurb:'Low, flat-topped crown with a wide flat brim. Old-time and sharp.',
+   crown:'M130,192 C128,162 129,140 133,122 Q200,110 267,122 C271,140 272,162 270,192 A70 14 0 0 1 130 192Z',
+   lines:'M134,123 Q200,136 266,123'},
+  {id:'pinch',name:'Pinch front',price:89,brim:164,ry:34,curl:10,blurb:'Teardrop crown pinched at the front. Sits a little lower and reads modern.',
+   crown:'M124,192 C120,145 134,100 160,80 Q200,62 240,80 C266,100 280,145 276,192 A76 14 0 0 1 124 192Z',
+   lines:'M170,94 Q180,118 174,142 M230,94 Q220,118 226,142 M200,70 L200,104'},
+  {id:'openroad',name:'Open road',price:85,brim:150,ry:30,curl:6,blurb:'Shorter crown and a narrower brim. Easy to wear every day, on or off the job.',
+   crown:'M126,192 C123,156 128,120 140,104 Q170,110 200,118 Q230,110 260,104 C272,120 277,156 274,192 A74 14 0 0 1 126 192Z',
+   lines:'M200,119 L200,140'}
+];
+const COLORS=[
+  {id:'silverbelly',name:'Silverbelly',hex:'#cbbfa8'},
+  {id:'black',name:'Black',hex:'#2a2826'},
+  {id:'chocolate',name:'Chocolate',hex:'#55361f'},
+  {id:'sand',name:'Sand',hex:'#c39a6b'},
+  {id:'granite',name:'Granite',hex:'#7a7b78'}
+];
+const BANDS=[
+  {id:'ribbon',name:'Plain ribbon',add:0,hex:'#1f1c19'},
+  {id:'leather',name:'Leather',add:15,hex:'#8a5a34'},
+  {id:'rope',name:'Climbing rope',add:20,hex:'#f26a1b'}
+];
+const SIZES=[['6 7/8','21 5/8',55],['7','22',56],['7 1/8','22 3/8',57],['7 1/4','22 3/4',58],['7 3/8','23 1/8',59],['7 1/2','23 1/2',60],['7 5/8','23 7/8',61]];
+
+const $=id=>document.getElementById(id);
+const money=n=>'$'+n.toLocaleString('en-US');
+const shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=f<0?0:255,p=Math.abs(f);r=Math.round((t-r)*p+r);g=Math.round((t-g)*p+g);b=Math.round((t-b)*p+b);return'#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)};
+let uid=0;
+
+function hatSVG(st,co,ba,opts={}){
+  const k='h'+(uid++),c=co.hex,cx=200,cy=200,rx=st.brim,ry=st.ry,cu=st.curl;
+  const brim=`M${cx-rx},${cy-cu} C${cx-rx*.7},${cy+ry*1.3} ${cx+rx*.7},${cy+ry*1.3} ${cx+rx},${cy-cu} C${cx+rx*.7},${cy-ry*1.15-cu*.3} ${cx-rx*.7},${cy-ry*1.15-cu*.3} ${cx-rx},${cy-cu}Z`;
+  const edge=`M${cx-rx},${cy-cu} C${cx-rx*.7},${cy+ry*1.3} ${cx+rx*.7},${cy+ry*1.3} ${cx+rx},${cy-cu}`;
+  let bandFill=ba.hex,extra='';
+  if(ba.id==='rope'){bandFill=`url(#${k}r)`;extra=`<pattern id="${k}r" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="10" height="10" fill="#f26a1b"/><rect width="4" height="10" fill="#fff3e6"/><rect x="7" width="1.5" height="10" fill="#1f3a2b"/></pattern>`}
+  const stitch=ba.id==='leather'?`<path d="M100,170 H300" stroke="#e7c9a1" stroke-width="1.5" stroke-dasharray="4 4" clip-path="url(#${k}c)"/>`:'';
+  return `<defs>${extra}
+    <linearGradient id="${k}g" x1="0" x2="1"><stop offset="0" stop-color="${shade(c,.22)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${shade(c,-.35)}"/></linearGradient>
+    <linearGradient id="${k}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(c,-.3)}"/><stop offset="1" stop-color="${shade(c,.12)}"/></linearGradient>
+    <clipPath id="${k}c"><path d="${st.crown}"/></clipPath></defs>
+    ${opts.ground===false?'':`<ellipse cx="200" cy="256" rx="${rx*.85}" ry="13" fill="#000" opacity=".28"/>`}
+    <g id="${opts.id||''}">
+    <path d="${brim}" fill="url(#${k}b)"/>
+    <path d="${edge}" fill="none" stroke="${shade(c,.3)}" stroke-width="2.5" opacity=".8"/>
+    <path d="${st.crown}" fill="url(#${k}g)"/>
+    <rect x="100" y="166" width="200" height="50" fill="${bandFill}" clip-path="url(#${k}c)"/>
+    <path d="M100,166 H300" stroke="${shade(c,-.45)}" stroke-width="2" clip-path="url(#${k}c)"/>
+    ${stitch}
+    <path d="${st.lines}" fill="none" stroke="${shade(c,-.4)}" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+    <path d="${st.crown}" fill="none" stroke="${shade(c,.35)}" stroke-width="1.5" opacity=".5" clip-path="url(#${k}c)" transform="translate(3 2)"/>
+    </g>`;
+}
+
+let state={style:'cattleman',color:'silverbelly',band:'ribbon',size:'7 1/4',qty:1};
+const get=()=>({st:STYLES.find(s=>s.id===state.style),co:COLORS.find(c=>c.id===state.color),ba:BANDS.find(b=>b.id===state.band)});
+const unit=()=>{const{st,ba}=get();return st.price+ba.add};
+
+$('styles').innerHTML=STYLES.map(s=>`<label class="opt"><input type="radio" name="style" value="${s.id}"><span class="oc"><svg viewBox="20 50 360 210">${hatSVG(s,COLORS[0],BANDS[0],{ground:false})}</svg><b>${s.name}</b><small>${money(s.price)}</small></span></label>`).join('');
+$('colors').innerHTML=COLORS.map(c=>`<label class="opt sw"><input type="radio" name="color" value="${c.id}"><span class="oc"><span class="dot" style="background:${c.hex}"></span>${c.name}</span></label>`).join('');
+$('bands').innerHTML=BANDS.map(b=>`<label class="opt"><input type="radio" name="band" value="${b.id}"><span class="oc"><span class="dot" style="background:${b.id==='rope'?'repeating-linear-gradient(55deg,#f26a1b 0 6px,#fff3e6 6px 9px)':b.hex}"></span><b>${b.name}</b><small>${b.add?'+'+money(b.add):'Included'}</small></span></label>`).join('');
+$('size').innerHTML=SIZES.map(s=>`<option value="${s[0]}">${s[0]} (${s[2]} cm)</option>`).join('');
+$('sizeRows').innerHTML=SIZES.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}"</td><td>${s[2]}</td></tr>`).join('');
+
+function render(anim){
+  const{st,co,ba}=get();
+  for(const n of['style','color','band'])document.querySelector(`input[name=${n}][value="${state[n]}"]`).checked=true;
+  $('size').value=state.size;
+  $('stage').innerHTML=hatSVG(st,co,ba,{id:'hat'});
+  if(anim){const h=$('hat');h.classList.add('drop')}
+  $('sName').textContent=st.name;$('sPrice').textContent=money(unit());$('sBlurb').textContent=st.blurb;
+  $('lStyle').textContent=st.name;$('lColor').textContent=co.name;$('lBand').textContent=ba.name;
+  $('qty').textContent=state.qty;
+  $('bTot').firstChild.textContent=money(unit()*state.qty);
+  $('bSub').textContent=`${co.name} ${st.name}, size ${state.size}`;
+}
+
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)};
+
+$('ticket').addEventListener('change',e=>{const t=e.target;if(t.name in state){state[t.name]=t.value;render(t.name==='style');$('oos').hidden=true}else if(t.id==='size'){state.size=t.value;render();$('oos').hidden=true}});
+$('qMinus').onclick=()=>{state.qty=Math.max(1,state.qty-1);render()};
+$('qPlus').onclick=()=>{state.qty=Math.min(20,state.qty+1);render()};
+const pick=()=>{const{st,co,ba}=get();return{style:st.id,color:co.id,band:ba.id,size:state.size,qty:state.qty}};
+const PREVIEW=/claude/.test(location.hostname);
+const send=async body=>{if(PREVIEW)return true;const r=await fetch('/api/hat-interest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return r.ok};
+$('ticket').addEventListener('submit',e=>{e.preventDefault();
+  const b=pick(),key='hatTry:'+JSON.stringify(b);
+  let seen=false;try{seen=sessionStorage.getItem(key);sessionStorage.setItem(key,'1')}catch(x){}
+  if(!seen)send({...b,stage:'tried'}).catch(()=>{});
+  const{st,co}=get();
+  $('oosText').textContent=`The ${co.name} ${st.name} in size ${state.size} is out of stock. Leave your email and we'll save you one from the next batch. You won't be charged.`;
+  $('hmsg').textContent='';$('oos').hidden=false;$('oos').scrollIntoView({behavior:'smooth',block:'nearest'});$('hemail').focus({preventScroll:true});
+});
+$('notifyBtn').addEventListener('click',async()=>{
+  const email=$('hemail').value.trim(),msg=$('hmsg'),btn=$('notifyBtn');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Please enter a valid email.';return}
+  btn.disabled=true;msg.textContent='Saving…';
+  try{const ok=await send({...pick(),stage:'email',email});if(!ok)throw 0;
+    msg.textContent=PREVIEW?"Got it. (This preview doesn't save emails. The live site will.)":"You're on the list. We'll email you when it's back.";
+  }catch(x){msg.textContent="That didn't save. Please try again."}finally{btn.disabled=false}
+});
+render(false);
+}
+</script>
+</body>
+</html>

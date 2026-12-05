@@ -1,0 +1,45 @@
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1712);--ink:light-dark(#14201a,#eef3ef);--soft:light-dark(#4b5a52,#a9b8ae);--green:#14452f;--green2:light-dark(#e8f1ec,#14261d);--orange:#ff6a13;--line:light-dark(#d6e0da,#24392e);--card:light-dark(#f4f7f5,#122019);--bad:#c62828}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;min-height:100svh;display:flex;flex-direction:column}
+main{flex:1}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;margin:0 0 12px;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px);font-weight:900}
+h2{font-size:32px;font-weight:800}
+h3{font-size:22px;font-weight:800}
+a{color:inherit}
+.nav{background:var(--green);color:#fff;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding:12px max(5vw,16px)}
+.nav a{text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.nav .logo{font:900 26px "Big Shoulders Display",Impact,sans-serif;margin-right:auto}
+.nav .logo b{color:var(--orange)}
+.foot{background:var(--green);color:#d3e4d9;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:20px max(5vw,16px);font-size:14px}
+.page{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto;width:100%}
+.narrow{max-width:460px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=email],input[type=password],input[type=text],select,textarea{width:100%;font:16px Archivo,sans-serif;padding:12px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:90px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:20px;height:20px;margin-top:3px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;border:2px solid transparent;background:var(--orange);color:#1a0d04;font:700 16px Archivo,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.small{min-height:38px;padding:0 12px;font-size:14px}
+.btn:disabled{opacity:.6;cursor:wait}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.err{color:var(--bad);font-weight:600;margin:12px 0 0}
+.ok{background:var(--green2);border-radius:6px;padding:12px;margin:0 0 16px}
+.muted{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:16px 0 28px}
+.stat{background:var(--green);color:#fff;border-radius:10px;padding:16px}
+.stat b{display:block;font:900 40px/1 "Big Shoulders Display",sans-serif;color:var(--orange)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;background:var(--green2);margin:0 4px 4px 0;white-space:nowrap}
+.tag.admin{background:var(--orange);color:#1a0d04}
+.mods{list-style:none;padding:0;margin:0}
+.mods li{border-bottom:1px solid var(--line);padding:12px 0}
+.mods a{font-weight:700}
+video{width:100%;max-height:70svh;background:#000;border-radius:10px}
