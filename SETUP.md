@@ -1,40 +1,45 @@
-# Putting the site online
+# Putting the site online (Cloudflare)
 
-You need three free accounts: **Supabase** (logins and videos), **Stripe** (payments) and **Vercel** (hosting).
-Do the steps in order. Anything in `code style` gets copied exactly.
+The site runs on **Cloudflare Workers**. It also needs **Supabase** (logins, database, videos) and **Stripe** (payments).
+Anything in `code style` gets copied exactly. Never paste secret keys anywhere except the Cloudflare dashboard.
 
-## 1. Supabase
-1. Sign up at https://supabase.com and click **New project**. Name it `chainsawsforguns`, pick a strong database password, and choose the region closest to you.
-2. When it finishes, open **SQL Editor**, paste in everything from `supabase/schema.sql`, and click **Run**.
-3. Open **Authentication > URL Configuration**. Set **Site URL** to your site address (for example `https://chainsawsforguns.vercel.app`) and add `https://YOUR-SITE/auth/confirm` under **Redirect URLs**.
-4. Open **Project Settings > API** and keep this tab open. You need the Project URL, the `anon` `public` key, and the `service_role` key (keep that one secret).
+## 1. Supabase (already done if you set it up before)
+1. At https://supabase.com create a project, open **SQL Editor**, paste all of `supabase/schema.sql`, and click **Run**.
+2. **Project Settings > API Keys**: keep the Project URL, the Publishable (anon) key and the Secret (service_role) key handy.
 
-## 2. Stripe
-1. Sign up at https://stripe.com and finish the business details so you can be paid out.
-2. Open **Developers > API keys** and copy the **Secret key**.
-3. Do the webhook after step 3 below, once you know your site address:
-   **Developers > Webhooks > Add endpoint**, URL `https://YOUR-SITE/api/stripe/webhook`,
-   events `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
-   Copy the **Signing secret** (starts with `whsec_`).
+## 2. Cloudflare: connect GitHub and deploy
+1. Sign up or log in at https://dash.cloudflare.com.
+2. Go to **Workers & Pages > Create > Import a repository**. Connect GitHub and pick **Jyme420/Chainsawforguns**.
+3. Fill in:
+   - **Project name:** `chainsawforguns` (must match `name` in `wrangler.jsonc`)
+   - **Build command:** `npx opennextjs-cloudflare build`
+   - **Deploy command:** `npx opennextjs-cloudflare deploy`
+4. Under **Advanced settings > Build variables**, add:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `NEXT_PUBLIC_SITE_URL` = `https://treesintocashflow.com` (or the workers.dev address until the domain is connected)
+5. Click **Deploy**. When it finishes, open the Worker, go to **Settings > Variables and Secrets**, and add all six. Use type **Secret** for the last three:
+   - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`
+   - `SUPABASE_SERVICE_ROLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`
+6. Every push to `main` on GitHub now rebuilds the live site in a few minutes (see the Worker's **Deployments** tab).
 
-## 3. Vercel
-1. Sign up at https://vercel.com with your GitHub account, click **Add New > Project**, and import the `chainsawsforguns` repo.
-2. Under **Environment Variables**, add each line from `.env.example` with your real values:
-   `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`,
-   `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `NEXT_PUBLIC_SITE_URL`.
-3. Click **Deploy**. Then finish the Stripe webhook (step 2.3), paste the signing secret into Vercel, and redeploy.
+## 3. Your domain
+1. The domain must be on Cloudflare: buy it in **Domain Registration > Register Domains**, or add one you own elsewhere with **Add a domain** and change its nameservers to the two Cloudflare gives you.
+2. Open the Worker, go to **Settings > Domains & Routes > Add > Custom domain**, and enter `treesintocashflow.com`. Add `www.treesintocashflow.com` the same way.
 
-## 4. Make yourself the admin
-1. Go to your site, click **Log in > Create an account**, and sign up with your own email.
-2. In Supabase **SQL Editor**, run (with your email):
-   `update public.profiles set role = 'admin' where email = 'you@example.com';`
-3. Log in again. You'll see an **Admin** button on My courses.
+## 4. Point Supabase and Stripe at the domain
+- **Supabase > Authentication > URL Configuration:** Site URL `https://treesintocashflow.com`; Redirect URL `https://treesintocashflow.com/auth/confirm`.
+- **Stripe > Developers > Webhooks > Add endpoint:** `https://treesintocashflow.com/api/stripe/webhook`, events `checkout.session.completed` and `checkout.session.async_payment_succeeded` (Snapshot payload). Put its signing secret in `STRIPE_WEBHOOK_SECRET`.
 
-## 5. Test a payment before going live
-Use Stripe's **test mode** keys first and pay with card `4242 4242 4242 4242`, any future date, any CVC.
-The course should unlock on the dashboard within a few seconds. Then switch to live keys.
+## 5. Make yourself the admin
+Sign up on the site, then in Supabase **SQL Editor** run (with your email):
+`update public.profiles set role = 'admin' where email = 'you@example.com';`
+
+## 6. Test, then go live
+Use Stripe **test mode** keys and card `4242 4242 4242 4242`. The course should unlock within seconds. Then swap in live keys and a live webhook.
 
 ## Good to know
-- **Video size:** Supabase's free plan limits uploads to 50 MB per file. Compress lessons to 720p MP4, or upgrade to Pro to raise the limit in **Storage > Settings**.
-- **Hats:** a demand test. Hats look buyable, but "Buy now" shows "out of stock" and offers to save one by email. Nothing is charged. The Admin page counts every Buy now tap (by style, color, band and size) and lists the emails.
+- **Video size:** files in `public/` must be under 25 MB on Cloudflare. Lesson videos go through the Admin page into Supabase storage instead (50 MB per file on Supabase's free plan).
+- **Hats:** demand test only. "Buy now" shows out of stock and collects emails; the Admin page counts the taps.
 - **Legal:** have a lawyer review the safety disclaimer before you sell.
+- **Try it locally (developers):** copy `.env.example` to `.dev.vars`, then run `npm run preview`.

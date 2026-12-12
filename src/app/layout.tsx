@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
+import { SessionKeeper } from "./SessionKeeper";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -22,6 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <a href="/#hats">Cowboy hats</a>
           <Link href="/dashboard">My courses</Link>
         </nav>
+        <Suspense fallback={null}><SessionKeeper /></Suspense>
         {children}
         <footer className="foot">
           <span>Chainsawsforguns · Tree climbing course and cowboy hats by Jyme.</span>

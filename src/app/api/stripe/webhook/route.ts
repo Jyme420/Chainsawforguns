@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type Stripe from "stripe";
-import { stripe } from "@/lib/stripe";
+import { stripe, stripeCrypto } from "@/lib/stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isProductId } from "@/lib/products";
 
@@ -11,7 +11,7 @@ export async function POST(request: NextRequest) {
   const body = await request.text();
   let event: Stripe.Event;
   try {
-    event = stripe().webhooks.constructEvent(body, sig ?? "", process.env.STRIPE_WEBHOOK_SECRET!);
+    event = await stripe().webhooks.constructEventAsync(body, sig ?? "", process.env.STRIPE_WEBHOOK_SECRET!, undefined, stripeCrypto);
   } catch {
     return NextResponse.json({ error: "bad signature" }, { status: 400 });
   }
