@@ -26,7 +26,7 @@
 #tic-help .done{text-align:center;padding:10px 0}#tic-help .done b{display:block;font-size:20px;margin-bottom:6px}
 #tic-help .hp{position:absolute;left:-9999px}
 #tic-help :focus-visible,#tic-help-btn:focus-visible{outline:3px solid #ff6a13;outline-offset:2px}
-@media(max-width:600px){#tic-help-btn{right:12px;bottom:12px;padding:11px 15px}#tic-help{right:12px;bottom:70px}}
+@media(max-width:600px){#tic-help-btn{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:46px;height:46px;padding:0;justify-content:center;opacity:.92}#tic-help-btn .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#tic-help{right:10px;bottom:66px}body{padding-bottom:64px}}
 @media print{#tic-help-btn,#tic-help{display:none}}`;
   const st = document.createElement("style");
   st.textContent = css;
@@ -37,7 +37,7 @@
   btn.type = "button";
   btn.setAttribute("aria-expanded", "false");
   btn.setAttribute("aria-controls", "tic-help");
-  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Need help?';
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="t">Need help?</span>';
 
   const box = document.createElement("div");
   box.id = "tic-help";
