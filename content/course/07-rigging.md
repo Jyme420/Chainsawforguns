@@ -5,6 +5,8 @@
 
 When a limb can't be dropped freely, it's **rigged:** tied off and lowered with a rope.
 
+![A basic rigging system: block above, piece tied off, lowering device at the base.](/lessons/rigging-system.svg)
+
 ### The parts
 - **Rigging line:** a strong rope made for rigging (separate from climbing line, never mixed up)
 - **Rigging block or pulley:** hung in the tree above the piece, so the rope runs smoothly

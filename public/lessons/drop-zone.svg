@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Top view of a marked drop zone" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="640" height="400" fill="#fbfaf6"/>
+<rect x="0" y="0" width="640" height="400" fill="#eef4ee"/>
+<circle cx="320" cy="200" r="150" fill="#ff6a13" opacity=".15" stroke="#ff6a13" stroke-width="3" stroke-dasharray="10 8"/>
+<circle cx="320" cy="200" r="22" fill="#7a5434"/><circle cx="320" cy="200" r="60" fill="#3f8f5f" opacity=".35"/>
+<path d="M470.0 190.0 l8 18 l-16 0 z" fill="#ff6a13"/><path d="M426.10824037507996 296.0237771658049 l8 18 l-16 0 z" fill="#ff6a13"/><path d="M320.11944900661 339.9999524397752 l8 18 l-16 0 z" fill="#ff6a13"/><path d="M214.0607532769992 296.1926362972648 l8 18 l-16 0 z" fill="#ff6a13"/><path d="M170.00019024086907 190.238897937473 l8 18 l-16 0 z" fill="#ff6a13"/><path d="M213.72303512115909 84.1453508997285 l8 18 l-16 0 z" fill="#ff6a13"/><path d="M319.6416532831578 40.0004280418423 l8 18 l-16 0 z" fill="#ff6a13"/><path d="M425.7699843512634 83.63877393366748 l8 18 l-16 0 z" fill="#ff6a13"/>
+<circle cx="535" cy="320" r="12" fill="#14452f"/><text x="555" y="325" font-size="14" font-weight="700" fill="#1f2a24">Groundie</text>
+<path d="M525 310 L470 270" stroke="#1f2a24" stroke-width="2" marker-end="url(#a)"/>
+<text x="400" y="255" font-size="13" fill="#1f2a24" font-style="italic">"Coming in?"</text>
+<circle cx="320" cy="200" r="8" fill="#111"/><text x="335" y="190" font-size="13" fill="#1f2a24" font-style="italic">"Come in."</text>
+<rect x="40" y="40" width="70" height="40" fill="#cfd8d3" stroke="#1f2a24"/><text x="45" y="100" font-size="13" fill="#1f2a24">Chipper</text>
+<text x="320" y="38" text-anchor="middle" font-size="16" font-weight="800" fill="#ff6a13">DROP ZONE (marked with cones)</text>
+<text x="20" y="380" font-size="13" fill="#6b7a72">Nobody enters until the climber answers "Come in."</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2a24"/></marker></defs>
+</svg>

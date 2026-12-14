@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="A basic rigging and lowering system" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="640" height="400" fill="#fbfaf6"/>
+<line x1="0" y1="370" x2="640" y2="370" stroke="#1f2a24" stroke-width="2"/>
+<path d="M278.0 370 L284.0 40 L316.0 40 L322.0 370 Z" fill="#7a5434"/>
+<path d="M312 120 L560 150" stroke="#7a5434" stroke-width="14" stroke-linecap="round"/>
+<circle cx="300" cy="70" r="12" fill="#888" stroke="#1f2a24" stroke-width="2"/>
+<path d="M300 70 L480 142" stroke="#2a6f97" stroke-width="4"/>
+<path d="M300 70 L300 330" stroke="#2a6f97" stroke-width="4"/>
+<rect x="286" y="320" width="28" height="30" rx="5" fill="#666"/>
+<path d="M300 340 L430 352" stroke="#2a6f97" stroke-width="4"/>
+<circle cx="440" cy="340" r="10" fill="#14452f"/><path d="M440 350 L440 370" stroke="#14452f" stroke-width="8"/>
+<line x1="300" y1="70" x2="240" y2="40" stroke="#6b7a72" stroke-width="1.2"/><circle cx="300" cy="70" r="3" fill="#ff6a13"/><text x="234" y="44" font-size="14" fill="#1f2a24" text-anchor="end" font-weight="600">Rigging block</text>
+<line x1="480" y1="142" x2="400" y2="40" stroke="#6b7a72" stroke-width="1.2"/><circle cx="480" cy="142" r="3" fill="#ff6a13"/><text x="406" y="44" font-size="14" fill="#1f2a24" text-anchor="start" font-weight="600">Piece tied off</text>
+<line x1="300" y1="335" x2="250" y2="290" stroke="#6b7a72" stroke-width="1.2"/><circle cx="300" cy="335" r="3" fill="#ff6a13"/><text x="244" y="294" font-size="14" fill="#1f2a24" text-anchor="end" font-weight="600">Lowering device</text>
+<line x1="440" y1="345" x2="470" y2="290" stroke="#6b7a72" stroke-width="1.2"/><circle cx="440" cy="345" r="3" fill="#ff6a13"/><text x="476" y="294" font-size="14" fill="#1f2a24" text-anchor="start" font-weight="600">Groundie runs the line</text>
+<text x="20" y="395" font-size="13" fill="#6b7a72">Friction at the lowering device lets the groundie slow and stop the piece.</text>
+</svg>

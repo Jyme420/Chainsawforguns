@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Two career paths in tree work" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="640" height="400" fill="#fbfaf6"/>
+<rect x="200" y="30" width="240" height="60" rx="12" fill="#14452f"/><text x="320" y="66" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">Learn to climb safely</text>
+<path d="M320 90 L160 150 M320 90 L480 150" stroke="#1f2a24" stroke-width="3"/>
+<rect x="40" y="150" width="240" height="60" rx="12" fill="#ff6a13"/><text x="160" y="186" text-anchor="middle" font-size="16" font-weight="800" fill="#1a0d04">Saw path</text>
+<rect x="360" y="150" width="240" height="60" rx="12" fill="#ff6a13"/><text x="480" y="186" text-anchor="middle" font-size="16" font-weight="800" fill="#1a0d04">No-saw path</text>
+<text x="160" y="240" text-anchor="middle" font-size="14" fill="#1f2a24">Climber with a top-handle saw</text><text x="160" y="262" text-anchor="middle" font-size="14" fill="#1f2a24">Pruning and removals aloft</text><text x="160" y="284" text-anchor="middle" font-size="14" fill="#1f2a24">Contract climbing</text>
+<text x="480" y="240" text-anchor="middle" font-size="14" fill="#1f2a24">Groundie, rigger, line setter</text><text x="480" y="262" text-anchor="middle" font-size="14" fill="#1f2a24">Hand-tool pruning, installs</text><text x="480" y="284" text-anchor="middle" font-size="14" fill="#1f2a24">Estimator and sales</text>
+<path d="M160 300 L320 340 M480 300 L320 340" stroke="#1f2a24" stroke-width="3"/>
+<rect x="200" y="340" width="240" height="46" rx="12" fill="#14452f"/><text x="320" y="369" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">Your own business</text>
+</svg>

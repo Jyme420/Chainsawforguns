@@ -24,15 +24,21 @@ The rope goes over the tie-in point and both ends come back to you. You pull on 
 The rope is anchored, and you climb up one fixed line with mechanical devices. It's **faster and more efficient** on tall trees, but needs more gear and more training.
 
 ### Which to learn first
+
+![Doubled rope compared with single rope. Start with doubled rope.](/lessons/mrs-vs-srs.svg)
 Start with **doubled rope.** Learn friction hitches, tending slack and descending with control. Move to single rope later with hands-on instruction, using the gear maker's setup exactly.
 
 ## Ascending, moving around the canopy and limb walking
 > Getting up, getting where the work is, and staying balanced.
 
 ### Ascending
+
+!video[Ascending the trunk. Watch the steady rhythm: move, tend the system, move again.](/lessons/clip-ascent.mp4)
 On doubled rope, use body thrust (pull down on the rope while lifting your legs) or a foot-lock or footloop. Tend your hitch as you go so there's no slack. Rest whenever you need to: hang in your saddle and breathe.
 
 ### Moving in the canopy
+
+!video[High in the tree, staying tied in while moving around the stem.](/lessons/clip-canopy.mp4)
 - Keep your rope **above you** as much as you can. The higher your tie-in, the less you'll swing.
 - Use **redirects** to change the angle of your rope and reduce swing.
 - Think about where you'd swing if your feet slipped. Avoid swinging into the trunk or limbs.
@@ -44,6 +50,10 @@ Face the tie-in point and walk backward out along a limb, with your rope tight. 
 > Two points of attachment: when you need them and how to use them.
 
 The rule: **you are always attached to the tree.** From the moment your feet leave the ground until they're back on it.
+
+![Two points of attachment: the climbing line above and a lanyard around the trunk.](/lessons/two-points.svg)
+
+![Tied in at the trunk with a lanyard while working the rope.](/lessons/photo-tiedin.jpg)
 
 ### When to use two points of attachment
 - Whenever you're using a **cutting tool,** including a handsaw or pole saw

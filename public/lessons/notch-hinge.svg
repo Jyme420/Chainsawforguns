@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Notch, back cut and hinge" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="640" height="400" fill="#fbfaf6"/>
+<rect x="230" y="40" width="180" height="330" fill="#a0764e"/>
+<path d="M230 200 L300 165 L300 235 Z" fill="#fbfaf6"/>
+<line x1="410" y1="210" x2="330" y2="210" stroke="#ff6a13" stroke-width="4"/>
+<rect x="300" y="200" width="30" height="20" fill="none" stroke="#14452f" stroke-width="3"/>
+<line x1="255" y1="200" x2="215" y2="90" stroke="#6b7a72" stroke-width="1.2"/><circle cx="255" cy="200" r="3" fill="#ff6a13"/><text x="209" y="94" font-size="14" fill="#1f2a24" text-anchor="end" font-weight="600">Notch: faces the fall</text>
+<line x1="380" y1="210" x2="425" y2="260" stroke="#6b7a72" stroke-width="1.2"/><circle cx="380" cy="210" r="3" fill="#ff6a13"/><text x="431" y="264" font-size="14" fill="#1f2a24" text-anchor="start" font-weight="600">Back cut</text>
+<line x1="315" y1="210" x2="425" y2="150" stroke="#6b7a72" stroke-width="1.2"/><circle cx="315" cy="210" r="3" fill="#ff6a13"/><text x="431" y="154" font-size="14" fill="#1f2a24" text-anchor="start" font-weight="600">Hinge: steers the fall</text>
+<path d="M200 120 Q140 150 150 230" stroke="#1f2a24" stroke-width="3" fill="none" marker-end="url(#n)"/>
+<defs><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2a24"/></marker></defs>
+<text x="90" y="260" font-size="13" fill="#6b7a72">direction of fall</text>
+<text x="20" y="390" font-size="13" fill="#6b7a72">Never cut through the hinge. It's what steers the piece.</text>
+</svg>

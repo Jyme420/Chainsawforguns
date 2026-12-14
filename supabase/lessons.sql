@@ -9,7 +9,11 @@ delete from public.lessons where video_path is null and title in (
 
 update public.lessons set module=$tic$Welcome: two paths into tree work$tic$, position=101, description=$tic$What you'll learn, how to use the lessons, and the one rule that keeps you alive.$tic$, body=$tic$Welcome to Trees Into Cashflow. You probably found this course through the video: a guy in a cowboy hat, up a pine tree, working the rope. This course takes you from that video to your first paid day in a tree. You can run a chainsaw aloft, or build your income without one. Both paths are in here.
 
+!video[The climb from the video. By the end of this course you'll know every part of what you see here.](/lessons/clip-ascent.mp4)
+
 ### What you'll be able to do by the end
+
+
 - Pick, inspect and wear the right climbing gear
 - Tie the knots every climber uses, without looking
 - Set a line, get up a tree and move around it while staying tied in
@@ -30,7 +34,11 @@ Work near power lines (that needs special line-clearance certification), crane r
 insert into public.lessons (product_id, module, position, title, description, body)
 select 'course', $tic$Welcome: two paths into tree work$tic$, 101, $tic$How this course works$tic$, $tic$What you'll learn, how to use the lessons, and the one rule that keeps you alive.$tic$, $tic$Welcome to Trees Into Cashflow. You probably found this course through the video: a guy in a cowboy hat, up a pine tree, working the rope. This course takes you from that video to your first paid day in a tree. You can run a chainsaw aloft, or build your income without one. Both paths are in here.
 
+!video[The climb from the video. By the end of this course you'll know every part of what you see here.](/lessons/clip-ascent.mp4)
+
 ### What you'll be able to do by the end
+
+
 - Pick, inspect and wear the right climbing gear
 - Tie the knots every climber uses, without looking
 - Set a line, get up a tree and move around it while staying tied in
@@ -52,6 +60,8 @@ where not exists (select 1 from public.lessons where product_id='course' and tit
 
 update public.lessons set module=$tic$Welcome: two paths into tree work$tic$, position=102, description=$tic$Saw work aloft, climbing, groundwork, rigging, sales and more. Where the money is.$tic$, body=$tic$Most people think tree work means running a chainsaw. On a real crew, the saw is one tool. The money goes to the people who can **climb, cut safely aloft, rig, move wood and sell the job.** Some roles need a saw and some don't. You pick your path.
 
+![Two paths into tree work. Both start with learning to climb safely, and both can lead to your own business.](/lessons/two-paths.svg)
+
 ### Roles on a tree crew
 | Role | What you do | Why it pays |
 |---|---|---|
@@ -70,6 +80,8 @@ Pay depends a lot on your area, your skills and who you work for. Groundies usua
 Write down which two roles sound most like you. Keep them in mind as you go through the course.$tic$ where product_id='course' and title=$tic$The jobs in tree work, with and without a saw$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
 select 'course', $tic$Welcome: two paths into tree work$tic$, 102, $tic$The jobs in tree work, with and without a saw$tic$, $tic$Saw work aloft, climbing, groundwork, rigging, sales and more. Where the money is.$tic$, $tic$Most people think tree work means running a chainsaw. On a real crew, the saw is one tool. The money goes to the people who can **climb, cut safely aloft, rig, move wood and sell the job.** Some roles need a saw and some don't. You pick your path.
+
+![Two paths into tree work. Both start with learning to climb safely, and both can lead to your own business.](/lessons/two-paths.svg)
 
 ### Roles on a tree crew
 | Role | What you do | Why it pays |
@@ -200,6 +212,8 @@ where not exists (select 1 from public.lessons where product_id='course' and tit
 
 update public.lessons set module=$tic$Safety first$tic$, position=203, description=$tic$Before anyone climbs: the meeting and the marked-off area that prevent most accidents.$tic$, body=$tic$Every pro crew starts with a **job briefing**, a short talk where everyone learns the plan.
 
+
+
 ### What a job briefing covers
 1. What work is being done, and in what order
 2. Hazards: power lines, dead wood, roads, structures, weather, insects
@@ -209,6 +223,8 @@ update public.lessons set module=$tic$Safety first$tic$, position=203, descripti
 
 ### The drop zone
 The drop zone is the area where wood or tools could fall. Mark it with cones or tape.
+
+![Top view of a drop zone. The groundie waits outside the cones until the climber answers "Come in."](/lessons/drop-zone.svg)
 
 - Nobody enters without the climber's OK. Use the call **"Coming in?"** and wait for **"Come in."**
 - The climber calls **"Headache!"** or **"Stand clear!"** before anything drops.
@@ -216,6 +232,8 @@ The drop zone is the area where wood or tools could fall. Mark it with cones or 
 insert into public.lessons (product_id, module, position, title, description, body)
 select 'course', $tic$Safety first$tic$, 203, $tic$The job briefing and drop zone$tic$, $tic$Before anyone climbs: the meeting and the marked-off area that prevent most accidents.$tic$, $tic$Every pro crew starts with a **job briefing**, a short talk where everyone learns the plan.
 
+
+
 ### What a job briefing covers
 1. What work is being done, and in what order
 2. Hazards: power lines, dead wood, roads, structures, weather, insects
@@ -226,12 +244,16 @@ select 'course', $tic$Safety first$tic$, 203, $tic$The job briefing and drop zon
 ### The drop zone
 The drop zone is the area where wood or tools could fall. Mark it with cones or tape.
 
+![Top view of a drop zone. The groundie waits outside the cones until the climber answers "Come in."](/lessons/drop-zone.svg)
+
 - Nobody enters without the climber's OK. Use the call **"Coming in?"** and wait for **"Come in."**
 - The climber calls **"Headache!"** or **"Stand clear!"** before anything drops.
 - Keep customers, pets and kids far outside it.$tic$
 where not exists (select 1 from public.lessons where product_id='course' and title=$tic$The job briefing and drop zone$tic$);
 
 update public.lessons set module=$tic$Safety first$tic$, position=204, description=$tic$How to look at a tree from the ground and decide whether it's safe to climb.$tic$, body=$tic$Before you climb, walk all the way around the tree and look up. You're inspecting your workplace.
+
+![Warning signs to look for from the ground before any climb.](/lessons/hazard-tree.svg)
 
 ### Warning signs
 - **Dead wood:** dead limbs (no leaves, flaking bark) can break off when touched
@@ -248,6 +270,8 @@ If the tie-in point is questionable, or the tree is dead, cracked or badly decay
 > **Safety:** Your tie-in point must be strong and healthy enough to hold you in a fall. Pick a live, solid limb or the trunk, and test the system from the ground before you leave it.$tic$ where product_id='course' and title=$tic$Hazard trees: dead wood, cracks, rot and hangers$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
 select 'course', $tic$Safety first$tic$, 204, $tic$Hazard trees: dead wood, cracks, rot and hangers$tic$, $tic$How to look at a tree from the ground and decide whether it's safe to climb.$tic$, $tic$Before you climb, walk all the way around the tree and look up. You're inspecting your workplace.
+
+![Warning signs to look for from the ground before any climb.](/lessons/hazard-tree.svg)
 
 ### Warning signs
 - **Dead wood:** dead limbs (no leaves, flaking bark) can break off when touched
@@ -266,6 +290,8 @@ where not exists (select 1 from public.lessons where product_id='course' and tit
 
 update public.lessons set module=$tic$Safety first$tic$, position=205, description=$tic$The rule that never bends.$tic$, body=$tic$Electrocution is one of the top causes of death in tree work. Electricity can jump to you through branches, tools and wet rope, and you don't have to touch the line itself to be killed.
 
+![Keep at least 10 feet between you, your tools and any overhead line.](/lessons/power-line.svg)
+
 ### The rules
 - **Assume every line is live,** including service drops to houses.
 - **Stay at least 10 feet away** from any overhead line unless you're a qualified line-clearance arborist. Higher voltages need more distance.
@@ -275,6 +301,8 @@ update public.lessons set module=$tic$Safety first$tic$, position=205, descripti
 This course doesn't teach line-clearance work. It needs special training and certification. If you want that career later, the utility line-clearance industry trains its own people.$tic$ where product_id='course' and title=$tic$Power lines: stay away and call the experts$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
 select 'course', $tic$Safety first$tic$, 205, $tic$Power lines: stay away and call the experts$tic$, $tic$The rule that never bends.$tic$, $tic$Electrocution is one of the top causes of death in tree work. Electricity can jump to you through branches, tools and wet rope, and you don't have to touch the line itself to be killed.
+
+![Keep at least 10 feet between you, your tools and any overhead line.](/lessons/power-line.svg)
 
 ### The rules
 - **Assume every line is live,** including service drops to houses.
@@ -286,6 +314,10 @@ This course doesn't teach line-clearance work. It needs special training and cer
 where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Power lines: stay away and call the experts$tic$);
 
 update public.lessons set module=$tic$Climbing gear and knots$tic$, position=301, description=$tic$What each piece does and how the system fits together.$tic$, body=$tic$Your climbing system is a chain. Every link has to be strong, compatible and used the right way.
+
+![The main parts of a doubled-rope climbing system.](/lessons/climbing-system.svg)
+
+![A working climber's saddle, bridge and gear. Notice how the rope runs from the saddle up to the tie-in.](/lessons/photo-gear.jpg)
 
 ### The main parts
 - **Saddle:** an arborist harness with a bridge (a short rope or strap across the front) where you connect your climbing system. It's built for hanging comfortably for hours.
@@ -299,6 +331,10 @@ update public.lessons set module=$tic$Climbing gear and knots$tic$, position=301
 Carabiners must sit in their connection points without being cross-loaded or levered over edges. Ropes and hitch cords must be sized to work together. When in doubt, buy a matched system from an arborist supplier and follow the instructions.$tic$ where product_id='course' and title=$tic$Saddle, ropes, carabiners and lanyards explained$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
 select 'course', $tic$Climbing gear and knots$tic$, 301, $tic$Saddle, ropes, carabiners and lanyards explained$tic$, $tic$What each piece does and how the system fits together.$tic$, $tic$Your climbing system is a chain. Every link has to be strong, compatible and used the right way.
+
+![The main parts of a doubled-rope climbing system.](/lessons/climbing-system.svg)
+
+![A working climber's saddle, bridge and gear. Notice how the rope runs from the saddle up to the tie-in.](/lessons/photo-gear.jpg)
 
 ### The main parts
 - **Saddle:** an arborist harness with a bridge (a short rope or strap across the front) where you connect your climbing system. It's built for hanging comfortably for hours.
@@ -353,6 +389,8 @@ where not exists (select 1 from public.lessons where product_id='course' and tit
 
 update public.lessons set module=$tic$Climbing gear and knots$tic$, position=303, description=$tic$Blake's hitch, figure eight, bowline, running bowline and clove hitch: what each is for.$tic$, body=$tic$You need a short list of knots that you can tie with your eyes closed. Practice each one 50 times on the ground.
 
+> **Watch it tied:** step-by-step animations of every knot in this lesson are at [Animated Knots: arborist knots](https://www.animatedknots.com/arborist-knots), including the [Blake's hitch](https://www.animatedknots.com/blakes-hitch-knot). Watch one, then tie it 50 times.
+
 ### Figure eight stopper
 Tied at the end of your climbing line so the rope can't slip through your system. **Every climbing line gets a stopper knot.**
 
@@ -374,6 +412,8 @@ Fast, adjustable hitch for securing rope to a carabiner or tool.
 > **Safety:** A friction hitch that's tied wrong may hold on the ground and slip at height. Always test your system low, with your feet just off the ground, before climbing higher.$tic$ where product_id='course' and title=$tic$The core knots$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
 select 'course', $tic$Climbing gear and knots$tic$, 303, $tic$The core knots$tic$, $tic$Blake's hitch, figure eight, bowline, running bowline and clove hitch: what each is for.$tic$, $tic$You need a short list of knots that you can tie with your eyes closed. Practice each one 50 times on the ground.
+
+> **Watch it tied:** step-by-step animations of every knot in this lesson are at [Animated Knots: arborist knots](https://www.animatedknots.com/arborist-knots), including the [Blake's hitch](https://www.animatedknots.com/blakes-hitch-knot). Watch one, then tie it 50 times.
 
 ### Figure eight stopper
 Tied at the end of your climbing line so the rope can't slip through your system. **Every climbing line gets a stopper knot.**
@@ -398,6 +438,8 @@ where not exists (select 1 from public.lessons where product_id='course' and tit
 
 update public.lessons set module=$tic$Climbing gear and knots$tic$, position=304, description=$tic$How to get your rope into the tree from the ground.$tic$, body=$tic$You don't climb to get your rope up. You **throw** it.
 
+!video[Working the climbing system at the base of the tree before heading up.](/lessons/clip-system.mp4)
+
 ### Steps
 1. **Pick your tie-in point (TIP):** a strong, live union high in the tree, centered over your work area.
 2. **Throw the weight** with an underhand swing, or use a big-shot slingshot. Aim just over the union you want.
@@ -418,6 +460,8 @@ update public.lessons set module=$tic$Climbing gear and knots$tic$, position=304
 - [ ] I've set a throw line over a single clean union$tic$ where product_id='course' and title=$tic$Setting a throw line and installing your climbing line$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
 select 'course', $tic$Climbing gear and knots$tic$, 304, $tic$Setting a throw line and installing your climbing line$tic$, $tic$How to get your rope into the tree from the ground.$tic$, $tic$You don't climb to get your rope up. You **throw** it.
+
+!video[Working the climbing system at the base of the tree before heading up.](/lessons/clip-system.mp4)
 
 ### Steps
 1. **Pick your tie-in point (TIP):** a strong, live union high in the tree, centered over your work area.
@@ -469,6 +513,8 @@ The rope goes over the tie-in point and both ends come back to you. You pull on 
 The rope is anchored, and you climb up one fixed line with mechanical devices. It's **faster and more efficient** on tall trees, but needs more gear and more training.
 
 ### Which to learn first
+
+![Doubled rope compared with single rope. Start with doubled rope.](/lessons/mrs-vs-srs.svg)
 Start with **doubled rope.** Learn friction hitches, tending slack and descending with control. Move to single rope later with hands-on instruction, using the gear maker's setup exactly.$tic$ where product_id='course' and title=$tic$Doubled rope (MRS) vs. single rope (SRS)$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
 select 'course', $tic$Climbing the tree$tic$, 402, $tic$Doubled rope (MRS) vs. single rope (SRS)$tic$, $tic$The two main climbing systems, and which to start with.$tic$, $tic$### Doubled rope technique (MRS / DdRT)
@@ -478,13 +524,19 @@ The rope goes over the tie-in point and both ends come back to you. You pull on 
 The rope is anchored, and you climb up one fixed line with mechanical devices. It's **faster and more efficient** on tall trees, but needs more gear and more training.
 
 ### Which to learn first
+
+![Doubled rope compared with single rope. Start with doubled rope.](/lessons/mrs-vs-srs.svg)
 Start with **doubled rope.** Learn friction hitches, tending slack and descending with control. Move to single rope later with hands-on instruction, using the gear maker's setup exactly.$tic$
 where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Doubled rope (MRS) vs. single rope (SRS)$tic$);
 
 update public.lessons set module=$tic$Climbing the tree$tic$, position=403, description=$tic$Getting up, getting where the work is, and staying balanced.$tic$, body=$tic$### Ascending
+
+!video[Ascending the trunk. Watch the steady rhythm: move, tend the system, move again.](/lessons/clip-ascent.mp4)
 On doubled rope, use body thrust (pull down on the rope while lifting your legs) or a foot-lock or footloop. Tend your hitch as you go so there's no slack. Rest whenever you need to: hang in your saddle and breathe.
 
 ### Moving in the canopy
+
+!video[High in the tree, staying tied in while moving around the stem.](/lessons/clip-canopy.mp4)
 - Keep your rope **above you** as much as you can. The higher your tie-in, the less you'll swing.
 - Use **redirects** to change the angle of your rope and reduce swing.
 - Think about where you'd swing if your feet slipped. Avoid swinging into the trunk or limbs.
@@ -493,9 +545,13 @@ On doubled rope, use body thrust (pull down on the rope while lifting your legs)
 Face the tie-in point and walk backward out along a limb, with your rope tight. Your rope holds you and the limb is just footing. Never trust a limb you haven't checked.$tic$ where product_id='course' and title=$tic$Ascending, moving around the canopy and limb walking$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
 select 'course', $tic$Climbing the tree$tic$, 403, $tic$Ascending, moving around the canopy and limb walking$tic$, $tic$Getting up, getting where the work is, and staying balanced.$tic$, $tic$### Ascending
+
+!video[Ascending the trunk. Watch the steady rhythm: move, tend the system, move again.](/lessons/clip-ascent.mp4)
 On doubled rope, use body thrust (pull down on the rope while lifting your legs) or a foot-lock or footloop. Tend your hitch as you go so there's no slack. Rest whenever you need to: hang in your saddle and breathe.
 
 ### Moving in the canopy
+
+!video[High in the tree, staying tied in while moving around the stem.](/lessons/clip-canopy.mp4)
 - Keep your rope **above you** as much as you can. The higher your tie-in, the less you'll swing.
 - Use **redirects** to change the angle of your rope and reduce swing.
 - Think about where you'd swing if your feet slipped. Avoid swinging into the trunk or limbs.
@@ -505,6 +561,10 @@ Face the tie-in point and walk backward out along a limb, with your rope tight. 
 where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Ascending, moving around the canopy and limb walking$tic$);
 
 update public.lessons set module=$tic$Climbing the tree$tic$, position=404, description=$tic$Two points of attachment: when you need them and how to use them.$tic$, body=$tic$The rule: **you are always attached to the tree.** From the moment your feet leave the ground until they're back on it.
+
+![Two points of attachment: the climbing line above and a lanyard around the trunk.](/lessons/two-points.svg)
+
+![Tied in at the trunk with a lanyard while working the rope.](/lessons/photo-tiedin.jpg)
 
 ### When to use two points of attachment
 - Whenever you're using a **cutting tool,** including a handsaw or pole saw
@@ -516,6 +576,10 @@ Your lanyard is usually the second point. Wrap it around the trunk or a strong l
 > **Safety:** Never cut with your rope or lanyard near the blade. Know where your lines are before every cut. That's true for a handsaw too.$tic$ where product_id='course' and title=$tic$Tying in twice and staying tied in$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
 select 'course', $tic$Climbing the tree$tic$, 404, $tic$Tying in twice and staying tied in$tic$, $tic$Two points of attachment: when you need them and how to use them.$tic$, $tic$The rule: **you are always attached to the tree.** From the moment your feet leave the ground until they're back on it.
+
+![Two points of attachment: the climbing line above and a lanyard around the trunk.](/lessons/two-points.svg)
+
+![Tied in at the trunk with a lanyard while working the rope.](/lessons/photo-tiedin.jpg)
 
 ### When to use two points of attachment
 - Whenever you're using a **cutting tool,** including a handsaw or pole saw
@@ -601,6 +665,8 @@ update public.lessons set module=$tic$Chainsaw work aloft$tic$, position=502, de
 - **Sharp, correctly tensioned chain:** a dull chain makes you push, and pushing causes accidents.
 
 ### Kickback: know the zone
+
+![The kickback zone is the upper quarter of the bar tip.](/lessons/kickback.svg)
 The **upper quarter of the bar tip** is the kickback zone. If it touches wood while the chain is moving, the saw can jump back toward you in an instant. Never cut with the tip, keep your body out of line with the bar, and let the chain brake do its job.
 
 ### PPE for saw work
@@ -616,6 +682,8 @@ select 'course', $tic$Chainsaw work aloft$tic$, 502, $tic$Saw safety features an
 - **Sharp, correctly tensioned chain:** a dull chain makes you push, and pushing causes accidents.
 
 ### Kickback: know the zone
+
+![The kickback zone is the upper quarter of the bar tip.](/lessons/kickback.svg)
 The **upper quarter of the bar tip** is the kickback zone. If it touches wood while the chain is moving, the saw can jump back toward you in an instant. Never cut with the tip, keep your body out of line with the bar, and let the chain brake do its job.
 
 ### PPE for saw work
@@ -655,11 +723,15 @@ where not exists (select 1 from public.lessons where product_id='course' and tit
 
 update public.lessons set module=$tic$Chainsaw work aloft$tic$, position=504, description=$tic$The basic cuts for pruning and for taking wood down in controlled pieces.$tic$, body=$tic$### Pruning cuts
 Use the **three-cut method** on bigger limbs so the bark doesn't tear:
+
+![The three-cut method. Cut 3 goes just outside the branch collar.](/lessons/three-cut.svg)
 1. **Undercut** a few inches out from the trunk
 2. **Top cut** a bit farther out, so the limb drops cleanly
 3. **Final cut** just outside the **branch collar** (the swollen ring where the limb meets the trunk). Don't cut flush, and don't leave a long stub.
 
 ### Taking wood down in pieces
+
+![Notch, back cut and hinge. The hinge steers the piece as it falls.](/lessons/notch-hinge.svg)
 - **Drop cuts:** small pieces cut and dropped into a clear drop zone.
 - **Notch and back cut:** a notch on the side you want the piece to fall toward, and a back cut that leaves a **hinge** of wood to control the fall.
 - **Rigged pieces:** tied off and lowered by the ground crew (see the rigging module).
@@ -673,11 +745,15 @@ Use the **three-cut method** on bigger limbs so the bark doesn't tear:
 insert into public.lessons (product_id, module, position, title, description, body)
 select 'course', $tic$Chainsaw work aloft$tic$, 504, $tic$Cuts aloft: pruning, notches and pieces$tic$, $tic$The basic cuts for pruning and for taking wood down in controlled pieces.$tic$, $tic$### Pruning cuts
 Use the **three-cut method** on bigger limbs so the bark doesn't tear:
+
+![The three-cut method. Cut 3 goes just outside the branch collar.](/lessons/three-cut.svg)
 1. **Undercut** a few inches out from the trunk
 2. **Top cut** a bit farther out, so the limb drops cleanly
 3. **Final cut** just outside the **branch collar** (the swollen ring where the limb meets the trunk). Don't cut flush, and don't leave a long stub.
 
 ### Taking wood down in pieces
+
+![Notch, back cut and hinge. The hinge steers the piece as it falls.](/lessons/notch-hinge.svg)
 - **Drop cuts:** small pieces cut and dropped into a clear drop zone.
 - **Notch and back cut:** a notch on the side you want the piece to fall toward, and a back cut that leaves a **hinge** of wood to control the fall.
 - **Rigged pieces:** tied off and lowered by the ground crew (see the rigging module).
@@ -798,6 +874,8 @@ where not exists (select 1 from public.lessons where product_id='course' and tit
 
 update public.lessons set module=$tic$Rigging and groundwork$tic$, position=701, description=$tic$How crews lower heavy wood without dropping it.$tic$, body=$tic$When a limb can't be dropped freely, it's **rigged:** tied off and lowered with a rope.
 
+![A basic rigging system: block above, piece tied off, lowering device at the base.](/lessons/rigging-system.svg)
+
 ### The parts
 - **Rigging line:** a strong rope made for rigging (separate from climbing line, never mixed up)
 - **Rigging block or pulley:** hung in the tree above the piece, so the rope runs smoothly
@@ -810,6 +888,8 @@ A heavy piece falling even a short distance creates huge forces. The lowering de
 > **Safety:** Rigging forces can break gear and tie-in points. Rigging is planned by experienced people. When you're learning, you run the rope while someone experienced calls the plan.$tic$ where product_id='course' and title=$tic$Rigging blocks, lowering devices and friction$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
 select 'course', $tic$Rigging and groundwork$tic$, 701, $tic$Rigging blocks, lowering devices and friction$tic$, $tic$How crews lower heavy wood without dropping it.$tic$, $tic$When a limb can't be dropped freely, it's **rigged:** tied off and lowered with a rope.
+
+![A basic rigging system: block above, piece tied off, lowering device at the base.](/lessons/rigging-system.svg)
 
 ### The parts
 - **Rigging line:** a strong rope made for rigging (separate from climbing line, never mixed up)
@@ -1079,6 +1159,8 @@ update public.lessons set module=$tic$Building your own lane$tic$, position=903,
 - Ask the customer what they want, and what's bugging them about the tree
 
 ### Build the price
+
+![Every price is built from the same five parts.](/lessons/pricing-formula.svg)
 **Time × crew rate + equipment + disposal + profit.** Add more for difficult access, big targets or rigging-heavy work. Write it all down so you get faster every time.
 
 ### Present the quote
@@ -1090,6 +1172,8 @@ select 'course', $tic$Building your own lane$tic$, 903, $tic$Pricing and estimat
 - Ask the customer what they want, and what's bugging them about the tree
 
 ### Build the price
+
+![Every price is built from the same five parts.](/lessons/pricing-formula.svg)
 **Time × crew rate + equipment + disposal + profit.** Add more for difficult access, big targets or rigging-heavy work. Write it all down so you get faster every time.
 
 ### Present the quote
@@ -1146,6 +1230,8 @@ where not exists (select 1 from public.lessons where product_id='guide' and titl
 
 update public.lessons set module=$tic$The "Six Figure" Tree Climber Guide$tic$, position=102, description=$tic$Work backward from the goal so you know what it takes.$tic$, body=$tic$$100,000 a year sounds big. Broken down, it's a plan:
 
+![$100,000 a year, broken into month, week and day.](/lessons/six-figure-math.svg)
+
 - About **$8,350 a month**
 - About **$1,925 a week**
 - About **$385 a day,** working 5 days a week for 52 weeks
@@ -1158,6 +1244,8 @@ Write down your current weekly earnings. Then write the gap to $1,925. Every cha
 > Taxes, gear, insurance and slow seasons come out of what you earn. Plan for them, and talk to an accountant once you're self-employed.$tic$ where product_id='guide' and title=$tic$The math: how $100k breaks down$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
 select 'guide', $tic$The "Six Figure" Tree Climber Guide$tic$, 102, $tic$The math: how $100k breaks down$tic$, $tic$Work backward from the goal so you know what it takes.$tic$, $tic$$100,000 a year sounds big. Broken down, it's a plan:
+
+![$100,000 a year, broken into month, week and day.](/lessons/six-figure-math.svg)
 
 - About **$8,350 a month**
 - About **$1,925 a week**
@@ -1226,6 +1314,8 @@ where not exists (select 1 from public.lessons where product_id='guide' and titl
 update public.lessons set module=$tic$The "Six Figure" Tree Climber Guide$tic$, position=105, description=$tic$Stop working cheap. Price for skill, safety and profit.$tic$, body=$tic$The fastest way to stay broke in tree work is underpricing.
 
 ### Price every job on purpose
+
+![The five parts of every job price.](/lessons/pricing-formula.svg)
 **Labor (hours × crew) + equipment + disposal + overhead + profit.**
 
 - **Overhead** is insurance, truck, phone, marketing and gear replacement. Every job has to pay its share.
@@ -1239,6 +1329,8 @@ insert into public.lessons (product_id, module, position, title, description, bo
 select 'guide', $tic$The "Six Figure" Tree Climber Guide$tic$, 105, $tic$Pricing that actually pays$tic$, $tic$Stop working cheap. Price for skill, safety and profit.$tic$, $tic$The fastest way to stay broke in tree work is underpricing.
 
 ### Price every job on purpose
+
+![The five parts of every job price.](/lessons/pricing-formula.svg)
 **Labor (hours × crew) + equipment + disposal + overhead + profit.**
 
 - **Overhead** is insurance, truck, phone, marketing and gear replacement. Every job has to pay its share.

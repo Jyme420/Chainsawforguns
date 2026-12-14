@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Parts of a doubled-rope climbing system" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="640" height="400" fill="#fbfaf6"/>
+<path d="M450.0 380 L456.0 50 L484.0 50 L490.0 380 Z" fill="#7a5434"/>
+<line x1="0" y1="380" x2="640" y2="380" stroke="#1f2a24" stroke-width="2"/>
+<path d="M455 60 Q520 40 600 70" stroke="#7a5434" stroke-width="16" fill="none" stroke-linecap="round"/>
+<path d="M470 60 L300 160" stroke="#ff6a13" stroke-width="4"/>
+<path d="M470 60 L322 210" stroke="#ff6a13" stroke-width="4"/>
+<circle cx="470" cy="60" r="7" fill="#1f2a24"/>
+<circle cx="300" cy="140" r="16" fill="#6b4226"/><ellipse cx="300" cy="126" rx="26" ry="5" fill="#111"/><rect x="288" y="110" width="24" height="15" rx="5" fill="#111"/>
+<path d="M300 156 L300 235" stroke="#1f2a24" stroke-width="14" stroke-linecap="round"/>
+<path d="M300 235 L345 300 L360 370" stroke="#1f2a24" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M300 235 L330 290 L410 300" stroke="#1f2a24" stroke-width="10" fill="none" stroke-linecap="round"/>
+<rect x="284" y="215" width="34" height="26" rx="6" fill="#14452f"/>
+<path d="M290 236 Q301 250 312 236" stroke="#e9c46a" stroke-width="4" fill="none"/>
+<rect x="311" y="200" width="10" height="16" rx="5" fill="none" stroke="#1f2a24" stroke-width="3"/>
+<path d="M322 210 L322 330" stroke="#ff6a13" stroke-width="4" stroke-dasharray="2 0"/>
+<path d="M318 175 l8 0 l0 22 l-8 0 z" fill="#e9c46a"/>
+<path d="M300 220 Q380 230 452 215" stroke="#2a6f97" stroke-width="5" fill="none"/>
+<line x1="300" y1="121" x2="180" y2="60" stroke="#6b7a72" stroke-width="1.2"/><circle cx="300" cy="121" r="3" fill="#ff6a13"/><text x="174" y="64" font-size="14" fill="#1f2a24" text-anchor="end" font-weight="600">Helmet</text>
+<line x1="301" y1="243" x2="170" y2="250" stroke="#6b7a72" stroke-width="1.2"/><circle cx="301" cy="243" r="3" fill="#ff6a13"/><text x="164" y="254" font-size="14" fill="#1f2a24" text-anchor="end" font-weight="600">Saddle bridge</text>
+<line x1="316" y1="207" x2="170" y2="200" stroke="#6b7a72" stroke-width="1.2"/><circle cx="316" cy="207" r="3" fill="#ff6a13"/><text x="164" y="204" font-size="14" fill="#1f2a24" text-anchor="end" font-weight="600">Locking carabiner</text>
+<line x1="322" y1="186" x2="170" y2="150" stroke="#6b7a72" stroke-width="1.2"/><circle cx="322" cy="186" r="3" fill="#ff6a13"/><text x="164" y="154" font-size="14" fill="#1f2a24" text-anchor="end" font-weight="600">Friction hitch</text>
+<line x1="400" y1="222" x2="420" y2="330" stroke="#6b7a72" stroke-width="1.2"/><circle cx="400" cy="222" r="3" fill="#ff6a13"/><text x="426" y="334" font-size="14" fill="#1f2a24" text-anchor="start" font-weight="600">Lanyard (2nd attachment)</text>
+<line x1="470" y1="60" x2="520" y2="130" stroke="#6b7a72" stroke-width="1.2"/><circle cx="470" cy="60" r="3" fill="#ff6a13"/><text x="526" y="134" font-size="14" fill="#1f2a24" text-anchor="start" font-weight="600">Tie-in point</text>
+<line x1="322" y1="320" x2="200" y2="355" stroke="#6b7a72" stroke-width="1.2"/><circle cx="322" cy="320" r="3" fill="#ff6a13"/><text x="194" y="359" font-size="14" fill="#1f2a24" text-anchor="end" font-weight="600">Climbing line tail</text>
+
+</svg>

@@ -16,6 +16,8 @@ Read it once all the way through. Then come back to the chapter that fits where 
 
 $100,000 a year sounds big. Broken down, it's a plan:
 
+![$100,000 a year, broken into month, week and day.](/lessons/six-figure-math.svg)
+
 - About **$8,350 a month**
 - About **$1,925 a week**
 - About **$385 a day,** working 5 days a week for 52 weeks
@@ -64,6 +66,8 @@ Many companies pay estimators a base plus commission on jobs sold. Others pay a 
 The fastest way to stay broke in tree work is underpricing.
 
 ### Price every job on purpose
+
+![The five parts of every job price.](/lessons/pricing-formula.svg)
 **Labor (hours × crew) + equipment + disposal + overhead + profit.**
 
 - **Overhead** is insurance, truck, phone, marketing and gear replacement. Every job has to pay its share.

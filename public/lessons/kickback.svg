@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="The kickback zone on a chainsaw bar" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="640" height="400" fill="#fbfaf6"/>
+<rect x="80" y="150" width="190" height="110" rx="24" fill="#ff6a13"/>
+<rect x="100" y="125" width="120" height="30" rx="12" fill="#222"/>
+<rect x="260" y="180" width="300" height="50" rx="25" fill="#c9ced3" stroke="#555" stroke-width="2"/>
+<path d="M535 180 A25 25 0 0 1 560 205 L535 205 Z" fill="#e63946" opacity=".85"/>
+<text x="560" y="150" font-size="16" font-weight="800" fill="#e63946" text-anchor="end">KICKBACK ZONE</text>
+<line x1="545" y1="190" x2="545" y2="158" stroke="#e63946" stroke-width="2"/>
+<text x="270" y="275" font-size="14" fill="#1f2a24">Upper quarter of the bar tip. If it touches</text>
+<text x="270" y="295" font-size="14" fill="#1f2a24">wood while the chain moves, the saw can</text>
+<text x="270" y="315" font-size="14" fill="#1f2a24">kick back toward you.</text>
+<path d="M500 120 Q420 60 330 100" stroke="#e63946" stroke-width="3" fill="none" marker-end="url(#k)"/>
+<defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e63946"/></marker></defs>
+<text x="20" y="380" font-size="14" fill="#1f2a24" font-weight="700">Both hands on the saw. Body out of line with the bar. Chain brake tested.</text>
+</svg>

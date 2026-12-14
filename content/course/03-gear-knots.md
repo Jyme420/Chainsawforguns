@@ -5,6 +5,10 @@
 
 Your climbing system is a chain. Every link has to be strong, compatible and used the right way.
 
+![The main parts of a doubled-rope climbing system.](/lessons/climbing-system.svg)
+
+![A working climber's saddle, bridge and gear. Notice how the rope runs from the saddle up to the tie-in.](/lessons/photo-gear.jpg)
+
 ### The main parts
 - **Saddle:** an arborist harness with a bridge (a short rope or strap across the front) where you connect your climbing system. It's built for hanging comfortably for hours.
 - **Climbing line:** arborist rope, usually 11 to 13 mm. Static or low-stretch, made for friction hitches and tree work.
@@ -43,6 +47,8 @@ Gates must close and lock on their own every time. Look for **cracks, sharp edge
 
 You need a short list of knots that you can tie with your eyes closed. Practice each one 50 times on the ground.
 
+> **Watch it tied:** step-by-step animations of every knot in this lesson are at [Animated Knots: arborist knots](https://www.animatedknots.com/arborist-knots), including the [Blake's hitch](https://www.animatedknots.com/blakes-hitch-knot). Watch one, then tie it 50 times.
+
 ### Figure eight stopper
 Tied at the end of your climbing line so the rope can't slip through your system. **Every climbing line gets a stopper knot.**
 
@@ -67,6 +73,8 @@ Fast, adjustable hitch for securing rope to a carabiner or tool.
 > How to get your rope into the tree from the ground.
 
 You don't climb to get your rope up. You **throw** it.
+
+!video[Working the climbing system at the base of the tree before heading up.](/lessons/clip-system.mp4)
 
 ### Steps
 1. **Pick your tie-in point (TIP):** a strong, live union high in the tree, centered over your work area.

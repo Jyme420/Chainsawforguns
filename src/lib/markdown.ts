@@ -1,9 +1,18 @@
 // A small Markdown renderer for lesson text: headings, paragraphs, lists, checklists,
 // tables, quotes and **bold**. Everything is HTML-escaped first, so lesson text can't inject code.
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const inline = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>");
+const safeUrl = (u: string) => (/^(https:\/\/|\/(?!\/))/.test(u) ? u : "#");
+const inline = (s: string) => esc(s)
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => {
+    const url = safeUrl(u.replace(/&amp;/g, "&"));
+    const ext = url.startsWith("https://");
+    return `<a href="${esc(url)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`;
+  })
+  .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>");
 
-export function renderMarkdown(md: string): string {
+export function renderMarkdown(md: string, opts: { figPrefix?: string } = {}): string {
+  let fig = 0;
+  const figLabel = () => `Figure ${opts.figPrefix ? opts.figPrefix : ""}${opts.figPrefix ? String.fromCharCode(97 + fig++) : ++fig}`;
   const lines = md.replace(/\r/g, "").split("\n");
   const out: string[] = [];
   let i = 0;
@@ -15,10 +24,21 @@ export function renderMarkdown(md: string): string {
       const level = Math.min(4, m[1].length + 1);
       out.push(`<h${level}>${inline(m[2])}</h${level}>`); i++; continue;
     }
+    if ((m = line.match(/^!(video)?\[([^\]]*)\]\(([^)\s]+)\)\s*$/))) {
+      const url = esc(safeUrl(m[3])), cap = inline(m[2]);
+      const media = m[1]
+        ? `<video src="${url}" poster="${url.replace(/\.mp4$/, ".jpg")}" controls playsinline muted loop preload="none"></video>`
+        : `<img src="${url}" alt="${esc(m[2])}" loading="lazy">`;
+      out.push(`<figure class="${m[1] ? "fig vid" : "fig"}">${media}<figcaption><b>${m[1] ? "Video" : figLabel()}.</b> ${cap}</figcaption></figure>`);
+      i++; continue;
+    }
     if (line.startsWith(">")) {
       const buf: string[] = [];
       while (i < lines.length && lines[i].startsWith(">")) buf.push(lines[i++].replace(/^>\s?/, ""));
-      out.push(`<blockquote>${inline(buf.join(" "))}</blockquote>`); continue;
+      const text = buf.join(" ");
+      const kind = /^\*\*Safety/i.test(text) ? "safety" : /^\*\*Watch/i.test(text) ? "watch" : "note";
+      const shown = kind === "note" ? text : text.replace(/^\*\*[^*]+:\*\*\s*/, "");
+      out.push(`<blockquote class="${kind}">${inline(shown)}</blockquote>`); continue;
     }
     if (line.startsWith("|")) {
       const rows: string[][] = [];
@@ -45,8 +65,8 @@ export function renderMarkdown(md: string): string {
       out.push(`<${tag}${check ? ' class="checklist"' : ""}>${items.join("")}</${tag}>`);
       continue;
     }
-    const buf: string[] = [];
-    while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|>|\||\s*([-*]|\d+\.)\s)/.test(lines[i])) buf.push(lines[i++]);
+    const buf: string[] = [lines[i++]];
+    while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|>|\||!|\s*([-*]|\d+\.)\s)/.test(lines[i])) buf.push(lines[i++]);
     out.push(`<p>${inline(buf.join(" "))}</p>`);
   }
   return out.join("\n");

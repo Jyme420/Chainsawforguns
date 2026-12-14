@@ -31,6 +31,8 @@ Begin with pruning, deadwood and clean-up jobs. Build reviews, savings and reput
 - Ask the customer what they want, and what's bugging them about the tree
 
 ### Build the price
+
+![Every price is built from the same five parts.](/lessons/pricing-formula.svg)
 **Time × crew rate + equipment + disposal + profit.** Add more for difficult access, big targets or rigging-heavy work. Write it all down so you get faster every time.
 
 ### Present the quote

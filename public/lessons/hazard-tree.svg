@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Warning signs on a hazard tree" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="640" height="400" fill="#fbfaf6"/>
+<line x1="0" y1="370" x2="640" y2="370" stroke="#1f2a24" stroke-width="2"/>
+<path d="M300 370 L310 80 L340 80 L352 370 Z" fill="#7a5434"/>
+<path d="M318 160 L270 100 L170 70" stroke="#7a5434" stroke-width="12" fill="none" stroke-linecap="round"/>
+<path d="M333 120 L420 70 L520 60" stroke="#9b8a76" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M470 64 l12 -14 M495 62 l10 12" stroke="#9b8a76" stroke-width="4"/>
+<path d="M220 82 L200 150" stroke="#9b8a76" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="290" cy="80" rx="130" ry="45" fill="#3f8f5f" opacity=".35"/>
+<path d="M325 210 l4 20 l-5 15 l6 22" stroke="#111" stroke-width="3" fill="none"/>
+<ellipse cx="337" cy="300" rx="9" ry="16" fill="#2b1a0f"/>
+<path d="M352 352 q14 -16 26 0 z" fill="#d9b38c"/><path d="M360 362 q10 -10 18 0 z" fill="#d9b38c"/>
+<path d="M310 82 L300 40 M340 82 L352 40" stroke="#7a5434" stroke-width="9" stroke-linecap="round"/>
+<line x1="480" y1="62" x2="440" y2="135" stroke="#6b7a72" stroke-width="1.2"/><circle cx="480" cy="62" r="3" fill="#ff6a13"/><text x="446" y="139" font-size="14" fill="#1f2a24" text-anchor="start" font-weight="600">Dead limb: no leaves</text>
+<line x1="205" y1="140" x2="30" y2="215" stroke="#6b7a72" stroke-width="1.2"/><circle cx="205" cy="140" r="3" fill="#ff6a13"/><text x="36" y="219" font-size="14" fill="#1f2a24" text-anchor="start" font-weight="600">Hanger: broken limb stuck up high</text>
+<line x1="327" y1="235" x2="420" y2="215" stroke="#6b7a72" stroke-width="1.2"/><circle cx="327" cy="235" r="3" fill="#ff6a13"/><text x="426" y="219" font-size="14" fill="#1f2a24" text-anchor="start" font-weight="600">Crack or split</text>
+<line x1="337" y1="300" x2="420" y2="290" stroke="#6b7a72" stroke-width="1.2"/><circle cx="337" cy="300" r="3" fill="#ff6a13"/><text x="426" y="294" font-size="14" fill="#1f2a24" text-anchor="start" font-weight="600">Cavity / rot</text>
+<line x1="368" y1="350" x2="430" y2="345" stroke="#6b7a72" stroke-width="1.2"/><circle cx="368" cy="350" r="3" fill="#ff6a13"/><text x="436" y="349" font-size="14" fill="#1f2a24" text-anchor="start" font-weight="600">Mushrooms at the base</text>
+<line x1="326" y1="48" x2="345" y2="22" stroke="#6b7a72" stroke-width="1.2"/><circle cx="326" cy="48" r="3" fill="#ff6a13"/><text x="351" y="26" font-size="14" fill="#1f2a24" text-anchor="start" font-weight="600">Tight V-union, bark trapped inside</text>
+
+</svg>

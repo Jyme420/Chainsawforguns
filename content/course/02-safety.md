@@ -37,6 +37,8 @@ Helmet strapped, glasses on, gloves handy, nothing loose, phone secured.
 
 Every pro crew starts with a **job briefing**, a short talk where everyone learns the plan.
 
+
+
 ### What a job briefing covers
 1. What work is being done, and in what order
 2. Hazards: power lines, dead wood, roads, structures, weather, insects
@@ -47,6 +49,8 @@ Every pro crew starts with a **job briefing**, a short talk where everyone learn
 ### The drop zone
 The drop zone is the area where wood or tools could fall. Mark it with cones or tape.
 
+![Top view of a drop zone. The groundie waits outside the cones until the climber answers "Come in."](/lessons/drop-zone.svg)
+
 - Nobody enters without the climber's OK. Use the call **"Coming in?"** and wait for **"Come in."**
 - The climber calls **"Headache!"** or **"Stand clear!"** before anything drops.
 - Keep customers, pets and kids far outside it.
@@ -55,6 +59,8 @@ The drop zone is the area where wood or tools could fall. Mark it with cones or 
 > How to look at a tree from the ground and decide whether it's safe to climb.
 
 Before you climb, walk all the way around the tree and look up. You're inspecting your workplace.
+
+![Warning signs to look for from the ground before any climb.](/lessons/hazard-tree.svg)
 
 ### Warning signs
 - **Dead wood:** dead limbs (no leaves, flaking bark) can break off when touched
@@ -74,6 +80,8 @@ If the tie-in point is questionable, or the tree is dead, cracked or badly decay
 > The rule that never bends.
 
 Electrocution is one of the top causes of death in tree work. Electricity can jump to you through branches, tools and wet rope, and you don't have to touch the line itself to be killed.
+
+![Keep at least 10 feet between you, your tools and any overhead line.](/lessons/power-line.svg)
 
 ### The rules
 - **Assume every line is live,** including service drops to houses.

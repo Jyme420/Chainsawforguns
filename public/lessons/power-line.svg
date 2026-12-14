@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Minimum distance from power lines" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="640" height="400" fill="#fbfaf6"/>
+<line x1="0" y1="370" x2="640" y2="370" stroke="#1f2a24" stroke-width="2"/>
+<rect x="560" y="60" width="12" height="310" fill="#8a7a66"/><line x1="460" y1="80" x2="640" y2="80" stroke="#222" stroke-width="3"/>
+<path d="M0 85 Q300 110 572 80" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M205.0 370 L211.0 140 L229.0 140 L235.0 370 Z" fill="#7a5434"/><ellipse cx="220" cy="120" rx="150" ry="70" fill="#3f8f5f" opacity=".35"/>
+<path d="M240 150 L330 120" stroke="#7a5434" stroke-width="10" stroke-linecap="round"/>
+<line x1="330" y1="120" x2="455" y2="96" stroke="#ff6a13" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="345" y="140" font-size="16" font-weight="800" fill="#ff6a13">10 ft minimum</text>
+<text x="345" y="160" font-size="13" fill="#1f2a24">(more for higher voltage)</text>
+<path d="M455 96 l-8 -12 l14 6 l-10 4 l12 6" stroke="#f2c200" stroke-width="3" fill="none"/>
+<text x="20" y="40" font-size="15" font-weight="800" fill="#1f2a24">Assume every line is live. Keep yourself, ropes and tools away.</text>
+<text x="20" y="395" font-size="13" fill="#6b7a72">Untrained workers: stay at least 10 feet away. Branches touching a line: call the utility.</text>
+</svg>

@@ -5,7 +5,11 @@
 
 Welcome to Trees Into Cashflow. You probably found this course through the video: a guy in a cowboy hat, up a pine tree, working the rope. This course takes you from that video to your first paid day in a tree. You can run a chainsaw aloft, or build your income without one. Both paths are in here.
 
+!video[The climb from the video. By the end of this course you'll know every part of what you see here.](/lessons/clip-ascent.mp4)
+
 ### What you'll be able to do by the end
+
+
 - Pick, inspect and wear the right climbing gear
 - Tie the knots every climber uses, without looking
 - Set a line, get up a tree and move around it while staying tied in
@@ -28,6 +32,8 @@ Work near power lines (that needs special line-clearance certification), crane r
 > Saw work aloft, climbing, groundwork, rigging, sales and more. Where the money is.
 
 Most people think tree work means running a chainsaw. On a real crew, the saw is one tool. The money goes to the people who can **climb, cut safely aloft, rig, move wood and sell the job.** Some roles need a saw and some don't. You pick your path.
+
+![Two paths into tree work. Both start with learning to climb safely, and both can lead to your own business.](/lessons/two-paths.svg)
 
 ### Roles on a tree crew
 | Role | What you do | Why it pays |

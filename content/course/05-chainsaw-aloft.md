@@ -29,6 +29,8 @@ You should already be able to:
 - **Sharp, correctly tensioned chain:** a dull chain makes you push, and pushing causes accidents.
 
 ### Kickback: know the zone
+
+![The kickback zone is the upper quarter of the bar tip.](/lessons/kickback.svg)
 The **upper quarter of the bar tip** is the kickback zone. If it touches wood while the chain is moving, the saw can jump back toward you in an instant. Never cut with the tip, keep your body out of line with the bar, and let the chain brake do its job.
 
 ### PPE for saw work
@@ -58,11 +60,15 @@ The groundie can send the saw up on a tool line. The climber takes it, clips it 
 
 ### Pruning cuts
 Use the **three-cut method** on bigger limbs so the bark doesn't tear:
+
+![The three-cut method. Cut 3 goes just outside the branch collar.](/lessons/three-cut.svg)
 1. **Undercut** a few inches out from the trunk
 2. **Top cut** a bit farther out, so the limb drops cleanly
 3. **Final cut** just outside the **branch collar** (the swollen ring where the limb meets the trunk). Don't cut flush, and don't leave a long stub.
 
 ### Taking wood down in pieces
+
+![Notch, back cut and hinge. The hinge steers the piece as it falls.](/lessons/notch-hinge.svg)
 - **Drop cuts:** small pieces cut and dropped into a clear drop zone.
 - **Notch and back cut:** a notch on the side you want the piece to fall toward, and a back cut that leaves a **hinge** of wood to control the fall.
 - **Rigged pieces:** tied off and lowered by the ground crew (see the rigging module).
