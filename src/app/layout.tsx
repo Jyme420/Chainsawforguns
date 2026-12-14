@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Trees Into Cashflow",
   description: "Learn to climb trees and get paid without picking up a chainsaw.",
   icons: { icon: [{ url: "/logo.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }], apple: "/apple-touch-icon.png" },
-  openGraph: { siteName: "Trees Into Cashflow", images: ["https://treesintocashflow.com/share-3.jpg"] },
+  openGraph: { siteName: "Trees Into Cashflow", images: ["https://treesintocashflow.com/share-4.jpg"] },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
