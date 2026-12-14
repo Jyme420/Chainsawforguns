@@ -26,7 +26,7 @@
 #tic-help .done{text-align:center;padding:10px 0}#tic-help .done b{display:block;font-size:20px;margin-bottom:6px}
 #tic-help .hp{position:absolute;left:-9999px}
 #tic-help :focus-visible,#tic-help-btn:focus-visible{outline:3px solid #ff6a13;outline-offset:2px}
-@media(max-width:600px){#tic-help-btn{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:46px;height:46px;padding:0;justify-content:center;opacity:.92}#tic-help-btn .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#tic-help{right:10px;bottom:66px}body{padding-bottom:64px}}
+@media(max-width:600px){#tic-help-btn{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:46px;height:46px;padding:0;justify-content:center;opacity:.92}#tic-help-btn .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#tic-help{left:8px;right:8px;width:auto;bottom:66px;max-height:calc(100svh - 84px);overscroll-behavior:contain}body{padding-bottom:64px}}
 @media print{#tic-help-btn,#tic-help{display:none}}`;
   const st = document.createElement("style");
   st.textContent = css;
@@ -71,9 +71,22 @@
   const send = box.querySelector(".send");
   const bodyEl = box.querySelector(".body");
 
+  // Phones: when the keyboard opens, keep the whole form inside the visible area (it scrolls inside).
+  const phone = () => matchMedia("(max-width:600px)").matches;
+  const vv = window.visualViewport;
+  const fit = () => {
+    if (box.hidden || !phone() || !vv) { box.style.top = box.style.bottom = box.style.maxHeight = ""; return; }
+    const kb = window.innerHeight - vv.height > 120; // keyboard is up
+    if (kb) { box.style.top = vv.offsetTop + 8 + "px"; box.style.bottom = "auto"; box.style.maxHeight = vv.height - 16 + "px"; }
+    else { box.style.top = box.style.bottom = box.style.maxHeight = ""; }
+  };
+  if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
+  box.addEventListener("focusin", (e) => { if (phone()) setTimeout(() => { fit(); e.target.scrollIntoView({ block: "nearest" }); }, 350); });
   const open = (v) => {
     box.hidden = !v;
     btn.setAttribute("aria-expanded", String(v));
+    fit();
+    if (v && phone()) return; // don't pop the keyboard open on phones until they tap a field
     if (v) (box.querySelector("#tic-h-email").value ? box.querySelector("#tic-h-msg") : box.querySelector("#tic-h-name")).focus();
     else btn.focus();
   };
