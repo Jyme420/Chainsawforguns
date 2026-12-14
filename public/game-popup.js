@@ -17,8 +17,25 @@
 #tic-g h2{font:400 30px/1.05 Anton,Impact,sans-serif;text-transform:uppercase;margin:8px 40px 4px 0}
 #tic-g h2 em{font-style:normal;color:#ff6a13}
 #tic-g .sub{margin:0 0 10px;color:#d3e4d9;font-size:14px}
-#tic-g .sd-wrap{max-width:min(100%,calc(100svh - 330px))}
-@media (hover:none),(pointer:coarse){#tic-g .sd-wrap{max-width:min(100%,calc(100svh - 470px))}}
+#tic-g .sd-wrap{max-width:max(280px,min(100%,calc(100svh - 250px)))}
+#tic-g .sd-overlay{gap:6px;padding:12px}
+#tic-g .sd-overlay h3{font-size:clamp(26px,9vmin,40px);line-height:1}
+#tic-g .sd-overlay p{font-size:13.5px;line-height:1.35}
+#tic-g .sd-overlay small,#tic-g .sd-overlay .sd-help{font-size:11.5px}
+#tic-g .sd-hud{font-size:14px;padding-bottom:6px}
+@media (hover:none),(pointer:coarse){
+  #tic-g .sd-wrap{max-width:max(280px,min(100%,calc(100svh - 312px)))}
+  #tic-g .sd-pad{grid-template-columns:repeat(3,58px);gap:6px;margin-top:8px}
+  #tic-g .sd-pad button{height:44px}
+}
+@media (max-width:600px){
+  #tic-g-back{padding:0}
+  #tic-g{width:100%;height:100svh;max-height:none;border-radius:0;padding:calc(10px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom))}
+  #tic-g h2{font-size:23px;margin:6px 44px 2px 0}
+  #tic-g .tag{font-size:11px}
+  #tic-g .sub{font-size:13px;margin-bottom:6px}
+  #tic-g .later{margin-top:6px}
+}
 #tic-g .sd-board{display:none}
 #tic-g .later{display:block;margin:10px auto 0;background:none;border:0;color:#a9c4b3;font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer}
 @keyframes ticgf{from{opacity:0}}@keyframes ticgu{from{transform:translateY(24px) scale(.96);opacity:0}}`;
