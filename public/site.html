@@ -53,7 +53,21 @@ nav{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;display:f
 nav .tab{background:none;border:0;color:#fff;font:500 16px Archivo,sans-serif;min-height:44px;padding:0 10px;cursor:pointer;border-bottom:3px solid transparent}
 nav .tab[aria-current=page]{border-bottom-color:var(--orange)}
 .cartbtn{background:#fff;color:var(--green);border:0;border-radius:20px;min-height:40px;padding:0 14px;font:700 15px Archivo,sans-serif;cursor:pointer}
-.hero{background:var(--green);color:#fff;padding-top:clamp(24px,4vw,56px)}
+.hero{position:relative;overflow:hidden;color:#fff;padding-top:clamp(24px,4vw,56px);background:radial-gradient(60% 70% at 80% 45%,rgba(255,106,19,.28),rgba(255,106,19,0) 70%),linear-gradient(160deg,#0b241a 0%,#14452f 55%,#0f2e20 100%)}
+.hero::before{content:"";position:absolute;inset:0;background:url(poster.jpg) right center/cover;opacity:.12;filter:blur(6px) saturate(.6);pointer-events:none}
+.hero>.wrap{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font:700 14px Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#ffd9c2;margin-bottom:18px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(255,106,19,.3);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,106,19,0)}}
+.pitch h1.big{font-size:clamp(64px,9vw,132px);line-height:.9;font-weight:900;letter-spacing:-.01em}
+.pitch h1.big span{color:var(--orange);display:block}
+.pitch .kicker{font:700 clamp(22px,2.4vw,30px)/1.2 Archivo,sans-serif;color:#fff;margin:18px 0 0}
+.go.xl{font-size:19px;padding:16px 30px;min-height:56px;box-shadow:0 10px 30px rgba(255,106,19,.35);transition:transform .15s}
+.go.xl:hover{transform:translateY(-2px)}
+.vidwrap{position:relative;justify-self:center;width:min(100%,420px)}
+.vidwrap .video{width:100%;transform:rotate(1.5deg);box-shadow:0 0 0 5px var(--orange),0 30px 60px rgba(0,0,0,.45)}
+.vidtag{position:absolute;z-index:2;left:-14px;top:22px;background:var(--orange);color:#1a0d04;font:800 15px Archivo,sans-serif;padding:8px 14px;border-radius:8px;transform:rotate(-4deg);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+@media (prefers-reduced-motion:reduce){.eyebrow i{animation:none}.vidwrap .video{transform:none}}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px 56px;align-items:center}
 .pitch p{color:#d3e4d9;font-size:18px;margin:20px 0 0}
 .facts{list-style:none;display:flex;flex-wrap:wrap;gap:12px 28px;padding:20px 0 0;margin:20px 0 0;border-top:1px solid #2f6a4e;color:#d3e4d9}
@@ -167,7 +181,7 @@ dialog h3{font:800 28px "Big Shoulders Display",Impact,sans-serif;margin:0 0 8px
 @media(max-width:860px){.shop{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:0}.pair .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.styles{grid-template-columns:minmax(0,1fr)}.item{grid-template-columns:56px minmax(0,1fr)}.item svg{width:56px;height:40px}.item .r{grid-column:1/-1;justify-content:space-between}select{width:100%}}
 @media(max-width:860px){.hgrid,.split,.shop{grid-template-columns:minmax(0,1fr)}.price{position:static}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.pitch{display:contents}.pitch h1{order:1}.video{order:2}.pitch p{order:3;margin-top:0}.pitch .ctas{order:4;padding-top:0}.facts{order:5;margin-top:0}}
+@media(max-width:860px){.pitch{display:contents}.pitch h1{order:1}.eyebrow{order:0;justify-self:start}.vidwrap{order:2}.pitch .kicker{order:1;margin:-6px 0 6px}.hgrid{row-gap:16px}.vidwrap{margin:6px 0 10px}.vidtag{left:-6px}.pitch p{order:3;margin-top:0}.pitch .ctas{order:4;padding-top:0}.facts{order:5;margin-top:0}}
 @media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}.video{width:min(100%,360px)}.mods li{grid-template-columns:auto minmax(0,1fr)}.mods em{grid-column:2}}
 </style>
 </head>
@@ -185,15 +199,17 @@ dialog h3{font:800 28px "Big Shoulders Display",Impact,sans-serif;margin:0 0 8px
 <section class="hero band">
   <div class="wrap hgrid">
     <div class="pitch">
-      <h1>Climb trees and get paid without picking up a chainsaw</h1>
+      <div class="eyebrow"><i></i>Online course by Jyme Mclaurin</div>
+      <h1 class="big">Climb trees.<span>Get paid.</span></h1>
+      <p class="kicker">No chainsaw needed.</p>
       <p>The video you came here from is just the start. This course shows you how to get up a tree safely, move around in it, and turn that skill into paying work.</p>
       <div class="ctas">
-        <button class="btn go" data-go="home" data-to="enroll">Join the course</button>
+        <button class="btn go xl" data-go="home" data-to="enroll">Join the course →</button>
         <button class="btn ghost" data-go="hats">Shop cowboy hats</button>
       </div>
       <ul class="facts"><li><b>7</b> modules</li><li><b>40</b> video lessons</li><li><b>0</b> chainsaws needed</li></ul>
     </div>
-    <div class="video"><video id="vid" src="viral.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div>
+    <div class="vidwrap"><div class="vidtag">▶ Watch me climb</div><div class="video"><video id="vid" src="viral.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div></div>
   </div>
 </section>
 
