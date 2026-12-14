@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { PRODUCTS, money, type ProductId } from "@/lib/products";
-import { grantAccess, revokeAccess, setRole, deleteLesson } from "./actions";
+import { grantAccess, revokeAccess, setRole, deleteLesson, setSupportHandled } from "./actions";
 import { LessonForm, type LessonRow } from "./LessonForm";
 
 export const metadata = { title: "Admin · Trees Into Cashflow" };
@@ -16,18 +16,24 @@ function tally(rows: Hat[], key: "style" | "color" | "band" | "size") {
   return [...m.entries()].sort((a, b) => b[1] - a[1]);
 }
 
+type Help = { id: number; name: string | null; email: string; topic: string; message: string; page: string | null; handled: boolean; created_at: string };
+const TOPIC: Record<string, string> = { course: "Course", login: "Login", payment: "Payment", hats: "Hats", other: "Other" };
+
 type Buy = { user_id: string; product_id: ProductId; amount_cents: number; source: string; revoked_at: string | null; created_at: string };
 
 export default async function Admin({ searchParams }: PageProps<"/admin">) {
   const me = await requireAdmin();
   const q = String((await searchParams).q ?? "").toLowerCase().trim();
   const db = createAdminClient();
-  const [{ data: people }, { data: buys }, { data: lessons }, { data: hatRows }] = await Promise.all([
+  const [{ data: people }, { data: buys }, { data: lessons }, { data: hatRows }, { data: helpRows }] = await Promise.all([
     db.from("profiles").select("id,email,full_name,role,created_at,agreed_disclaimer_at").order("created_at", { ascending: false }),
     db.from("purchases").select("user_id,product_id,amount_cents,source,revoked_at,created_at"),
     db.from("lessons").select("id,product_id,module,position,title,description,body,video_path").order("product_id").order("position").order("id"),
     db.from("hat_interest").select("stage,email,style,color,band,size,qty,created_at").order("created_at", { ascending: false }).limit(5000),
+    db.from("support_messages").select("id,name,email,topic,message,page,handled,created_at").order("created_at", { ascending: false }).limit(300),
   ]);
+  const help = (helpRows ?? []) as Help[];
+  const openHelp = help.filter((h) => !h.handled);
   const hatAll = (hatRows ?? []) as Hat[];
   const tries = hatAll.filter((h) => h.stage === "tried");
   const hats = hatAll.filter((h) => h.stage === "email");
@@ -56,7 +62,24 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
         <div className="stat"><b>{money(revenue)}</b>sales through Stripe</div>
       </div>
 
-      <h2>Students</h2>
+      <h2>Support messages{openHelp.length ? ` (${openHelp.length} new)` : ""}</h2>
+      {help.length ? (
+        <div className="scroll"><table>
+          <thead><tr><th>From</th><th>Topic</th><th>Message</th><th>When</th><th></th></tr></thead>
+          <tbody>{help.map((h) => (
+            <tr key={h.id} style={h.handled ? { opacity: 0.55 } : undefined}>
+              <td>{h.name ?? ""}<br /><a href={`mailto:${h.email}?subject=${encodeURIComponent("Re: your Trees Into Cashflow question")}`}>{h.email}</a></td>
+              <td>{TOPIC[h.topic] ?? h.topic}</td>
+              <td style={{ whiteSpace: "pre-wrap", minWidth: 220 }}>{h.message}{h.page ? <><br /><span className="muted" style={{ fontSize: 13 }}>Sent from {h.page}</span></> : null}</td>
+              <td style={{ whiteSpace: "nowrap" }}>{day(h.created_at)}</td>
+              <td><form action={setSupportHandled}><input type="hidden" name="id" value={h.id} /><input type="hidden" name="handled" value={h.handled ? "0" : "1"} />
+                <button className="btn ghost small">{h.handled ? "Reopen" : "Mark done"}</button></form></td>
+            </tr>
+          ))}</tbody>
+        </table></div>
+      ) : <p className="muted">No support messages yet. They show up here when someone uses the Need help? button.</p>}
+
+      <h2 style={{ marginTop: 40 }}>Students</h2>
       <form className="row" style={{ margin: "0 0 12px" }}>
         <input type="text" name="q" defaultValue={q} placeholder="Search name or email" aria-label="Search students" style={{ maxWidth: 320 }} />
         <button className="btn small">Search</button>

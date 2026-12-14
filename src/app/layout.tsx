@@ -35,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <a href="/#disclaimer">Safety disclaimer &amp; copyright</a>
           <span style={{ flexBasis: "100%", fontSize: 13, opacity: 0.85 }}>Copyright © {new Date().getFullYear()} by Jyme Mclaurin · Trees Into Cashflow. All rights reserved. Course content is for enrolled students only. Do not copy or share.</span>
         </footer>
+        <script src="/support.js" defer />
       </body>
     </html>
   );

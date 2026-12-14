@@ -61,3 +61,11 @@ export async function deleteLesson(fd: FormData) {
   await createAdminClient().from("lessons").delete().eq("id", Number(fd.get("id")));
   revalidatePath("/admin");
 }
+
+export async function setSupportHandled(fd: FormData) {
+  await requireAdmin();
+  const id = Number(fd.get("id"));
+  if (!Number.isInteger(id)) return;
+  await createAdminClient().from("support_messages").update({ handled: fd.get("handled") === "1" }).eq("id", id);
+  revalidatePath("/admin");
+}

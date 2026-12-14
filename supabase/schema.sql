@@ -111,6 +111,23 @@ alter table public.hat_interest enable row level security;
 drop policy if exists "admin reads hat interest" on public.hat_interest;
 create policy "admin reads hat interest" on public.hat_interest for select using (public.is_admin());
 
+-- Support messages from the "Need help?" popup. Only the admin can read them.
+create table if not exists public.support_messages (
+  id bigint generated always as identity primary key,
+  name text,
+  email text not null,
+  topic text not null default 'other' check (topic in ('course','login','payment','hats','other')),
+  message text not null check (char_length(message) between 1 and 4000),
+  page text,
+  handled boolean not null default false,
+  created_at timestamptz not null default now()
+);
+alter table public.support_messages enable row level security;
+drop policy if exists "admin reads support" on public.support_messages;
+create policy "admin reads support" on public.support_messages for select using (public.is_admin());
+grant select, insert, update, delete on public.support_messages to service_role;
+grant select on public.support_messages to authenticated;
+
 -- Private bucket for lesson videos. Students get short-lived links from the app, never the files directly.
 insert into storage.buckets (id, name, public) values ('lessons', 'lessons', false)
   on conflict (id) do nothing;

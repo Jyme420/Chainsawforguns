@@ -398,7 +398,7 @@ document.getElementById('faq').innerHTML=faq.map(f=>`<details><summary>${f[0]}</
 
 const views=['home','hats','disclaimer'];
 function show(v,to){
-  if(!views.includes(v))v='home';
+  if(!views.includes(v)){if(v&&!to&&document.getElementById(v))to=v;v='home';}
   for(const id of views)document.getElementById(id).hidden=id!==v;
   document.querySelectorAll('nav .tab').forEach(t=>t.setAttribute('aria-current',t.dataset.go===v&&!t.dataset.to?'page':'false'));
   if(to)document.getElementById(to)?.scrollIntoView({behavior:'smooth'});else window.scrollTo(0,0);
@@ -519,5 +519,6 @@ render(false);
 </script>
 <script>document.querySelectorAll(".yr").forEach(e=>e.textContent=new Date().getFullYear())</script>
 <script src="/game.js" defer></script>
+<script src="/support.js" defer></script>
 </body>
 </html>
