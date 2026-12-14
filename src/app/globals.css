@@ -43,3 +43,5 @@ th{font-size:14px;color:var(--soft);font-weight:600}
 .mods li{border-bottom:1px solid var(--line);padding:12px 0}
 .mods a{font-weight:700}
 video{width:100%;max-height:70svh;background:#000;border-radius:10px}
+
+.foot .social{display:flex;flex-wrap:wrap;gap:6px 16px}

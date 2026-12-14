@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Trees Into Cashflow",
   description: "Learn to climb trees and get paid without picking up a chainsaw.",
   icons: { icon: [{ url: "/logo.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }], apple: "/apple-touch-icon.png" },
-  openGraph: { siteName: "Trees Into Cashflow", images: ["https://treesintocashflow.com/share-4.jpg"] },
+  openGraph: { siteName: "Trees Into Cashflow", images: ["https://treesintocashflow.com/share-5.jpg"] },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,7 +30,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={null}><SessionKeeper /></Suspense>
         {children}
         <footer className="foot">
-          <span>Trees Into Cashflow · Tree climbing course and cowboy hats by Jyme.</span>
+          <span>Trees Into Cashflow · Tree climbing course and cowboy hats by chainsawforguns.</span>
+          <span className="social"><a href="https://www.youtube.com/@chainsawforguns" target="_blank" rel="noopener">YouTube: chainsawforguns</a><a href="https://www.instagram.com/jyme420" target="_blank" rel="noopener">Instagram: @jyme420</a><a href="https://www.tiktok.com/@jyme420" target="_blank" rel="noopener">TikTok: @jyme420</a></span>
           <a href="/#disclaimer">Safety disclaimer</a>
         </footer>
       </body>

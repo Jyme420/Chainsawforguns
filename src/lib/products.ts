@@ -9,7 +9,7 @@ export const PRODUCTS: Record<ProductId, { name: string; priceCents: number; blu
   guide: {
     name: 'The "Six Figure" Tree Climber Guide',
     priceCents: 19700,
-    blurb: "Jyme's guide to growing tree climbing into a full-time income.",
+    blurb: "The guide to growing tree climbing into a full-time income.",
   },
 };
 
