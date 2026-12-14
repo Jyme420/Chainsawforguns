@@ -146,6 +146,26 @@ create policy "admin reads leads" on public.leads for select using (public.is_ad
 grant select, insert, update, delete on public.leads to service_role;
 grant select on public.leads to authenticated;
 
+-- Widowmaker Run leaderboard. Logged-in players save their best score with a name and profile picture.
+-- Only the server reads and writes it (students see the board through the site, not the database).
+alter table public.profiles add column if not exists display_name text;
+alter table public.profiles add column if not exists avatar_url text;
+create table if not exists public.game_scores (
+  user_id uuid primary key references public.profiles(id) on delete cascade,
+  best integer not null default 0 check (best between 0 and 1000000),
+  plays integer not null default 0,
+  updated_at timestamptz not null default now()
+);
+alter table public.game_scores enable row level security;
+grant select, insert, update, delete on public.game_scores to service_role;
+-- Public bucket for profile pictures (small square photos).
+insert into storage.buckets (id, name, public) values ('avatars', 'avatars', true)
+  on conflict (id) do update set public = true;
+-- The instructor's score to beat.
+insert into public.game_scores (user_id, best)
+  select id, 12450 from public.profiles where role = 'admin'
+  on conflict (user_id) do update set best = greatest(public.game_scores.best, excluded.best);
+
 -- Private bucket for lesson videos. Students get short-lived links from the app, never the files directly.
 insert into storage.buckets (id, name, public) values ('lessons', 'lessons', false)
   on conflict (id) do nothing;

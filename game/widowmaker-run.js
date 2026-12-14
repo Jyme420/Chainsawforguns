@@ -59,6 +59,7 @@
       <div class="sd-pad" aria-hidden="true">
         <button data-d="up">▲</button><button data-d="left">◀</button><button data-d="down">▼</button><button data-d="right">▶</button>
       </div>
+      <div class="sd-board" id="sd-board" aria-live="polite"></div>
     </div>`;
   const css = document.createElement("style");
   css.textContent = `
@@ -76,7 +77,20 @@
     .sd-pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-areas:". u ." "l d r";gap:8px;justify-content:center;margin-top:14px}
     .sd-pad button{height:54px;border-radius:12px;border:0;background:#1d5a3e;color:#fff;font-size:20px;touch-action:manipulation}
     .sd-pad [data-d=up]{grid-area:u}.sd-pad [data-d=left]{grid-area:l}.sd-pad [data-d=down]{grid-area:d}.sd-pad [data-d=right]{grid-area:r}
-    @media (hover:hover) and (pointer:fine){.sd-pad{display:none}}`;
+    @media (hover:hover) and (pointer:fine){.sd-pad{display:none}}
+    .sd-board{margin-top:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;color:#d3e4d9;font:15px/1.45 Inter,sans-serif}
+    .sd-board:empty{display:none}
+    .sd-board h4{margin:0 0 10px;font:400 22px Anton,Impact,sans-serif;color:#fff;text-transform:uppercase;letter-spacing:.3px}
+    .sd-board ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+    .sd-board li{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:10px;background:rgba(0,0,0,.18)}
+    .sd-board li.me{box-shadow:0 0 0 2px #ff6a13}
+    .sd-board .rk{width:22px;text-align:center;font:400 18px Anton,Impact,sans-serif;color:#a9b8ae}
+    .sd-board li:first-child .rk{color:#ffb703}
+    .sd-board img,.sd-board .av{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;display:grid;place-items:center;background:#1d5a3e;font-size:18px}
+    .sd-board .nm{flex:1;font-weight:600;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .sd-board em{font-style:normal;font-size:11px;font-weight:800;background:#ff6a13;color:#1a0d04;border-radius:999px;padding:2px 7px;margin-left:6px;text-transform:uppercase}
+    .sd-board .sc{font:400 20px Anton,Impact,sans-serif;color:#ff6a13}
+    .sd-board p{margin:10px 0 0}.sd-board a{color:#ff6a13;font-weight:700}`;
   document.head.appendChild(css);
 
   const cv = document.getElementById("sd-canvas");
@@ -217,6 +231,7 @@
     overlay.querySelector("h3").textContent = "Game over";
     overlay.querySelector("p").innerHTML = `You scored <b>${score}</b>. Best: <b>${best}</b>.<br>In real life, always look up for dead limbs before you climb.`;
     $("sd-play").textContent = "Play again";
+    postScore(score);
   }
 
   // ---------- drawing ----------
@@ -303,6 +318,54 @@
     else { ctx.fillStyle = "#fff"; ctx.font = `${r * 0.6}px Inter, sans-serif`; ctx.fillText("!", r * 0.45, -r * 0.45); }
     ctx.restore();
   }
+
+  // ---------- leaderboard ----------
+  // Logged-in players' scores save to the site. Visitors only see the instructor's score to beat.
+  const board = $("sd-board");
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  function row(e, rank) {
+    const li = el("li", e.me ? "me" : "");
+    li.append(el("span", "rk", rank != null ? String(rank) : "🏆"));
+    if (e.avatar && /^https:\/\//.test(e.avatar)) { const img = el("img"); img.src = e.avatar; img.alt = ""; img.loading = "lazy"; li.append(img); }
+    else li.append(el("span", "av", "🤠"));
+    const nm = el("span", "nm", e.name);
+    if (e.instructor) nm.append(el("em", "", "Instructor"));
+    if (e.me) nm.append(el("em", "", "You"));
+    li.append(nm, el("span", "sc", Number(e.score).toLocaleString()));
+    return li;
+  }
+  let loggedIn = false;
+  async function loadBoard() {
+    let d;
+    try { const r = await fetch("/api/game/leaderboard", { credentials: "same-origin" }); if (!r.ok) return; d = await r.json(); } catch { return; }
+    loggedIn = !!d.loggedIn;
+    board.textContent = "";
+    if (d.loggedIn) {
+      board.append(el("h4", "", "Leaderboard"));
+      if (d.top && d.top.length) { const ol = el("ol"); d.top.slice(0, 10).forEach((e) => ol.append(row(e, e.rank))); board.append(ol); }
+      const p = el("p");
+      p.append(d.me && d.me.best ? `Your best: ${Number(d.me.best).toLocaleString()}${d.me.rank ? ` · rank #${d.me.rank}` : ""}. ` : "Finish a game to get on the board. ");
+      const a = el("a", "", "Add your photo"); a.href = "/dashboard#leaderboard"; p.append(a);
+      board.append(p);
+    } else if (d.toBeat) {
+      board.append(el("h4", "", "Score to beat"));
+      const ol = el("ol"); ol.append(row({ ...d.toBeat, instructor: true })); board.append(ol);
+      const p = el("p"); const a = el("a", "", "Log in"); a.href = "/login?next=/dashboard%23leaderboard";
+      p.append(a, " to save your score, add your photo and see the full leaderboard.");
+      board.append(p);
+    }
+  }
+  async function postScore(final) {
+    const note = overlay.querySelector("p");
+    if (!loggedIn) { note.append(el("br"), el("span", "", "Log in to put your score on the leaderboard.")); return; }
+    try {
+      const r = await fetch("/api/game/score", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ score: final }) });
+      const d = await r.json();
+      if (d.saved) note.append(el("br"), el("b", "", d.newBest ? `New personal best! You're #${d.rank} on the leaderboard.` : `Saved. Your best is still ${Number(d.best).toLocaleString()} (#${d.rank}).`));
+    } catch {}
+    loadBoard();
+  }
+  if (location.protocol.startsWith("http")) loadBoard();
 
   // ---------- input ----------
   const setDir = (d) => { if (player) player.next = d; };

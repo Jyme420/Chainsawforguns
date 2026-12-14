@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { leaderboard, myStanding, playerName } from "@/lib/game";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { GameProfile } from "./GameProfile";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { PRODUCTS, SALE, isProductId, money, priceFor, saleActive, type ProductId } from "@/lib/products";
@@ -14,6 +17,11 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
   const [{ data: purchases }, { data: lessons }] = await Promise.all([
     supabase.from("purchases").select("product_id").eq("user_id", me.id).is("revoked_at", null),
     supabase.from("lessons").select("id,product_id,module,position,title").order("position").order("id"),
+  ]);
+  const [board, standing, { data: gp }] = await Promise.all([
+    leaderboard(me.id).catch(() => []),
+    myStanding(me.id).catch(() => ({ best: 0, rank: null })),
+    createAdminClient().from("profiles").select("display_name,full_name,avatar_url,role").eq("id", me.id).maybeSingle(),
   ]);
   const owned = new Set((purchases ?? []).map((p) => p.product_id as string));
   if (me.role === "admin") Object.keys(PRODUCTS).forEach((k) => owned.add(k));
@@ -56,6 +64,22 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
           );
         })}
       </div>
+      <section className="panel" style={{ marginTop: 24 }} id="leaderboard">
+        <h2>Widowmaker Run leaderboard</h2>
+        <p className="muted">Play the game on the <a href="/#play">home page</a> while you&apos;re logged in and your best score lands here. {standing.best ? <>Your best: <b>{standing.best.toLocaleString()}</b>{standing.rank ? <> · rank #{standing.rank}</> : null}.</> : "You haven't posted a score yet."}</p>
+        <GameProfile name={gp?.display_name ?? playerName(gp ?? null)} avatar={gp?.avatar_url ?? null} />
+        {board.length ? (
+          <ol className="lb">{board.map((e) => (
+            <li key={e.rank} className={e.me ? "me" : undefined}>
+              <span className="lb-rank">{e.rank}</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {e.avatar ? <img src={e.avatar} alt="" width={36} height={36} /> : <span className="lb-av" aria-hidden="true">🤠</span>}
+              <span className="lb-name">{e.name}{e.instructor && <em>Instructor</em>}{e.me && <em>You</em>}</span>
+              <b>{e.score.toLocaleString()}</b>
+            </li>
+          ))}</ol>
+        ) : <p className="muted">No scores yet. Be the first.</p>}
+      </section>
     </main>
   );
 }
