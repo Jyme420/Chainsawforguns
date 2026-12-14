@@ -57,9 +57,28 @@
   }).catch(() => {});
 
   const kick = () => requestAnimationFrame(() => dispatchEvent(new Event("resize")));
+  // Size the board so the whole popup (title, board, arrows, skip link) fits the visible screen, nothing cut off.
+  let fitting = false;
+  function fitBoard() {
+    if (fitting || !back.isConnected) return;
+    const wrap = mount.querySelector(".sd-wrap");
+    if (!wrap || wrap.classList.contains("sd-full")) return;
+    fitting = true;
+    wrap.style.maxWidth = "";
+    const avail = (window.visualViewport ? visualViewport.height : innerHeight) - (matchMedia("(max-width:600px)").matches ? 0 : 20);
+    const over = box.scrollHeight - Math.min(avail, box.clientHeight);
+    const stage = wrap.querySelector(".sd-stage");
+    if (over > 0 && stage) wrap.style.maxWidth = Math.max(220, stage.getBoundingClientRect().width - over - 2) + "px";
+    dispatchEvent(new Event("resize"));
+    fitting = false;
+  }
+  const refit = () => requestAnimationFrame(fitBoard);
+  addEventListener("resize", () => { if (!fitting) refit(); });
+  if (window.visualViewport) visualViewport.addEventListener("resize", refit);
   function close() {
     if (!back.isConnected) return;
     const full = mount.querySelector(".sd-full"); if (full) { const fs = mount.querySelector("#sd-fs"); if (fs) fs.click(); }
+    const w = mount.querySelector(".sd-wrap"); if (w) w.style.maxWidth = "";
     home.insertBefore(mount, next);
     back.remove(); document.documentElement.style.overflow = "";
     window.TIC_GAME_POPUP = false; kick();
@@ -72,6 +91,6 @@
 
   document.body.appendChild(back);
   document.documentElement.style.overflow = "hidden";
-  kick();
+  kick(); setTimeout(refit, 60); setTimeout(refit, 600);
   window.TIC_GAME_CLOSE = close;
 })();

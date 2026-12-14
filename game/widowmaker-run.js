@@ -84,6 +84,8 @@
     .sd-wrap.sd-full{position:fixed;inset:0;z-index:10001;max-width:none;margin:0;background:#06140e;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;overflow:auto}
     .sd-full .sd-hud,.sd-full .sd-stage{width:min(96vw,calc(100svh - 120px))}
     .sd-full .sd-board{display:none}
+    .sd-wrap.sd-full{padding:calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
+    @media (hover:none),(pointer:coarse){.sd-wrap{max-width:min(460px,max(260px,calc(100svh - 210px)))}}
     @media (hover:none),(pointer:coarse){.sd-full .sd-hud,.sd-full .sd-stage{width:min(96vw,calc(100svh - 290px))}}
     .sd-overlay .sd-alt{background:none;border:2px solid #fff;color:#fff;border-radius:12px;font:700 15px Inter,sans-serif;padding:10px 20px;cursor:pointer;text-decoration:none}
     .sd-gate{position:absolute;inset:0;z-index:3;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:14px 16px;background:rgba(8,26,18,.95);color:#fff;text-align:center;font:14px/1.4 Inter,sans-serif}
