@@ -10,8 +10,8 @@ export default async function Signup({ searchParams }: PageProps<"/signup">) {
   const next = safeNext(sp.next);
   return (
     <main className="page narrow">
-      <h1>Create your student account</h1>
-      <p className="muted">You will use this to log in and watch your lessons.</p>
+      <h1>{next === "/apply" ? "Step 1: create your account" : "Create your student account"}</h1>
+      <p className="muted">{next === "/apply" ? "Next you'll fill out a short application. Applying is free." : "You will use this to log in and watch your lessons."}</p>
       <div className="panel">
         <AuthForm action={signUp} submit="Create account">
           <input type="hidden" name="next" value={next} />

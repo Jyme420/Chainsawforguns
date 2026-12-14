@@ -3,6 +3,7 @@ import { leaderboard, myStanding, playerName } from "@/lib/game";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { GameProfile } from "./GameProfile";
 import { PortalNav } from "@/app/portal/PortalNav";
+import { coursePriceFor, getApplication, needsApproval } from "@/lib/apply";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { PRODUCTS, SALE, isProductId, money, priceFor, saleActive, type ProductId } from "@/lib/products";
@@ -25,6 +26,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
     // Wrapped so a missing server setting can never take down the whole dashboard.
     Promise.resolve().then(() => createAdminClient().from("profiles").select("display_name,full_name,avatar_url,role").eq("id", me.id).maybeSingle()).catch(() => ({ data: null })),
   ]);
+  const app = await getApplication(me.id);
   const owned = new Set((purchases ?? []).map((p) => p.product_id as string));
   if (me.role === "admin") Object.keys(PRODUCTS).forEach((k) => owned.add(k));
   const paid = typeof sp.paid === "string" && isProductId(sp.paid) ? sp.paid : null;
@@ -32,6 +34,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
   return (
     <main className="page">
       <PortalNav on="courses" />
+      {sp.pay === "unavailable" && <p className="err">Online payment is being set up. Check back soon.</p>}
       {sp.portal === "locked" && <p className="err">The lead board and community are for enrolled students. Get the course or the guide to join.</p>}
       <div className="row" style={{ justifyContent: "space-between" }}>
         <h1>Hey {me.full_name?.split(" ")[0] || "climber"}</h1>
@@ -60,8 +63,13 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
               ) : (
                 <>
                   <p className="muted">{p.blurb}</p>
-                  {saleActive(pid) && <p className="muted"><b>{SALE.label}:</b> <s>{money(p.priceCents)}</s> {money(priceFor(pid))} through Dec 25.</p>}
-                  <a className="btn" href={`/buy/${pid}`}>Get it for {money(priceFor(pid))}</a>
+                  {pid === "course" && needsApproval(pid, me.role, app) ? (
+                    app?.status === "pending" ? <p className="ok">Application received. The Enroll button shows up here once you&apos;re approved.</p>
+                    : <><p className="muted">The course is by application only.{saleActive(pid) ? " Apply by Dec 25 to lock in the Christmas price." : ""}</p><Link className="btn" href="/apply">Apply to join</Link></>
+                  ) : (<>
+                    {(pid === "course" ? coursePriceFor(app) : priceFor(pid)) < p.priceCents && <p className="muted"><b>{SALE.label}:</b> <s>{money(p.priceCents)}</s> {money(pid === "course" ? coursePriceFor(app) : priceFor(pid))}{app && !saleActive(pid) ? " (locked in)" : " through Dec 25"}.</p>}
+                    <a className="btn" href={`/buy/${pid}`}>{pid === "course" && app?.status === "approved" ? "You're approved! Enroll for" : "Get it for"} {money(pid === "course" ? coursePriceFor(app) : priceFor(pid))}</a>
+                  </>)}
                 </>
               )}
             </section>

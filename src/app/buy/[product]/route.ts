@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getProfile } from "@/lib/auth";
-import { PRODUCTS, SALE, isProductId, priceFor, saleActive } from "@/lib/products";
+import { PRODUCTS, SALE, isProductId, priceFor } from "@/lib/products";
 import { stripe } from "@/lib/stripe";
+import { coursePriceFor, getApplication, needsApproval } from "@/lib/apply";
 import { createClient } from "@/lib/supabase/server";
 
 // /buy/course and /buy/guide: make sure the buyer has an account, then send them to Stripe to pay.
@@ -18,13 +19,20 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/buy/[product
     .eq("user_id", profile.id).eq("product_id", product).is("revoked_at", null).limit(1);
   if (owned?.length) return NextResponse.redirect(new URL("/dashboard", site));
 
+  // The course needs an approved application first.
+  const app = product === "course" ? await getApplication(profile.id) : null;
+  if (needsApproval(product, profile.role, app)) return NextResponse.redirect(new URL("/apply", site));
+
+  if (!process.env.STRIPE_SECRET_KEY) return NextResponse.redirect(new URL("/dashboard?pay=unavailable", site));
   const p = PRODUCTS[product];
+  const amount = product === "course" ? coursePriceFor(app) : priceFor(product);
+  const onSale = amount < p.priceCents;
   const session = await stripe().checkout.sessions.create({
     mode: "payment",
     customer_email: profile.email,
     client_reference_id: profile.id,
     metadata: { user_id: profile.id, product_id: product },
-    line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: priceFor(product), product_data: { name: saleActive(product) ? `${p.name} (${SALE.label})` : p.name, description: p.blurb } } }],
+    line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: amount, product_data: { name: onSale ? `${p.name} (${SALE.label})` : p.name, description: p.blurb } } }],
     success_url: `${site}/dashboard?paid=${product}`,
     cancel_url: `${site}/`,
   });

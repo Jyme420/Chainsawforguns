@@ -115,6 +115,17 @@ details p{margin:10px 0 0;color:var(--soft)}
 footer{background:var(--green);color:#d3e4d9;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 [hidden]{display:none!important}
+/* is this you */
+.fitgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+@media(max-width:700px){.fitgrid{grid-template-columns:1fr}}
+.fitcard{border-radius:12px;padding:20px 22px;border:1px solid var(--line);background:var(--card)}
+.fitcard ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.fitcard li{padding-left:28px;position:relative}
+.fitcard.yes li::before{content:"✓";position:absolute;left:0;color:#2e9e5b;font-weight:900}
+.fitcard.no li::before{content:"✕";position:absolute;left:0;color:#c62828;font-weight:900}
+.howsteps{list-style:none;padding:0;margin:8px 0 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:700px){.howsteps{grid-template-columns:1fr}}
+.howsteps li{border-left:4px solid var(--orange);padding:6px 12px}.howsteps b{display:block;font-size:18px}.howsteps span{color:var(--soft)}
 /* christmas special */
 .xbar{display:block;overflow:hidden;white-space:nowrap;background:#b3261e;color:#fff;padding:10px 0;font:600 15px Inter,sans-serif;text-decoration:none}
 .xbar s{opacity:.75}.xbar u{text-underline-offset:3px;margin-left:4px}
@@ -211,7 +222,7 @@ dialog h3{font:400 24px Anton,Impact,sans-serif;margin:0 0 8px}
 </nav>
 
 <main id="home">
-<a class="xbar" href="#enroll" data-go="home" data-to="enroll" hidden aria-label="Christmas special: the full course is $597, regular $750, through Dec 25. Grab it."><span class="xtrack" aria-hidden="true"><span class="xitem">🎄 <b>Christmas special:</b> the full course is <s>$750</s> <b class="xp"></b> through Dec 25. <u>Grab it</u> ★</span></span></a>
+<a class="xbar" href="/apply" hidden aria-label="Christmas special: the full course is $597, regular $750, through Dec 25. Apply now to lock it in."><span class="xtrack" aria-hidden="true"><span class="xitem">🎄 <b>Christmas special:</b> the full course is <s>$750</s> <b class="xp"></b> through Dec 25. <u>Apply now to lock it in</u> ★</span></span></a>
 <section class="hero band">
   <div class="wrap hgrid">
     <div class="pitch">
@@ -221,7 +232,7 @@ dialog h3{font:400 24px Anton,Impact,sans-serif;margin:0 0 8px}
       <p class="alt">Or become an asset through sales.</p>
       <p>The video you came here from is just the start. This course shows you how to get up a tree safely, move around in it, and turn that skill into paying work.</p>
       <div class="ctas">
-        <button class="btn go xl" data-go="home" data-to="enroll">Join the course →</button>
+        <a class="btn go xl" href="/apply">Apply to join →</a>
         <button class="btn ghost" data-go="hats">Shop cowboy hats</button>
       </div>
       <ul class="facts"><li><b>9</b> modules</li><li><b>38</b> lessons</li><li><b>2</b> paths: saw or no saw</li></ul>
@@ -257,6 +268,27 @@ dialog h3{font:400 24px Anton,Impact,sans-serif;margin:0 0 8px}
   </div>
 </section>
 
+<section class="band fit" id="fit">
+  <div class="wrap">
+    <h2>Is this you?</h2>
+    <p style="margin-top:10px;max-width:60ch">This course isn't for everyone, and that's on purpose. Every student applies and is approved first, so the crew you learn with, bid against and trade leads with is people who take it seriously.</p>
+    <div class="fitgrid">
+      <div class="fitcard yes"><h3>You're a fit if…</h3><ul>
+        <li>You want to get paid real money working outdoors</li>
+        <li>You're ready to learn the safe way, not the fast way</li>
+        <li>You'll put in the reps: knots, gear checks, practice climbs</li>
+        <li>You want a path: with a saw, without one, or selling jobs</li>
+      </ul></div>
+      <div class="fitcard no"><h3>It's not for you if…</h3><ul>
+        <li>You're looking for a get-rich-quick shortcut</li>
+        <li>You plan to skip safety gear or climb alone</li>
+        <li>You won't practice what you learn</li>
+      </ul></div>
+    </div>
+    <ol class="howsteps"><li><b>1. Apply</b><span>2 minutes, free, no obligation</span></li><li><b>2. Get approved</b><span>every application is read by hand</span></li><li><b>3. Enroll and climb</b><span>lessons, lead board and the crew community</span></li></ol>
+    <div class="ctas"><a class="btn go xl" href="/apply">Apply to join →</a></div>
+  </div>
+</section>
 <section class="band" id="course" style="background:var(--green2)">
   <div class="wrap split">
     <div>
@@ -274,8 +306,8 @@ dialog h3{font:400 24px Anton,Impact,sans-serif;margin:0 0 8px}
         <li>Pricing sheet for your first jobs</li>
         <li>Lifetime updates</li>
       </ul>
-      <a class="btn go" href="/buy/course">Enroll for $750</a>
-      <p class="note">You will make a student account, agree to the safety disclaimer, then pay securely with Stripe. Already enrolled? <a href="/login" style="color:#fff">Log in</a>.</p>
+      <a class="btn go" href="/apply">Apply to join</a>
+      <p class="note"><b>By application only.</b> Every student is reviewed and approved before enrolling, so the crew is people who climb safely and show up. Applying is free and takes 2 minutes. Once approved, you pay securely with Stripe. Already enrolled? <a href="/login" style="color:#fff">Log in</a>.</p>
       <div class="guide">
         <h3>The "Six Figure" Tree Climber Guide</h3>
         <div class="gamt num">$197</div>
@@ -300,7 +332,7 @@ dialog h3{font:400 24px Anton,Impact,sans-serif;margin:0 0 8px}
   <div class="wrap">
     <h2>Questions</h2>
     <div id="faq" style="margin-top:12px;max-width:820px"></div>
-    <div class="ctas"><button class="btn go" data-go="home" data-to="enroll">Join the course</button></div>
+    <div class="ctas"><a class="btn go" href="/apply">Apply to join</a></div>
   </div>
 </section>
 </main>
@@ -388,7 +420,7 @@ dialog h3{font:400 24px Anton,Impact,sans-serif;margin:0 0 8px}
     <p>Everything on this site and in the course, including the lessons, the "Six Figure" Tree Climber Guide, videos, photos, drawings, the Trees Into Cashflow name and TIC logo, and the Widowmaker Run game, is owned by Jyme Mclaurin and protected by copyright. All rights reserved.</p>
     <p>Your purchase gives you a personal, non-transferable license to view the course for your own learning. You may not copy, download, record, resell, share your login, or post any course material anywhere else without written permission. Accounts that share access may be closed without a refund.</p>
     <h3 id="privacy">Privacy</h3>
-    <p>When you sign up for the free checklist, ask for help, or create an account, we collect what you type in, such as your name, email, phone number and what you're interested in. We use it to reply to you, send emails about tree climbing and the course, and run your account. You can unsubscribe from emails at any time. We never sell your information. To see or delete what we have about you, email <a href="mailto:jyme@thearboristgroup.com">jyme@thearboristgroup.com</a>. Payments are handled by Stripe; we never see your full card number.</p>
+    <p>When you sign up for the free checklist, ask for help, or create an account, we collect what you type in, such as your name, email, phone number and what you're interested in. We use it to reply to you, review your application, send emails about tree climbing and the course, and run your account. To show how many people are on the site, we also record a random visit ID, the page you're on and your approximate city (from your connection, not GPS). We don't store IP addresses. You can unsubscribe from emails at any time. We never sell your information. To see or delete what we have about you, email <a href="mailto:jyme@thearboristgroup.com">jyme@thearboristgroup.com</a>. Payments are handled by Stripe; we never see your full card number.</p>
     <div class="ctas"><button class="btn go" data-go="home" data-to="enroll">Back to the course</button></div>
   </div>
 </section>
@@ -540,10 +572,11 @@ const p='$'+XMAS.price;
 const xb=document.querySelector('.xbar'),tr=xb.querySelector('.xtrack');xb.hidden=false;xb.querySelector('.xp').textContent=p;const one=tr.innerHTML;tr.innerHTML=one.repeat(6);if(matchMedia('(prefers-reduced-motion: reduce)').matches)tr.innerHTML=one;
 document.querySelector('#enroll .xtag').hidden=false;
 document.querySelector('#enroll .amt').innerHTML='<s>$'+XMAS.reg+'</s> '+p;
-const b=document.querySelector('#enroll a[href="/buy/course"]');if(b)b.textContent='Enroll for '+p;})();
+const b=document.querySelector('#enroll a[href="/apply"]');if(b)b.textContent='Apply now: lock in '+p;})();
 </script>
 <script src="/game.js" defer></script>
 <script src="/support.js" defer></script>
 <script src="/welcome.js" defer></script>
+<script src="/live.js" defer></script>
 </body>
 </html>

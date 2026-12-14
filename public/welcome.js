@@ -153,8 +153,8 @@
 <h2 id="tic-w-h">Nice work<span class="nm"></span>!</h2>
 <p class="lead">Your checklist is ready. Open it now, or print it and take it to the gear shop.</p>
 <a class="go" href="/starter-kit.html" target="_blank" rel="noopener">Open my free checklist</a>
-<div class="tic-price"><b>Ready to get paid to climb?</b><br>The full course takes you from the ground to paid work: 9 modules and 38 lessons, with or without a chainsaw. ${XMAS_ON ? "<b>🎄 Christmas special: <s>$750</s> $597</b> through Dec 25." : "<b>$750</b>, one time."}</div>
-<a class="alt" href="/buy/course">See the full course →</a>
+<div class="tic-price"><b>Ready to get paid to climb?</b><br>The full course takes you from the ground to paid work: 9 modules and 38 lessons, with or without a chainsaw. ${XMAS_ON ? "<b>🎄 Apply by Dec 25 to lock in <s>$750</s> $597.</b>" : "<b>$750</b>, one time."}</div>
+<a class="alt" href="/apply">Apply to join the course →</a>
 <button class="no" type="button">Keep looking around</button>`;
       if (name) main.querySelector(".nm").textContent = ", " + name;
       main.querySelector(".no").addEventListener("click", () => close(true));

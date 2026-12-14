@@ -2,7 +2,8 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { PRODUCTS, money, type ProductId } from "@/lib/products";
-import { grantAccess, revokeAccess, setRole, setSupportHandled } from "./actions";
+import { grantAccess, revokeAccess, setRole, setSupportHandled, reviewApplication } from "./actions";
+import { LiveVisitors } from "./LiveVisitors";
 import { LessonForm, type LessonRow } from "./LessonForm";
 
 export const metadata = { title: "Admin · Trees Into Cashflow" };
@@ -16,6 +17,8 @@ function tally(rows: Hat[], key: "style" | "color" | "band" | "size") {
   return [...m.entries()].sort((a, b) => b[1] - a[1]);
 }
 
+type App = { user_id: string; status: string; goal: string; experience: string; commitment: string; city: string | null; state: string | null; phone: string | null; why: string; created_at: string };
+const COMMIT: Record<string, string> = { weekends: "Weekends/evenings", parttime: "Part time", fulltime: "Full time" };
 type Help = { id: number; name: string | null; email: string; topic: string; message: string; page: string | null; handled: boolean; created_at: string };
 type Lead = { first_name: string | null; email: string; phone: string | null; path: string; experience: string; created_at: string };
 const PATH: Record<string, string> = { saw: "Climb with a saw", nosaw: "Climb without a saw", sales: "Sales", unsure: "Not sure yet" };
@@ -28,14 +31,17 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
   const me = await requireAdmin();
   const q = String((await searchParams).q ?? "").toLowerCase().trim();
   const db = createAdminClient();
-  const [{ data: people }, { data: buys }, { data: lessons }, { data: hatRows }, { data: helpRows }, { data: leadRows, count: leadCount }] = await Promise.all([
+  const [{ data: people }, { data: buys }, { data: lessons }, { data: hatRows }, { data: helpRows }, { data: leadRows, count: leadCount }, { data: appRows }] = await Promise.all([
     db.from("profiles").select("id,email,full_name,role,created_at,agreed_disclaimer_at").order("created_at", { ascending: false }),
     db.from("purchases").select("user_id,product_id,amount_cents,source,revoked_at,created_at"),
     db.from("lessons").select("id,product_id,module,position,title,video_path").order("product_id").order("position").order("id"),
     db.from("hat_interest").select("stage,email,style,color,band,size,qty,created_at").order("created_at", { ascending: false }).limit(5000),
     db.from("support_messages").select("id,name,email,topic,message,page,handled,created_at").order("created_at", { ascending: false }).limit(300),
     db.from("leads").select("first_name,email,phone,path,experience,created_at", { count: "exact" }).order("created_at", { ascending: false }).limit(200),
+    db.from("course_applications").select("user_id,status,goal,experience,commitment,city,state,phone,why,created_at").order("created_at", { ascending: false }).limit(300),
   ]);
+  const apps = (appRows ?? []) as App[];
+  const pendingApps = apps.filter((a) => a.status === "pending");
   const leads = (leadRows ?? []) as Lead[];
   const weekAgo = Date.now() - 7 * 864e5;
   const help = (helpRows ?? []) as Help[];
@@ -68,7 +74,40 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
         <div className="stat"><b>{money(revenue)}</b>sales through Stripe</div>
       </div>
 
-      <h2>Support messages{openHelp.length ? ` (${openHelp.length} new)` : ""}</h2>
+      <h2>Live on the site</h2>
+      <LiveVisitors />
+
+      <h2 style={{ marginTop: 40 }}>Course applications{pendingApps.length ? ` (${pendingApps.length} waiting)` : ""}</h2>
+      <p className="muted">Nobody can buy the course until you approve them. Approved students see an Enroll button on their dashboard. The site doesn&apos;t send emails yet, so use the email link to let them know.</p>
+      {apps.length ? (
+        <div className="scroll"><table>
+          <thead><tr><th>Applicant</th><th>Wants to</th><th>Why</th><th>Applied</th><th>Decision</th></tr></thead>
+          <tbody>{apps.map((a) => {
+            const p = all.find((x) => x.id === a.user_id);
+            const mail = p ? `mailto:${p.email}?subject=${encodeURIComponent("You're approved for Trees Into Cashflow")}&body=${encodeURIComponent(`Hi ${(p.full_name ?? "").split(" ")[0] || "there"},\n\nYou're approved! Log in at https://treesintocashflow.com/dashboard and tap Enroll to get started.\n\nSee you in the trees,\nTrees Into Cashflow`)}` : "";
+            return (
+              <tr key={a.user_id} style={a.status !== "pending" ? { opacity: 0.6 } : undefined}>
+                <td><b>{p?.full_name || "No name"}</b><br /><span className="muted">{p?.email}</span>{a.phone && <><br /><span className="muted">{a.phone}</span></>}<br /><span className="muted">{[a.city, a.state].filter(Boolean).join(", ")}</span></td>
+                <td>{PATH[a.goal] ?? a.goal}<br /><span className="muted">{EXPN[a.experience] ?? a.experience} · {COMMIT[a.commitment] ?? a.commitment}</span></td>
+                <td style={{ whiteSpace: "pre-wrap", minWidth: 220 }}>{a.why}</td>
+                <td style={{ whiteSpace: "nowrap" }}>{day(a.created_at)}</td>
+                <td>{a.status === "pending" ? (
+                  <div className="row">
+                    <form action={reviewApplication}><input type="hidden" name="user_id" value={a.user_id} /><input type="hidden" name="status" value="approved" /><button className="btn small">Approve</button></form>
+                    <form action={reviewApplication}><input type="hidden" name="user_id" value={a.user_id} /><input type="hidden" name="status" value="declined" /><button className="btn ghost small">Decline</button></form>
+                  </div>
+                ) : (<>
+                  <span className={`tag${a.status === "approved" ? "" : " admin"}`}>{a.status === "approved" ? "Approved" : "Declined"}</span>
+                  {a.status === "approved" && mail && <><br /><a href={mail}>Email them</a></>}
+                  <form action={reviewApplication} style={{ marginTop: 6 }}><input type="hidden" name="user_id" value={a.user_id} /><input type="hidden" name="status" value="pending" /><button className="btn ghost small">Undo</button></form>
+                </>)}</td>
+              </tr>
+            );
+          })}</tbody>
+        </table></div>
+      ) : <p className="muted">No applications yet.</p>}
+
+      <h2 style={{ marginTop: 40 }}>Support messages{openHelp.length ? ` (${openHelp.length} new)` : ""}</h2>
       {help.length ? (
         <div className="scroll"><table>
           <thead><tr><th>From</th><th>Topic</th><th>Message</th><th>When</th><th></th></tr></thead>

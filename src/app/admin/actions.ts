@@ -71,3 +71,11 @@ export async function setSupportHandled(fd: FormData) {
   await createAdminClient().from("support_messages").update({ handled: fd.get("handled") === "1" }).eq("id", id);
   revalidatePath("/admin");
 }
+
+export async function reviewApplication(fd: FormData) {
+  await requireAdmin();
+  const status = fd.get("status") === "approved" ? "approved" : fd.get("status") === "declined" ? "declined" : "pending";
+  await createAdminClient().from("course_applications")
+    .update({ status, reviewed_at: status === "pending" ? null : new Date().toISOString() }).eq("user_id", String(fd.get("user_id")));
+  revalidatePath("/admin");
+}

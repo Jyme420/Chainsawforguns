@@ -81,7 +81,7 @@ ul.check small{display:block;color:#4b5a52}
 <section class="cta">
 <h2>Gear is step one. Getting paid is the goal.</h2>
 <p>The Trees Into Cashflow course takes you from the ground to paid tree work: safety, knots, climbing, saw work aloft, rigging, and how to get hired or start your own lane. 9 modules, 38 lessons, with or without a chainsaw.</p>
-<a class="btn" id="kbuy" href="/buy/course">Join the course for $750</a><a class="btn ghost" href="/#enroll">See what's inside</a>
+<a class="btn" id="kbuy" href="/apply">Apply to join the course</a><a class="btn ghost" href="/#enroll">See what's inside</a>
 </section>
 
 <p class="fine">For education only. Climbing trees is dangerous. Get hands-on training before you climb and read our <a href="/#disclaimer">safety disclaimer</a>. Copyright © <span class="yr">2026</span> by Jyme Mclaurin · Trees Into Cashflow. All rights reserved.</p>
@@ -89,11 +89,12 @@ ul.check small{display:block;color:#4b5a52}
 <script>
 document.querySelector('.yr').textContent=new Date().getFullYear();
 /* Christmas special, must match SALE in src/lib/products.ts */
-if(Date.now()<Date.parse('2026-12-26T05:00:00Z'))document.getElementById('kbuy').textContent='🎄 Christmas special: join for $597 (reg. $750)';
+if(Date.now()<Date.parse('2026-12-26T05:00:00Z'))document.getElementById('kbuy').textContent='🎄 Apply by Dec 25 to lock in $597 (reg. $750)';
 const boxes=[...document.querySelectorAll('ul.check input')];
 let saved=[];try{saved=JSON.parse(localStorage.getItem('tic-kit')||'[]')}catch{}
 boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener('change',()=>{try{localStorage.setItem('tic-kit',JSON.stringify(boxes.map(x=>x.checked)))}catch{}})});
 document.getElementById('clear').onclick=()=>{boxes.forEach(b=>b.checked=false);try{localStorage.removeItem('tic-kit')}catch{}};
 </script>
+<script src="/live.js" defer></script>
 </body>
 </html>

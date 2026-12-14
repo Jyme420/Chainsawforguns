@@ -154,3 +154,21 @@ span.c-av{width:40px;height:40px}
 .c-reply{display:flex;gap:8px}.c-reply input{flex:1;padding:9px 12px}
 .c-del button{background:none;border:0;color:var(--soft);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:4px}
 .admin-lessons{list-style:none;padding:0;margin:0;display:grid;gap:2px}.admin-lessons li{padding:8px 0;border-bottom:1px solid var(--line)}.admin-lessons a{text-decoration:none}.admin-lessons a:hover{text-decoration:underline}
+/* apply */
+.apply-pitch .lead,.lead{font-size:18px;line-height:1.6}
+.steps{margin:16px 0;padding-left:22px;display:grid;gap:8px}
+.xmas-note{background:#b3261e;color:#fff;border-radius:10px;padding:12px 14px;margin:14px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:600;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;padding:8px 12px;border:1.5px solid var(--line);border-radius:999px}
+.chips input:checked+span{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 14%,transparent)}
+.chips input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+.apply-form fieldset{border:0;padding:0;margin:8px 0 0}.apply-form legend{font-weight:600;margin-bottom:8px}
+.apply-form textarea{width:100%;font:16px Inter,sans-serif;padding:12px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn.xl{min-height:56px;font-size:18px;padding:0 28px}
+/* admin live map */
+.live-map{height:360px;border-radius:12px;border:1px solid var(--line);margin:12px 0;z-index:0}
+.live-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2ecc71;margin-right:8px;vertical-align:middle;box-shadow:0 0 0 4px rgba(46,204,113,.25);animation:livep 1.6s infinite}
+@keyframes livep{50%{box-shadow:0 0 0 8px rgba(46,204,113,0)}}
+.live-lists{display:grid;grid-template-columns:1fr 1fr;gap:16px}.live-lists ul{list-style:none;padding:0;margin:6px 0}.live-lists li{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)}

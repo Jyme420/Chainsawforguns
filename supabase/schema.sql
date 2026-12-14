@@ -248,6 +248,39 @@ alter table public.job_leads add column if not exists transfer_id text;
 insert into storage.buckets (id, name, public) values ('portal', 'portal', false)
   on conflict (id) do nothing;
 
+-- Course applications: everyone applies and is approved by the admin before they can buy the course.
+create table if not exists public.course_applications (
+  user_id uuid primary key references public.profiles(id) on delete cascade,
+  status text not null default 'pending' check (status in ('pending','approved','declined')),
+  goal text not null check (goal in ('saw','nosaw','sales','unsure')),
+  experience text not null check (experience in ('none','some','pro')),
+  city text,
+  state text,
+  phone text,
+  why text not null check (char_length(why) between 10 and 2000),
+  commitment text not null check (commitment in ('weekends','parttime','fulltime')),
+  created_at timestamptz not null default now(),
+  reviewed_at timestamptz
+);
+alter table public.course_applications enable row level security;
+grant select, insert, update, delete on public.course_applications to service_role;
+
+-- Who is on the site right now (city-level location from Cloudflare; no IP addresses are stored).
+create table if not exists public.live_sessions (
+  sid text primary key,
+  path text,
+  city text,
+  region text,
+  country text,
+  lat double precision,
+  lon double precision,
+  first_seen timestamptz not null default now(),
+  last_seen timestamptz not null default now()
+);
+create index if not exists live_sessions_seen_idx on public.live_sessions (last_seen desc);
+alter table public.live_sessions enable row level security;
+grant select, insert, update, delete on public.live_sessions to service_role;
+
 -- Private bucket for lesson videos. Students get short-lived links from the app, never the files directly.
 insert into storage.buckets (id, name, public) values ('lessons', 'lessons', false)
   on conflict (id) do nothing;
