@@ -1,5 +1,6 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isProductId } from "@/lib/products";
@@ -60,6 +61,7 @@ export async function deleteLesson(fd: FormData) {
   await requireAdmin();
   await createAdminClient().from("lessons").delete().eq("id", Number(fd.get("id")));
   revalidatePath("/admin");
+  redirect("/admin");
 }
 
 export async function setSupportHandled(fd: FormData) {

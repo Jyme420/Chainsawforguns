@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { PRODUCTS, money, type ProductId } from "@/lib/products";
-import { grantAccess, revokeAccess, setRole, deleteLesson, setSupportHandled } from "./actions";
+import { grantAccess, revokeAccess, setRole, setSupportHandled } from "./actions";
 import { LessonForm, type LessonRow } from "./LessonForm";
 
 export const metadata = { title: "Admin · Trees Into Cashflow" };
@@ -31,7 +31,7 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
   const [{ data: people }, { data: buys }, { data: lessons }, { data: hatRows }, { data: helpRows }, { data: leadRows, count: leadCount }] = await Promise.all([
     db.from("profiles").select("id,email,full_name,role,created_at,agreed_disclaimer_at").order("created_at", { ascending: false }),
     db.from("purchases").select("user_id,product_id,amount_cents,source,revoked_at,created_at"),
-    db.from("lessons").select("id,product_id,module,position,title,description,body,video_path").order("product_id").order("position").order("id"),
+    db.from("lessons").select("id,product_id,module,position,title,video_path").order("product_id").order("position").order("id"),
     db.from("hat_interest").select("stage,email,style,color,band,size,qty,created_at").order("created_at", { ascending: false }).limit(5000),
     db.from("support_messages").select("id,name,email,topic,message,page,handled,created_at").order("created_at", { ascending: false }).limit(300),
     db.from("leads").select("first_name,email,phone,path,experience,created_at", { count: "exact" }).order("created_at", { ascending: false }).limit(200),
@@ -184,13 +184,10 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
 
       <h2 style={{ marginTop: 40 }}>Lessons</h2>
       <p className="muted">Students only see lessons for what they own. Videos stay private and play through short-lived links.</p>
-      {((lessons ?? []) as LessonRow[]).map((l) => (
-        <details key={l.id} style={{ borderBottom: "1px solid var(--line)", padding: "10px 0" }}>
-          <summary><b>{l.product_id === "course" ? "Course" : "Guide"} · {l.module}</b> · {l.title} {l.video_path ? "" : <span className="tag">no video</span>}</summary>
-          <div style={{ marginTop: 12 }}><LessonForm lesson={l} /></div>
-          <form action={deleteLesson} style={{ marginTop: 8 }}><input type="hidden" name="id" value={l.id} /><button className="btn ghost small">Delete lesson</button></form>
-        </details>
-      ))}
+      {/* Lesson text is long, so each lesson opens on its own page to edit (keeps this page fast). */}
+      <ul className="admin-lessons">{((lessons ?? []) as Pick<LessonRow, "id" | "product_id" | "module" | "title" | "video_path">[]).map((l) => (
+        <li key={l.id}><Link href={`/admin/lessons/${l.id}`}><b>{l.product_id === "course" ? "Course" : "Guide"} · {l.module}</b> · {l.title}</Link> {l.video_path ? "" : <span className="tag">no video</span>}</li>
+      ))}</ul>
       <h3 style={{ marginTop: 24 }}>Add a lesson</h3>
       <LessonForm />
     </main>
