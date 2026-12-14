@@ -17,61 +17,62 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Jyme Mclaurin in a cowboy hat climbing a pine tree. Climbing trees. Get paid.">
 <meta property="og:url" content="https://treesintocashflow.com/">
-<meta property="og:image" content="https://treesintocashflow.com/share-2.jpg">
+<meta property="og:image" content="https://treesintocashflow.com/share-3.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a working tree man's straight talk, loud but honest
    IDEA a crew truck door and a climber's gear tag: forest green paint, hi-vis orange, stencil-tall lettering
    PICTURE the viral video in a tall phone frame beside the headline; on the hat page, the chosen hat drawn large and live
    COLOUR forest green ground, white, safety orange accent, bark brown support
-   TYPE Big Shoulders Display (tall truck lettering) + Archivo
+   TYPE Anton (bold ad headlines) + Inter (clean, easy to read)
    LAYOUT pitch left, vertical video right on a laptop; phone stacks headline, video, buttons */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1712);--ink:light-dark(#14201a,#eef3ef);--soft:light-dark(#4b5a52,#a9b8ae);--green:#14452f;--green2:light-dark(#e8f1ec,#14261d);--orange:#ff6a13;--bark:#5b3a24;--line:light-dark(#d6e0da,#24392e);--card:light-dark(#f4f7f5,#122019)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
-h1{font-size:clamp(40px,7vw,76px);font-weight:900}
-h2{font-size:clamp(32px,4.4vw,50px);font-weight:800}
-h3{font-size:24px;font-weight:800}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,7vw,64px)}
+h2{font-size:clamp(27px,4.4vw,42px)}
+h3{font-size:24px;font-weight:800;line-height:1.2;margin:0}
 p{margin:0 0 12px;max-width:68ch}
 a{color:inherit}
 .band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;border:2px solid transparent;font:700 16px Archivo,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;border:2px solid transparent;font:700 16px Inter,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
 .btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .go{background:var(--orange);color:#1a0d04}
 .go:hover{background:#ff7f35}
 .ghost{background:transparent;color:inherit;border-color:currentColor}
 .ghost:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
 nav{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px)}
-.logo{font:900 26px "Big Shoulders Display",Impact,sans-serif;margin-right:auto;background:none;border:0;color:#fff;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:10px}.logo img{width:40px;height:40px}
-.logo b{color:var(--orange)}
-nav .tab{background:none;border:0;color:#fff;font:500 16px Archivo,sans-serif;min-height:44px;padding:0 10px;cursor:pointer;border-bottom:3px solid transparent}
+.logo{font:400 22px Anton,Impact,sans-serif;margin-right:auto;background:none;border:0;color:#fff;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:10px}.logo img{width:40px;height:40px}
+.logo b{color:var(--orange);font-weight:400}
+nav .tab{background:none;border:0;color:#fff;font:500 16px Inter,sans-serif;min-height:44px;padding:0 10px;cursor:pointer;border-bottom:3px solid transparent}
 nav .tab[aria-current=page]{border-bottom-color:var(--orange)}
-.cartbtn{background:#fff;color:var(--green);border:0;border-radius:20px;min-height:40px;padding:0 14px;font:700 15px Archivo,sans-serif;cursor:pointer}
+.cartbtn{background:#fff;color:var(--green);border:0;border-radius:20px;min-height:40px;padding:0 14px;font:700 15px Inter,sans-serif;cursor:pointer}
 .hero{position:relative;overflow:hidden;color:#fff;padding-top:clamp(24px,4vw,56px);background:radial-gradient(60% 70% at 80% 45%,rgba(255,106,19,.28),rgba(255,106,19,0) 70%),linear-gradient(160deg,#0b241a 0%,#14452f 55%,#0f2e20 100%)}
 .hero::before{content:"";position:absolute;inset:0;background:url(poster.jpg) right center/cover;opacity:.12;filter:blur(6px) saturate(.6);pointer-events:none}
 .hero>.wrap{position:relative}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font:700 14px Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#ffd9c2;margin-bottom:18px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font:700 14px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#ffd9c2;margin-bottom:18px}
 .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(255,106,19,.3);animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,106,19,0)}}
-.pitch h1.big{font-size:clamp(56px,7.4vw,112px);line-height:.9;font-weight:900;letter-spacing:-.01em}
+.pitch h1.big{font-size:clamp(50px,6.4vw,96px);line-height:.98;letter-spacing:0;text-transform:uppercase}
 .pitch h1.big span{color:var(--orange);display:block}
-.pitch .kicker{font:700 clamp(22px,2.4vw,30px)/1.2 Archivo,sans-serif;color:#fff;margin:18px 0 0}
+.pitch .kicker{font:800 clamp(22px,2.4vw,30px)/1.2 Inter,sans-serif;color:#fff;margin:18px 0 0}
+.pitch .alt{font:600 17px/1.3 Inter,sans-serif;color:#ffb98f;margin:6px 0 0}
 .go.xl{font-size:19px;padding:16px 30px;min-height:56px;box-shadow:0 10px 30px rgba(255,106,19,.35);transition:transform .15s}
 .go.xl:hover{transform:translateY(-2px)}
 .vidwrap{position:relative;justify-self:center;width:min(100%,420px)}
 .vidwrap .video{width:100%;transform:rotate(1.5deg);box-shadow:0 0 0 5px var(--orange),0 30px 60px rgba(0,0,0,.45)}
-.vidtag{position:absolute;z-index:2;left:-14px;top:22px;background:var(--orange);color:#1a0d04;font:800 15px Archivo,sans-serif;padding:8px 14px;border-radius:8px;transform:rotate(-4deg);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.vidtag{position:absolute;z-index:2;left:-14px;top:22px;background:var(--orange);color:#1a0d04;font:800 15px Inter,sans-serif;padding:8px 14px;border-radius:8px;transform:rotate(-4deg);box-shadow:0 8px 20px rgba(0,0,0,.3)}
 @media (prefers-reduced-motion:reduce){.eyebrow i{animation:none}.vidwrap .video{transform:none}}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px 56px;align-items:center}
 .pitch p{color:#d3e4d9;font-size:18px;margin:20px 0 0}
 .facts{list-style:none;display:flex;flex-wrap:wrap;gap:12px 28px;padding:20px 0 0;margin:20px 0 0;border-top:1px solid #2f6a4e;color:#d3e4d9}
-.facts b{display:block;font:900 40px/1 "Big Shoulders Display",sans-serif;color:var(--orange)}
+.facts b{display:block;font:400 34px/1 Anton,sans-serif;color:var(--orange)}
 .video{justify-self:center;width:min(100%,420px);aspect-ratio:9/16;max-height:82svh;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 5px var(--orange)}
 .video video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:24px 0 8px}
@@ -82,16 +83,16 @@ nav .tab[aria-current=page]{border-bottom-color:var(--orange)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:start}
 .mods{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .mods li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.mods .n{font:800 28px "Big Shoulders Display",sans-serif;color:var(--orange);width:1.4em}
+.mods .n{font:400 24px Anton,sans-serif;color:var(--orange);width:1.4em}
 .mods b{display:block;font-size:17px}
 .mods span{color:var(--soft);font-size:15px}
 .mods em{font-style:normal;color:var(--soft);font-size:14px;white-space:nowrap}
 .price{background:var(--green);color:#fff;border-radius:10px;padding:28px;position:sticky;top:84px}
-.price .amt{font:900 clamp(56px,8vw,84px)/1 "Big Shoulders Display",sans-serif;margin:8px 0}
+.price .amt{font:400 clamp(47px,8vw,71px)/1 Anton,sans-serif;margin:8px 0}
 .price ul{padding-left:20px;margin:12px 0 20px}
 .price li{margin-bottom:4px}
 .price form{display:flex;flex-wrap:wrap;gap:8px}
-.price input{flex:1 1 200px;min-height:48px;font:16px Archivo,sans-serif;border-radius:6px;border:2px solid #fff;padding:0 12px}
+.price input{flex:1 1 200px;min-height:48px;font:16px Inter,sans-serif;border-radius:6px;border:2px solid #fff;padding:0 12px}
 .note{font-size:14px;color:var(--soft)}
 .price .note{color:#cfe0d5;margin-top:10px}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#d3e4d9;width:100%;margin-top:6px}
@@ -102,7 +103,7 @@ nav .tab[aria-current=page]{border-bottom-color:var(--orange)}
 .legal li{margin-bottom:6px}
 footer a{color:#fff}
 .guide{border-top:1px solid #2f6a4e;margin-top:22px;padding-top:20px}
-.guide .gamt{font:900 48px/1 "Big Shoulders Display",sans-serif;color:var(--orange);margin:6px 0 10px}
+.guide .gamt{font:400 40px/1 Anton,sans-serif;color:var(--orange);margin:6px 0 10px}
 .guide p{color:#d3e4d9}
 .safety{background:var(--bark);color:#fff}
 .safety p{color:#f1e6dc}
@@ -118,7 +119,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 .stage{background:radial-gradient(120% 80% at 50% 20%,#1d5a3e,var(--green) 70%);border-radius:18px;color:#f4efe4;padding:22px 22px 18px;position:sticky;top:86px;overflow:hidden}
 .stage svg{display:block;width:100%;height:auto;aspect-ratio:400/280}
 .stage .meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px}
-.stage .nm{font:800 clamp(30px,3.4vw,40px)/1.1 "Big Shoulders Display",Impact,sans-serif}
+.stage .nm{font:400 clamp(25px,3.4vw,34px)/1.1 Anton,Impact,sans-serif}
 .stage .pr{font-size:clamp(26px,3vw,34px);font-weight:700;white-space:nowrap}
 .stage p{margin:6px 0 0;color:#d6dccf;max-width:52ch}
 .snote{font-size:13px;color:#b9c7b4;margin-top:12px}
@@ -145,7 +146,7 @@ legend span,.lab span{font-weight:400;color:var(--soft)}
 .bands .oc{grid-template-columns:40px minmax(0,1fr) auto;min-height:52px}
 .bands .dot{width:40px;height:14px;border-radius:4px}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
-select{font:16px Archivo,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;min-width:13em}
+select{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;min-width:13em}
 .qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
 .qty button{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer}
 .qty output{min-width:2ch;text-align:center;font-weight:600}
@@ -157,16 +158,16 @@ td:not(:first-child),th:not(:first-child){text-align:right;white-space:nowrap}
 .buy{position:sticky;bottom:0;background:var(--bg);padding:12px 0;border-top:1px solid var(--line);display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .buy .tot{font-size:22px;font-weight:700;white-space:nowrap}
 .buy .tot small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
-.primary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--orange);color:#1a0d04;border:0;border-radius:12px;font:700 17px Archivo,sans-serif;padding:12px 26px;min-height:50px;cursor:pointer}
+.primary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--orange);color:#1a0d04;border:0;border-radius:12px;font:700 17px Inter,sans-serif;padding:12px 26px;min-height:50px;cursor:pointer}
 .cart{background:var(--card);border-top:1px solid var(--line)}
-.cart h2,.pair h2{font:800 36px/1.1 "Big Shoulders Display",Impact,sans-serif;margin:0 0 14px}
+.cart h2,.pair h2{font:400 30px/1.1 Anton,Impact,sans-serif;margin:0 0 14px}
 .items{display:grid;gap:10px}
 .item{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
 .item svg{width:72px;height:50px;background:var(--green);border-radius:8px}
 .item .d{color:var(--soft);font-size:14px}
 .item .r{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .item .p{font-weight:700;white-space:nowrap;min-width:4.5em;text-align:right}
-.rm{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px;font:14px Archivo,sans-serif}
+.rm{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px;font:14px Inter,sans-serif}
 .sum{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-top:16px}
 .sum .tot{font-size:22px;font-weight:700}
 .empty{color:var(--soft);padding:18px;border:1.5px dashed var(--line);border-radius:14px;text-align:center}
@@ -175,13 +176,13 @@ td:not(:first-child),th:not(:first-child){text-align:right;white-space:nowrap}
 .pair p{margin:0;color:#d6dccf;max-width:60ch}
 dialog{border:0;border-radius:16px;padding:24px;max-width:min(460px,92vw);background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(10,20,14,.6)}
-dialog h3{font:800 28px "Big Shoulders Display",Impact,sans-serif;margin:0 0 8px}
+dialog h3{font:400 24px Anton,Impact,sans-serif;margin:0 0 8px}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 .toast.on{opacity:1}
 @media(max-width:860px){.shop{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:0}.pair .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.styles{grid-template-columns:minmax(0,1fr)}.item{grid-template-columns:56px minmax(0,1fr)}.item svg{width:56px;height:40px}.item .r{grid-column:1/-1;justify-content:space-between}select{width:100%}}
 @media(max-width:860px){.hgrid,.split,.shop{grid-template-columns:minmax(0,1fr)}.price{position:static}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.pitch{display:contents}.pitch h1{order:1}.eyebrow{order:0;justify-self:start}.vidwrap{order:2}.pitch .kicker{order:1;margin:-6px 0 6px}.hgrid{row-gap:16px}.vidwrap{margin:6px 0 10px}.vidtag{left:-6px}.pitch p{order:3;margin-top:0}.pitch .ctas{order:4;padding-top:0}.facts{order:5;margin-top:0}}
+@media(max-width:860px){.pitch{display:contents}.pitch h1{order:1}.eyebrow{order:0;justify-self:start}.vidwrap{order:2}.pitch .kicker{order:1;margin:-6px 0 0}.pitch .alt{order:1;margin:-10px 0 6px}.hgrid{row-gap:16px}.vidwrap{margin:6px 0 10px}.vidtag{left:-6px}.pitch p{order:3;margin-top:0}.pitch .ctas{order:4;padding-top:0}.facts{order:5;margin-top:0}}
 @media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}.video{width:min(100%,360px)}.mods li{grid-template-columns:auto minmax(0,1fr)}.mods em{grid-column:2}}
 </style>
 </head>
@@ -201,7 +202,8 @@ dialog h3{font:800 28px "Big Shoulders Display",Impact,sans-serif;margin:0 0 8px
     <div class="pitch">
       <div class="eyebrow"><i></i>Online course by Jyme Mclaurin</div>
       <h1 class="big">Climbing trees.<span>Get paid.</span></h1>
-      <p class="kicker">Or become an asset through sales.<br>No chainsaw needed.</p>
+      <p class="kicker">No chainsaw needed.</p>
+      <p class="alt">Or become an asset through sales.</p>
       <p>The video you came here from is just the start. This course shows you how to get up a tree safely, move around in it, and turn that skill into paying work.</p>
       <div class="ctas">
         <button class="btn go xl" data-go="home" data-to="enroll">Join the course →</button>
@@ -309,7 +311,7 @@ dialog h3{font:800 28px "Big Shoulders Display",Impact,sans-serif;margin:0 0 8px
         <div id="oos" hidden style="border:2px solid var(--orange);border-radius:12px;padding:16px">
           <p style="margin:0 0 4px;font-weight:700;font-size:18px">Out of stock right now</p>
           <p style="margin:0 0 12px;color:var(--soft)" id="oosText">Leave your email and we'll save you one from the next batch. You won't be charged.</p>
-          <div class="row" style="align-items:stretch"><input id="hemail" type="email" autocomplete="email" placeholder="you@email.com" aria-label="Your email" style="flex:1 1 220px;font:16px Archivo,sans-serif;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)"><button class="primary" type="button" id="notifyBtn">Notify me</button></div>
+          <div class="row" style="align-items:stretch"><input id="hemail" type="email" autocomplete="email" placeholder="you@email.com" aria-label="Your email" style="flex:1 1 220px;font:16px Inter,sans-serif;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)"><button class="primary" type="button" id="notifyBtn">Notify me</button></div>
           <p id="hmsg" role="status" style="margin:10px 0 0;font-weight:600"></p>
         </div>
       </form>

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Trees Into Cashflow",
   description: "Learn to climb trees and get paid without picking up a chainsaw.",
   icons: { icon: [{ url: "/logo.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }], apple: "/apple-touch-icon.png" },
-  openGraph: { siteName: "Trees Into Cashflow", images: ["https://treesintocashflow.com/share-2.jpg"] },
+  openGraph: { siteName: "Trees Into Cashflow", images: ["https://treesintocashflow.com/share-3.jpg"] },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -17,7 +17,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
       </head>
       <body>
         <nav className="nav">
