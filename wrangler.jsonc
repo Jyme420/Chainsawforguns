@@ -10,5 +10,10 @@
     "binding": "ASSETS",
     "html_handling": "none"
   },
+  // The site's web addresses. Cloudflare sets these up on every deploy.
+  "routes": [
+    { "pattern": "treesintocashflow.com", "custom_domain": true },
+    { "pattern": "www.treesintocashflow.com", "custom_domain": true }
+  ],
   "observability": { "enabled": true }
 }
