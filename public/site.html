@@ -115,6 +115,11 @@ details p{margin:10px 0 0;color:var(--soft)}
 footer{background:var(--green);color:#d3e4d9;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 [hidden]{display:none!important}
+/* christmas special */
+.xbar{display:block;background:#b3261e;color:#fff;text-align:center;padding:10px 14px;font:600 15px Inter,sans-serif;text-decoration:none}
+.xbar s{opacity:.75}.xbar u{text-underline-offset:3px;margin-left:4px}
+.xtag{display:inline-block;background:#b3261e;color:#fff;font:800 13px Inter,sans-serif;padding:5px 10px;border-radius:6px;margin:6px 0 0}
+.price .amt s{font-size:.5em;opacity:.6;margin-right:6px}
 /* hat shop */
 .intro{color:var(--soft);margin:0 0 22px;max-width:60ch}
 .shop{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
@@ -201,6 +206,7 @@ dialog h3{font:400 24px Anton,Impact,sans-serif;margin:0 0 8px}
 </nav>
 
 <main id="home">
+<a class="xbar" href="#enroll" data-go="home" data-to="enroll" hidden>🎄 <b>Christmas special:</b> the full course is <s>$750</s> <b class="xp"></b> through Dec 25. <u>Grab it</u></a>
 <section class="hero band">
   <div class="wrap hgrid">
     <div class="pitch">
@@ -255,6 +261,7 @@ dialog h3{font:400 24px Anton,Impact,sans-serif;margin:0 0 8px}
     </div>
     <aside class="price" id="enroll">
       <h3>Full course access</h3>
+      <p class="xtag" hidden>🎄 Christmas special · ends Dec 25</p>
       <div class="amt num">$750</div>
       <ul>
         <li>All 9 modules, 38 lessons, any time</li>
@@ -518,6 +525,16 @@ render(false);
 }
 </script>
 <script>document.querySelectorAll(".yr").forEach(e=>e.textContent=new Date().getFullYear())</script>
+<script>
+/* Christmas special: course only, must match SALE in src/lib/products.ts. Hides itself after Dec 25. */
+(()=>{const XMAS={price:597,reg:750,ends:Date.parse('2026-12-26T05:00:00Z')};
+if(Date.now()>=XMAS.ends)return;
+const p='$'+XMAS.price;
+document.querySelector('.xbar').hidden=false;document.querySelector('.xbar .xp').textContent=p;
+document.querySelector('#enroll .xtag').hidden=false;
+document.querySelector('#enroll .amt').innerHTML='<s>$'+XMAS.reg+'</s> '+p;
+const b=document.querySelector('#enroll a[href="/buy/course"]');if(b)b.textContent='Enroll for '+p;})();
+</script>
 <script src="/game.js" defer></script>
 <script src="/support.js" defer></script>
 </body>

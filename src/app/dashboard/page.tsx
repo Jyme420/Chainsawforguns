@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { PRODUCTS, isProductId, money, type ProductId } from "@/lib/products";
+import { PRODUCTS, SALE, isProductId, money, priceFor, saleActive, type ProductId } from "@/lib/products";
 
 export const metadata = { title: "My courses · Trees Into Cashflow" };
 
@@ -48,7 +48,8 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
               ) : (
                 <>
                   <p className="muted">{p.blurb}</p>
-                  <a className="btn" href={`/buy/${pid}`}>Get it for {money(p.priceCents)}</a>
+                  {saleActive(pid) && <p className="muted"><b>{SALE.label}:</b> <s>{money(p.priceCents)}</s> {money(priceFor(pid))} through Dec 25.</p>}
+                  <a className="btn" href={`/buy/${pid}`}>Get it for {money(priceFor(pid))}</a>
                 </>
               )}
             </section>

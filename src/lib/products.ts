@@ -13,6 +13,24 @@ export const PRODUCTS: Record<ProductId, { name: string; priceCents: number; blu
   },
 };
 
+// Christmas special: course only. Ends at midnight Eastern going into Dec 26, then the regular price returns on its own.
+// The home page (public/site.html, XMAS) shows the same sale and must match.
+export const SALE = {
+  product: "course" as ProductId,
+  priceCents: 59700,
+  label: "Christmas special",
+  endsAt: Date.parse("2026-12-26T05:00:00Z"),
+};
+
+export function saleActive(pid: ProductId, now = Date.now()) {
+  return pid === SALE.product && now < SALE.endsAt;
+}
+
+/** What the product costs right now (sale price during the Christmas special). */
+export function priceFor(pid: ProductId, now = Date.now()) {
+  return saleActive(pid, now) ? SALE.priceCents : PRODUCTS[pid].priceCents;
+}
+
 export function isProductId(v: string): v is ProductId {
   return v === "course" || v === "guide";
 }

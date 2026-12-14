@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getProfile } from "@/lib/auth";
-import { PRODUCTS, isProductId } from "@/lib/products";
+import { PRODUCTS, SALE, isProductId, priceFor, saleActive } from "@/lib/products";
 import { stripe } from "@/lib/stripe";
 import { createClient } from "@/lib/supabase/server";
 
@@ -24,7 +24,7 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/buy/[product
     customer_email: profile.email,
     client_reference_id: profile.id,
     metadata: { user_id: profile.id, product_id: product },
-    line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: p.priceCents, product_data: { name: p.name, description: p.blurb } } }],
+    line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: priceFor(product), product_data: { name: saleActive(product) ? `${p.name} (${SALE.label})` : p.name, description: p.blurb } } }],
     success_url: `${site}/dashboard?paid=${product}`,
     cancel_url: `${site}/`,
   });
