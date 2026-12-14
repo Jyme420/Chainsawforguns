@@ -1,9 +1,8 @@
 /* Welcome popup for the Trees Into Cashflow home page.
    Offers the free Starter Climbing Gear Checklist for a name and email, then points to the course.
-   Saves to /api/leads (shown on /admin). Shows once per visitor; if closed, not again for 7 days. */
+   Saves to /api/leads (shown on /admin). Shows when they scroll to the course, once per visitor; if closed, not again for 7 days. */
 (() => {
   const KEY = "tic-welcome";
-  const DELAY = 2500;
   // Christmas special (must match SALE in src/lib/products.ts). Ends on its own.
   const XMAS_ON = Date.now() < Date.parse("2026-12-26T05:00:00Z");
   let seen = null;
@@ -162,9 +161,23 @@
     });
   }
 
+  // Shows only once the visitor scrolls down to the course section (Jyme, 2026-12-14),
+  // and never on top of the game popup or while a game is being played.
+  const target = document.getElementById("course") || document.getElementById("fit");
+  const busy = () => window.TIC_GAME_POPUP || document.querySelector("#sd-overlay[hidden]") || document.querySelector(".sd-full");
+  let shown = false;
+  const tryShow = () => {
+    if (shown) return;
+    if (busy()) { setTimeout(tryShow, 3000); return; }
+    shown = true; build();
+  };
   const start = () => {
-    if (window.TIC_GAME_POPUP) addEventListener("tic-game-closed", () => setTimeout(build, DELAY), { once: true });
-    else setTimeout(build, DELAY);
+    if (!target) return;
+    if (!("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { io.disconnect(); setTimeout(tryShow, 1200); }
+    }, { rootMargin: "0px 0px -35% 0px" });
+    io.observe(target);
   };
   if (document.readyState === "complete") start(); else addEventListener("load", start);
 })();
