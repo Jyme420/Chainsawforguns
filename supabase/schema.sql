@@ -128,6 +128,24 @@ create policy "admin reads support" on public.support_messages for select using 
 grant select, insert, update, delete on public.support_messages to service_role;
 grant select on public.support_messages to authenticated;
 
+-- Visitor sign-ups from the welcome popup (free starter gear checklist). Only the admin can read them.
+create table if not exists public.leads (
+  id bigint generated always as identity primary key,
+  first_name text,
+  email text not null,
+  phone text,
+  path text not null default 'unsure' check (path in ('saw','nosaw','sales','unsure')),
+  experience text not null default 'none' check (experience in ('none','some','pro')),
+  page text,
+  created_at timestamptz not null default now()
+);
+create index if not exists leads_email_idx on public.leads (email);
+alter table public.leads enable row level security;
+drop policy if exists "admin reads leads" on public.leads;
+create policy "admin reads leads" on public.leads for select using (public.is_admin());
+grant select, insert, update, delete on public.leads to service_role;
+grant select on public.leads to authenticated;
+
 -- Private bucket for lesson videos. Students get short-lived links from the app, never the files directly.
 insert into storage.buckets (id, name, public) values ('lessons', 'lessons', false)
   on conflict (id) do nothing;
