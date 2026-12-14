@@ -22,7 +22,8 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
   const [board, standing, { data: gp }] = await Promise.all([
     leaderboard(me.id).catch(() => []),
     myStanding(me.id).catch(() => ({ best: 0, rank: null })),
-    createAdminClient().from("profiles").select("display_name,full_name,avatar_url,role").eq("id", me.id).maybeSingle(),
+    // Wrapped so a missing server setting can never take down the whole dashboard.
+    Promise.resolve().then(() => createAdminClient().from("profiles").select("display_name,full_name,avatar_url,role").eq("id", me.id).maybeSingle()).catch(() => ({ data: null })),
   ]);
   const owned = new Set((purchases ?? []).map((p) => p.product_id as string));
   if (me.role === "admin") Object.keys(PRODUCTS).forEach((k) => owned.add(k));
