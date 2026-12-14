@@ -3,7 +3,7 @@ import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { PRODUCTS, isProductId, money, type ProductId } from "@/lib/products";
 
-export const metadata = { title: "My courses · Chainsawsforguns" };
+export const metadata = { title: "My courses · Trees Into Cashflow" };
 
 type Lesson = { id: number; product_id: ProductId; module: string; position: number; title: string };
 

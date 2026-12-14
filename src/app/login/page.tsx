@@ -3,7 +3,7 @@ import { AuthForm } from "../auth/AuthForm";
 import { signIn } from "../auth/actions";
 import { safeNext } from "@/lib/auth";
 
-export const metadata = { title: "Log in · Chainsawsforguns" };
+export const metadata = { title: "Log in · Trees Into Cashflow" };
 
 export default async function Login({ searchParams }: PageProps<"/login">) {
   const sp = await searchParams;

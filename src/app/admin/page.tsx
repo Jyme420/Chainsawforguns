@@ -5,7 +5,7 @@ import { PRODUCTS, money, type ProductId } from "@/lib/products";
 import { grantAccess, revokeAccess, setRole, deleteLesson } from "./actions";
 import { LessonForm, type LessonRow } from "./LessonForm";
 
-export const metadata = { title: "Admin · Chainsawsforguns" };
+export const metadata = { title: "Admin · Trees Into Cashflow" };
 
 type P = { id: string; email: string; full_name: string | null; role: string; created_at: string; agreed_disclaimer_at: string | null };
 type Hat = { stage: "tried" | "email"; email: string | null; style: string; color: string; band: string; size: string; qty: number; created_at: string };

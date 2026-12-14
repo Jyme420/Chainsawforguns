@@ -5,10 +5,10 @@ import { SessionKeeper } from "./SessionKeeper";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Chainsawsforguns",
+  title: "Trees Into Cashflow",
   description: "Learn to climb trees and get paid without picking up a chainsaw.",
   icons: { icon: [{ url: "/logo.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }], apple: "/apple-touch-icon.png" },
-  openGraph: { siteName: "Chainsawsforguns", images: ["https://treesintocashflow.com/og.png"] },
+  openGraph: { siteName: "Trees Into Cashflow", images: ["https://treesintocashflow.com/og.png"] },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -22,7 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <nav className="nav">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <a className="logo" href="/"><img src="/logo.svg" alt="" width={40} height={40} /><span>Chainsaws<b>for</b>guns</span></a>
+          <a className="logo" href="/"><img src="/logo.svg" alt="" width={40} height={40} /><span>Trees Into <b>Cashflow</b></span></a>
           <a href="/">Home</a>
           <a href="/#hats">Cowboy hats</a>
           <Link href="/dashboard">My courses</Link>
@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={null}><SessionKeeper /></Suspense>
         {children}
         <footer className="foot">
-          <span>Chainsawsforguns · Tree climbing course and cowboy hats by Jyme.</span>
+          <span>Trees Into Cashflow · Tree climbing course and cowboy hats by Jyme.</span>
           <a href="/#disclaimer">Safety disclaimer</a>
         </footer>
       </body>

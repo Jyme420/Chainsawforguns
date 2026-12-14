@@ -1,4 +1,4 @@
--- Chainsawsforguns database. Paste all of this into Supabase > SQL Editor and click Run.
+-- Trees Into Cashflow database. Paste all of this into Supabase > SQL Editor and click Run.
 
 -- Every login gets a profile. role is 'student' or 'admin'.
 create table if not exists public.profiles (
