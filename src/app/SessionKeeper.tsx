@@ -17,7 +17,7 @@ export function SessionKeeper() {
     const sb = createBrowserClient(url, key);
     sb.auth.getSession().then(({ data }) => {
       // Sent to the login page only because the login had expired? Go back where they were.
-      if (data.session && path === "/login") {
+      if (data.session && path === "/login" && !params.get("error")) {
         const next = params.get("next");
         router.replace(next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard");
       }

@@ -15,7 +15,12 @@ export async function getProfile(): Promise<Profile | null> {
 
 export async function requireUser(next = "/dashboard"): Promise<Profile> {
   const p = await getProfile();
-  if (!p) redirect(`/login?next=${encodeURIComponent(next)}`);
+  if (!p) {
+    // Logged in but no readable profile (database not set up yet): say so instead of looping back to the login page.
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    redirect(user ? "/login?error=profile" : `/login?next=${encodeURIComponent(next)}`);
+  }
   return p;
 }
 

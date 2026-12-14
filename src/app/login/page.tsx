@@ -11,6 +11,9 @@ export default async function Login({ searchParams }: PageProps<"/login">) {
   return (
     <main className="page narrow">
       <h1>Log in</h1>
+      {sp.error === "profile" && (
+        <p className="err" role="alert">You&apos;re logged in, but your account details couldn&apos;t be loaded. The database setup in SETUP.md may not be finished. Email jyme@thearboristgroup.com if this keeps happening.</p>
+      )}
       <div className="panel">
         <AuthForm action={signIn} submit="Log in">
           <input type="hidden" name="next" value={next} />
