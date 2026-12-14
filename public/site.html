@@ -375,8 +375,6 @@ dialog h3{font:400 24px Anton,Impact,sans-serif;margin:0 0 8px}
     <h3 id="copyright">Copyright and use of content</h3>
     <p>Everything on this site and in the course, including the lessons, the "Six Figure" Tree Climber Guide, videos, photos, drawings, the Trees Into Cashflow name and TIC logo, and the Widowmaker Run game, is owned by Jyme Mclaurin and protected by copyright. All rights reserved.</p>
     <p>Your purchase gives you a personal, non-transferable license to view the course for your own learning. You may not copy, download, record, resell, share your login, or post any course material anywhere else without written permission. Accounts that share access may be closed without a refund.</p>
-    <h3 id="privacy">Privacy</h3>
-    <p>When you sign up for the free checklist, ask for help, or create an account, we collect what you type in, such as your name, email, phone number and what you're interested in. We use it to reply to you, send emails about tree climbing and the course, and run your account. You can unsubscribe from emails at any time. We never sell your information. To see or delete what we have about you, email <a href="mailto:jyme@thearboristgroup.com">jyme@thearboristgroup.com</a>. Payments are handled by Stripe; we never see your full card number.</p>
     <div class="ctas"><button class="btn go" data-go="home" data-to="enroll">Back to the course</button></div>
   </div>
 </section>
@@ -400,7 +398,7 @@ document.getElementById('faq').innerHTML=faq.map(f=>`<details><summary>${f[0]}</
 
 const views=['home','hats','disclaimer'];
 function show(v,to){
-  if(!views.includes(v)){const el=v&&document.getElementById(v);if(el&&!to)to=v;v=(el&&el.closest('main[id]')?.id)||'home';if(!views.includes(v))v='home';}
+  if(!views.includes(v)){if(v&&!to&&document.getElementById(v))to=v;v='home';}
   for(const id of views)document.getElementById(id).hidden=id!==v;
   document.querySelectorAll('nav .tab').forEach(t=>t.setAttribute('aria-current',t.dataset.go===v&&!t.dataset.to?'page':'false'));
   if(to)document.getElementById(to)?.scrollIntoView({behavior:'smooth'});else window.scrollTo(0,0);
@@ -522,6 +520,5 @@ render(false);
 <script>document.querySelectorAll(".yr").forEach(e=>e.textContent=new Date().getFullYear())</script>
 <script src="/game.js" defer></script>
 <script src="/support.js" defer></script>
-<script src="/welcome.js" defer></script>
 </body>
 </html>

@@ -17,9 +17,6 @@ function tally(rows: Hat[], key: "style" | "color" | "band" | "size") {
 }
 
 type Help = { id: number; name: string | null; email: string; topic: string; message: string; page: string | null; handled: boolean; created_at: string };
-type Lead = { first_name: string | null; email: string; phone: string | null; path: string; experience: string; created_at: string };
-const PATH: Record<string, string> = { saw: "Climb with a saw", nosaw: "Climb without a saw", sales: "Sales", unsure: "Not sure yet" };
-const EXPN: Record<string, string> = { none: "New", some: "Some", pro: "Already in tree work" };
 const TOPIC: Record<string, string> = { course: "Course", login: "Login", payment: "Payment", hats: "Hats", other: "Other" };
 
 type Buy = { user_id: string; product_id: ProductId; amount_cents: number; source: string; revoked_at: string | null; created_at: string };
@@ -28,16 +25,13 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
   const me = await requireAdmin();
   const q = String((await searchParams).q ?? "").toLowerCase().trim();
   const db = createAdminClient();
-  const [{ data: people }, { data: buys }, { data: lessons }, { data: hatRows }, { data: helpRows }, { data: leadRows, count: leadCount }] = await Promise.all([
+  const [{ data: people }, { data: buys }, { data: lessons }, { data: hatRows }, { data: helpRows }] = await Promise.all([
     db.from("profiles").select("id,email,full_name,role,created_at,agreed_disclaimer_at").order("created_at", { ascending: false }),
     db.from("purchases").select("user_id,product_id,amount_cents,source,revoked_at,created_at"),
     db.from("lessons").select("id,product_id,module,position,title,description,body,video_path").order("product_id").order("position").order("id"),
     db.from("hat_interest").select("stage,email,style,color,band,size,qty,created_at").order("created_at", { ascending: false }).limit(5000),
     db.from("support_messages").select("id,name,email,topic,message,page,handled,created_at").order("created_at", { ascending: false }).limit(300),
-    db.from("leads").select("first_name,email,phone,path,experience,created_at", { count: "exact" }).order("created_at", { ascending: false }).limit(200),
   ]);
-  const leads = (leadRows ?? []) as Lead[];
-  const weekAgo = Date.now() - 7 * 864e5;
   const help = (helpRows ?? []) as Help[];
   const openHelp = help.filter((h) => !h.handled);
   const hatAll = (hatRows ?? []) as Hat[];
@@ -84,23 +78,6 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
           ))}</tbody>
         </table></div>
       ) : <p className="muted">No support messages yet. They show up here when someone uses the Need help? button.</p>}
-
-      <h2 style={{ marginTop: 40 }}>Free checklist sign-ups</h2>
-      <div className="stats">
-        <div className="stat"><b>{leadCount ?? leads.length}</b>people signed up</div>
-        <div className="stat"><b>{leads.filter((l) => new Date(l.created_at).getTime() > weekAgo).length}</b>this week</div>
-      </div>
-      {leads.length ? (
-        <details>
-          <summary>See the newest {leads.length} · <a href="/admin/leads.csv">Download all as a spreadsheet (CSV)</a></summary>
-          <div className="scroll"><table>
-            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Interested in</th><th>Experience</th><th>When</th></tr></thead>
-            <tbody>{leads.map((l, i) => (
-              <tr key={i}><td>{l.first_name ?? ""}</td><td><a href={`mailto:${l.email}`}>{l.email}</a></td><td>{l.phone ?? ""}</td><td>{PATH[l.path] ?? l.path}</td><td>{EXPN[l.experience] ?? l.experience}</td><td style={{ whiteSpace: "nowrap" }}>{day(l.created_at)}</td></tr>
-            ))}</tbody>
-          </table></div>
-        </details>
-      ) : <p className="muted">No sign-ups yet. They come from the welcome popup on the home page.</p>}
 
       <h2 style={{ marginTop: 40 }}>Students</h2>
       <form className="row" style={{ margin: "0 0 12px" }}>
