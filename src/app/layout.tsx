@@ -6,7 +6,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Trees Into Cashflow",
-  description: "Learn to climb trees and get paid without picking up a chainsaw.",
+  description: "Learn to climb trees and get paid in tree work, with or without a chainsaw.",
   icons: { icon: [{ url: "/logo.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }], apple: "/apple-touch-icon.png" },
   openGraph: { siteName: "Trees Into Cashflow", images: ["https://treesintocashflow.com/share-5.jpg"] },
 };

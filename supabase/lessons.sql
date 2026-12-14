@@ -7,12 +7,13 @@ delete from public.lessons where video_path is null and title in (
   'Your starter gear list','Blake''s hitch and figure eight','Throwline and your first ascent','Limb walking and redirects',
   'Clean pruning cuts','Lowering limbs safely','Finding and pricing jobs','Start here');
 
-update public.lessons set module=$tic$Welcome: the no-saw path into tree work$tic$, position=101, description=$tic$What you'll learn, how to use the lessons, and the one rule that keeps you alive.$tic$, body=$tic$Welcome to Trees Into Cashflow. You probably found this course through the video: a guy in a cowboy hat, up a pine tree, working the rope. This course takes you from that video to your first paid day in a tree, without ever having to run a chainsaw.
+update public.lessons set module=$tic$Welcome: two paths into tree work$tic$, position=101, description=$tic$What you'll learn, how to use the lessons, and the one rule that keeps you alive.$tic$, body=$tic$Welcome to Trees Into Cashflow. You probably found this course through the video: a guy in a cowboy hat, up a pine tree, working the rope. This course takes you from that video to your first paid day in a tree. You can run a chainsaw aloft, or build your income without one. Both paths are in here.
 
 ### What you'll be able to do by the end
 - Pick, inspect and wear the right climbing gear
 - Tie the knots every climber uses, without looking
 - Set a line, get up a tree and move around it while staying tied in
+- Run a top-handle chainsaw aloft safely, if you choose that path
 - Help with rigging and groundwork the way a real crew does it
 - Know the jobs that pay climbers and groundies, and how to get hired or quote your own work
 
@@ -25,14 +26,15 @@ update public.lessons set module=$tic$Welcome: the no-saw path into tree work$ti
 > **Online lessons teach the knowledge. They don't replace hands-on training.** Practice every knot, every system and every rescue step on the ground, low and slow, with an experienced climber watching, before you ever work at height. Tree work is one of the most dangerous jobs in the country. Respect it.
 
 ### What this course does not teach
-Felling, chainsaw work, and anything near power lines. Those need in-person training and, for power lines, special certification. We'll tell you where to get that training in the last module.$tic$ where product_id='course' and title=$tic$How this course works$tic$;
+Work near power lines (that needs special line-clearance certification), crane removals, and felling big trees from the ground. Saw work of any kind also needs hands-on practice with an experienced trainer. We'll tell you where to get that training in the last module.$tic$ where product_id='course' and title=$tic$How this course works$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
-select 'course', $tic$Welcome: the no-saw path into tree work$tic$, 101, $tic$How this course works$tic$, $tic$What you'll learn, how to use the lessons, and the one rule that keeps you alive.$tic$, $tic$Welcome to Trees Into Cashflow. You probably found this course through the video: a guy in a cowboy hat, up a pine tree, working the rope. This course takes you from that video to your first paid day in a tree, without ever having to run a chainsaw.
+select 'course', $tic$Welcome: two paths into tree work$tic$, 101, $tic$How this course works$tic$, $tic$What you'll learn, how to use the lessons, and the one rule that keeps you alive.$tic$, $tic$Welcome to Trees Into Cashflow. You probably found this course through the video: a guy in a cowboy hat, up a pine tree, working the rope. This course takes you from that video to your first paid day in a tree. You can run a chainsaw aloft, or build your income without one. Both paths are in here.
 
 ### What you'll be able to do by the end
 - Pick, inspect and wear the right climbing gear
 - Tie the knots every climber uses, without looking
 - Set a line, get up a tree and move around it while staying tied in
+- Run a top-handle chainsaw aloft safely, if you choose that path
 - Help with rigging and groundwork the way a real crew does it
 - Know the jobs that pay climbers and groundies, and how to get hired or quote your own work
 
@@ -45,14 +47,15 @@ select 'course', $tic$Welcome: the no-saw path into tree work$tic$, 101, $tic$Ho
 > **Online lessons teach the knowledge. They don't replace hands-on training.** Practice every knot, every system and every rescue step on the ground, low and slow, with an experienced climber watching, before you ever work at height. Tree work is one of the most dangerous jobs in the country. Respect it.
 
 ### What this course does not teach
-Felling, chainsaw work, and anything near power lines. Those need in-person training and, for power lines, special certification. We'll tell you where to get that training in the last module.$tic$
+Work near power lines (that needs special line-clearance certification), crane removals, and felling big trees from the ground. Saw work of any kind also needs hands-on practice with an experienced trainer. We'll tell you where to get that training in the last module.$tic$
 where not exists (select 1 from public.lessons where product_id='course' and title=$tic$How this course works$tic$);
 
-update public.lessons set module=$tic$Welcome: the no-saw path into tree work$tic$, position=102, description=$tic$Climbing, groundwork, rigging, sales and more. Where the money is when someone else runs the saw.$tic$, body=$tic$Most people think tree work means running a chainsaw. On a real crew, the saw is one tool. The money goes to the people who can **climb, rig, move wood safely and sell the job.**
+update public.lessons set module=$tic$Welcome: two paths into tree work$tic$, position=102, description=$tic$Saw work aloft, climbing, groundwork, rigging, sales and more. Where the money is.$tic$, body=$tic$Most people think tree work means running a chainsaw. On a real crew, the saw is one tool. The money goes to the people who can **climb, cut safely aloft, rig, move wood and sell the job.** Some roles need a saw and some don't. You pick your path.
 
-### Roles you can fill without running a saw
+### Roles on a tree crew
 | Role | What you do | Why it pays |
 |---|---|---|
+| **Climber (saw work)** | Prune and take down trees aloft with a top-handle chainsaw | The most in-demand skill on most crews |
 | **Climber (no-saw tasks)** | Set lines, install rigging, prune with a handsaw and pole saw, remove deadwood | Crews always need people who are comfortable aloft |
 | **Groundie** | Run the lowering line, drag brush, feed the chipper, keep the drop zone clear | Every crew needs them, and good ones get promoted |
 | **Rigger** | Set blocks and lowering devices, manage friction, plan how wood comes down | Rigging skill is what separates pros from hacks |
@@ -61,16 +64,17 @@ update public.lessons set module=$tic$Welcome: the no-saw path into tree work$ti
 | **Specialty installs** | Holiday lights, swings, cameras, cabling and bracing | Small jobs with strong pay per hour |
 
 ### How the pay works
-Pay depends a lot on your area, your skills and who you work for. Groundies usually start at the bottom of the scale, and climbers and riggers earn more as they prove themselves. Sales roles often pay a base plus commission. In Module 7 you'll learn how to find out what crews pay where you live, and how to price your own jobs.
+Pay depends a lot on your area, your skills and who you work for. Groundies usually start at the bottom of the scale, and climbers and riggers earn more as they prove themselves. Sales roles often pay a base plus commission. In Module 8 you'll learn how to find out what crews pay where you live, and how to price your own jobs.
 
 ### Your action step
-Write down which two roles sound most like you. Keep them in mind as you go through the course.$tic$ where product_id='course' and title=$tic$The jobs in tree work that don't need a saw$tic$;
+Write down which two roles sound most like you. Keep them in mind as you go through the course.$tic$ where product_id='course' and title=$tic$The jobs in tree work, with and without a saw$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
-select 'course', $tic$Welcome: the no-saw path into tree work$tic$, 102, $tic$The jobs in tree work that don't need a saw$tic$, $tic$Climbing, groundwork, rigging, sales and more. Where the money is when someone else runs the saw.$tic$, $tic$Most people think tree work means running a chainsaw. On a real crew, the saw is one tool. The money goes to the people who can **climb, rig, move wood safely and sell the job.**
+select 'course', $tic$Welcome: two paths into tree work$tic$, 102, $tic$The jobs in tree work, with and without a saw$tic$, $tic$Saw work aloft, climbing, groundwork, rigging, sales and more. Where the money is.$tic$, $tic$Most people think tree work means running a chainsaw. On a real crew, the saw is one tool. The money goes to the people who can **climb, cut safely aloft, rig, move wood and sell the job.** Some roles need a saw and some don't. You pick your path.
 
-### Roles you can fill without running a saw
+### Roles on a tree crew
 | Role | What you do | Why it pays |
 |---|---|---|
+| **Climber (saw work)** | Prune and take down trees aloft with a top-handle chainsaw | The most in-demand skill on most crews |
 | **Climber (no-saw tasks)** | Set lines, install rigging, prune with a handsaw and pole saw, remove deadwood | Crews always need people who are comfortable aloft |
 | **Groundie** | Run the lowering line, drag brush, feed the chipper, keep the drop zone clear | Every crew needs them, and good ones get promoted |
 | **Rigger** | Set blocks and lowering devices, manage friction, plan how wood comes down | Rigging skill is what separates pros from hacks |
@@ -79,13 +83,13 @@ select 'course', $tic$Welcome: the no-saw path into tree work$tic$, 102, $tic$Th
 | **Specialty installs** | Holiday lights, swings, cameras, cabling and bracing | Small jobs with strong pay per hour |
 
 ### How the pay works
-Pay depends a lot on your area, your skills and who you work for. Groundies usually start at the bottom of the scale, and climbers and riggers earn more as they prove themselves. Sales roles often pay a base plus commission. In Module 7 you'll learn how to find out what crews pay where you live, and how to price your own jobs.
+Pay depends a lot on your area, your skills and who you work for. Groundies usually start at the bottom of the scale, and climbers and riggers earn more as they prove themselves. Sales roles often pay a base plus commission. In Module 8 you'll learn how to find out what crews pay where you live, and how to price your own jobs.
 
 ### Your action step
 Write down which two roles sound most like you. Keep them in mind as you go through the course.$tic$
-where not exists (select 1 from public.lessons where product_id='course' and title=$tic$The jobs in tree work that don't need a saw$tic$);
+where not exists (select 1 from public.lessons where product_id='course' and title=$tic$The jobs in tree work, with and without a saw$tic$);
 
-update public.lessons set module=$tic$Welcome: the no-saw path into tree work$tic$, position=103, description=$tic$Your starter budget, what to buy new, and what can wait.$tic$, body=$tic$Climbing gear isn't cheap, but you don't need everything on day one. Here's how to spend smart.
+update public.lessons set module=$tic$Welcome: two paths into tree work$tic$, position=103, description=$tic$Your starter budget, what to buy new, and what can wait.$tic$, body=$tic$Climbing gear isn't cheap, but you don't need everything on day one. Here's how to spend smart.
 
 ### Always buy new, and from a real arborist supplier
 Anything that holds your life: **saddle (harness), climbing rope, carabiners, lanyard, friction cord and helmet.** Never buy these used. You can't know how they were stored, loaded or dropped.
@@ -98,7 +102,8 @@ Anything that holds your life: **saddle (harness), climbing rope, carabiners, la
 - **Adjustable flip line / lanyard** for your second point of attachment
 - **Climbing helmet** with chin strap, plus **eye and ear protection**
 - **Throw line and throw weights** with a storage cube
-- **Handsaw** and a **pole saw** for no-chainsaw pruning
+- **Handsaw** and a **pole saw** for pruning
+- **When you're ready for saw work:** a top-handle chainsaw, a saw lanyard, and cut-resistant chaps or chainsaw pants
 - **Boots** with good ankle support, and **gloves**
 
 ### What can wait
@@ -111,7 +116,7 @@ Mechanical rope wrenches, ascenders, SRS systems, climbing spikes (only for remo
 
 > **Safety:** Every life-support item has a strength rating and a retirement rule from its maker. Read the paperwork. If anything has been shock-loaded, cut, burned by chemicals or has unknown history, retire it.$tic$ where product_id='course' and title=$tic$What gear costs and what to buy first$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
-select 'course', $tic$Welcome: the no-saw path into tree work$tic$, 103, $tic$What gear costs and what to buy first$tic$, $tic$Your starter budget, what to buy new, and what can wait.$tic$, $tic$Climbing gear isn't cheap, but you don't need everything on day one. Here's how to spend smart.
+select 'course', $tic$Welcome: two paths into tree work$tic$, 103, $tic$What gear costs and what to buy first$tic$, $tic$Your starter budget, what to buy new, and what can wait.$tic$, $tic$Climbing gear isn't cheap, but you don't need everything on day one. Here's how to spend smart.
 
 ### Always buy new, and from a real arborist supplier
 Anything that holds your life: **saddle (harness), climbing rope, carabiners, lanyard, friction cord and helmet.** Never buy these used. You can't know how they were stored, loaded or dropped.
@@ -124,7 +129,8 @@ Anything that holds your life: **saddle (harness), climbing rope, carabiners, la
 - **Adjustable flip line / lanyard** for your second point of attachment
 - **Climbing helmet** with chin strap, plus **eye and ear protection**
 - **Throw line and throw weights** with a storage cube
-- **Handsaw** and a **pole saw** for no-chainsaw pruning
+- **Handsaw** and a **pole saw** for pruning
+- **When you're ready for saw work:** a top-handle chainsaw, a saw lanyard, and cut-resistant chaps or chainsaw pants
 - **Boots** with good ankle support, and **gloves**
 
 ### What can wait
@@ -556,7 +562,172 @@ Only unclip once both feet are solidly on the ground and you've told your crew y
 - [ ] I can explain the difference between doubled and single rope$tic$
 where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Descending under control$tic$);
 
-update public.lessons set module=$tic$Aerial rescue basics$tic$, position=501, description=$tic$If something goes wrong up high, minutes matter.$tic$, body=$tic$A climber who's injured, unconscious or stuck in a tree can't wait for the fire department. Hanging still in a harness can become dangerous fast, and help may take a long time to arrive.
+update public.lessons set module=$tic$Chainsaw work aloft$tic$, position=501, description=$tic$What makes a climbing saw different, and when you're ready to carry one.$tic$, body=$tic$Climbers who run a saw in the tree use a **top-handle chainsaw**: small, light and balanced so it can be controlled while you're tied in. Ground saws (rear-handle) are bigger and are mostly used on the ground.
+
+### Before you ever carry a saw up
+You should already be able to:
+- Climb, move and descend smoothly with no wasted motion
+- Set your lanyard as a second point of attachment without thinking
+- Run a saw on the ground with good habits, under supervision
+
+### The rules that matter most
+- **Top-handle saws are only for trained climbers who are tied in.** They're not one-handed tools.
+- **Use both hands on the saw.** Most serious top-handle injuries happen when a climber cuts one-handed. The safety standard only allows it in very limited situations. Make two hands your habit, every cut.
+- **Always be secured with two points of attachment** while the saw is running aloft.
+
+> **Safety:** Saw work aloft must be learned hands-on with an experienced trainer. Use these lessons to know what good looks like, then train in person before you cut at height.$tic$ where product_id='course' and title=$tic$Top-handle saws: the climber's chainsaw$tic$;
+insert into public.lessons (product_id, module, position, title, description, body)
+select 'course', $tic$Chainsaw work aloft$tic$, 501, $tic$Top-handle saws: the climber's chainsaw$tic$, $tic$What makes a climbing saw different, and when you're ready to carry one.$tic$, $tic$Climbers who run a saw in the tree use a **top-handle chainsaw**: small, light and balanced so it can be controlled while you're tied in. Ground saws (rear-handle) are bigger and are mostly used on the ground.
+
+### Before you ever carry a saw up
+You should already be able to:
+- Climb, move and descend smoothly with no wasted motion
+- Set your lanyard as a second point of attachment without thinking
+- Run a saw on the ground with good habits, under supervision
+
+### The rules that matter most
+- **Top-handle saws are only for trained climbers who are tied in.** They're not one-handed tools.
+- **Use both hands on the saw.** Most serious top-handle injuries happen when a climber cuts one-handed. The safety standard only allows it in very limited situations. Make two hands your habit, every cut.
+- **Always be secured with two points of attachment** while the saw is running aloft.
+
+> **Safety:** Saw work aloft must be learned hands-on with an experienced trainer. Use these lessons to know what good looks like, then train in person before you cut at height.$tic$
+where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Top-handle saws: the climber's chainsaw$tic$);
+
+update public.lessons set module=$tic$Chainsaw work aloft$tic$, position=502, description=$tic$The parts of the saw that protect you, and what to wear.$tic$, body=$tic$### Safety features to check every day
+- **Chain brake:** stops the chain in a fraction of a second if the saw kicks back. Test it before work.
+- **Chain catcher:** a small hook under the bar that catches a broken or thrown chain.
+- **Throttle lockout:** the throttle can't run unless your hand is properly on the handle.
+- **Muffler and spark arrestor:** in good condition, no cracks.
+- **Sharp, correctly tensioned chain:** a dull chain makes you push, and pushing causes accidents.
+
+### Kickback: know the zone
+The **upper quarter of the bar tip** is the kickback zone. If it touches wood while the chain is moving, the saw can jump back toward you in an instant. Never cut with the tip, keep your body out of line with the bar, and let the chain brake do its job.
+
+### PPE for saw work
+- Helmet with face screen or safety glasses, and **hearing protection**
+- **Cut-resistant leg protection:** chaps or chainsaw pants. Required on the ground and worn by many climbers aloft.
+- Gloves, and boots with good grip$tic$ where product_id='course' and title=$tic$Saw safety features and PPE$tic$;
+insert into public.lessons (product_id, module, position, title, description, body)
+select 'course', $tic$Chainsaw work aloft$tic$, 502, $tic$Saw safety features and PPE$tic$, $tic$The parts of the saw that protect you, and what to wear.$tic$, $tic$### Safety features to check every day
+- **Chain brake:** stops the chain in a fraction of a second if the saw kicks back. Test it before work.
+- **Chain catcher:** a small hook under the bar that catches a broken or thrown chain.
+- **Throttle lockout:** the throttle can't run unless your hand is properly on the handle.
+- **Muffler and spark arrestor:** in good condition, no cracks.
+- **Sharp, correctly tensioned chain:** a dull chain makes you push, and pushing causes accidents.
+
+### Kickback: know the zone
+The **upper quarter of the bar tip** is the kickback zone. If it touches wood while the chain is moving, the saw can jump back toward you in an instant. Never cut with the tip, keep your body out of line with the bar, and let the chain brake do its job.
+
+### PPE for saw work
+- Helmet with face screen or safety glasses, and **hearing protection**
+- **Cut-resistant leg protection:** chaps or chainsaw pants. Required on the ground and worn by many climbers aloft.
+- Gloves, and boots with good grip$tic$
+where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Saw safety features and PPE$tic$);
+
+update public.lessons set module=$tic$Chainsaw work aloft$tic$, position=503, description=$tic$Getting the saw into the tree without hurting yourself or your crew.$tic$, body=$tic$### Starting the saw
+- **Engage the chain brake** before starting, every time.
+- On the ground: saw on the ground, foot through the rear handle (for ground saws), or the method the maker shows.
+- In the tree: only once you're secured with two points, saw lanyard attached, chain brake on.
+- **Never "drop start"** by throwing the saw down while pulling the cord.
+
+### Carrying the saw
+- Attach the saw to your saddle with a **saw lanyard** so it can't fall.
+- **Turn the saw off or engage the chain brake** whenever you move or reposition.
+- Keep the saw away from your climbing line and lanyard. Know where every rope is before you pull the trigger.
+
+### Handing up a saw
+The groundie can send the saw up on a tool line. The climber takes it, clips it to the saw lanyard, and only then unclips it from the line.$tic$ where product_id='course' and title=$tic$Starting, carrying and handing up the saw$tic$;
+insert into public.lessons (product_id, module, position, title, description, body)
+select 'course', $tic$Chainsaw work aloft$tic$, 503, $tic$Starting, carrying and handing up the saw$tic$, $tic$Getting the saw into the tree without hurting yourself or your crew.$tic$, $tic$### Starting the saw
+- **Engage the chain brake** before starting, every time.
+- On the ground: saw on the ground, foot through the rear handle (for ground saws), or the method the maker shows.
+- In the tree: only once you're secured with two points, saw lanyard attached, chain brake on.
+- **Never "drop start"** by throwing the saw down while pulling the cord.
+
+### Carrying the saw
+- Attach the saw to your saddle with a **saw lanyard** so it can't fall.
+- **Turn the saw off or engage the chain brake** whenever you move or reposition.
+- Keep the saw away from your climbing line and lanyard. Know where every rope is before you pull the trigger.
+
+### Handing up a saw
+The groundie can send the saw up on a tool line. The climber takes it, clips it to the saw lanyard, and only then unclips it from the line.$tic$
+where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Starting, carrying and handing up the saw$tic$);
+
+update public.lessons set module=$tic$Chainsaw work aloft$tic$, position=504, description=$tic$The basic cuts for pruning and for taking wood down in controlled pieces.$tic$, body=$tic$### Pruning cuts
+Use the **three-cut method** on bigger limbs so the bark doesn't tear:
+1. **Undercut** a few inches out from the trunk
+2. **Top cut** a bit farther out, so the limb drops cleanly
+3. **Final cut** just outside the **branch collar** (the swollen ring where the limb meets the trunk). Don't cut flush, and don't leave a long stub.
+
+### Taking wood down in pieces
+- **Drop cuts:** small pieces cut and dropped into a clear drop zone.
+- **Notch and back cut:** a notch on the side you want the piece to fall toward, and a back cut that leaves a **hinge** of wood to control the fall.
+- **Rigged pieces:** tied off and lowered by the ground crew (see the rigging module).
+
+### Before every cut, ask
+- Where is my rope? Where is my lanyard?
+- Where will this piece go? Is the drop zone clear?
+- Did I call **"Stand clear!"** and get an answer?
+
+> **Safety:** Never cut above shoulder height aloft, and never cut anything you're tied to or standing on.$tic$ where product_id='course' and title=$tic$Cuts aloft: pruning, notches and pieces$tic$;
+insert into public.lessons (product_id, module, position, title, description, body)
+select 'course', $tic$Chainsaw work aloft$tic$, 504, $tic$Cuts aloft: pruning, notches and pieces$tic$, $tic$The basic cuts for pruning and for taking wood down in controlled pieces.$tic$, $tic$### Pruning cuts
+Use the **three-cut method** on bigger limbs so the bark doesn't tear:
+1. **Undercut** a few inches out from the trunk
+2. **Top cut** a bit farther out, so the limb drops cleanly
+3. **Final cut** just outside the **branch collar** (the swollen ring where the limb meets the trunk). Don't cut flush, and don't leave a long stub.
+
+### Taking wood down in pieces
+- **Drop cuts:** small pieces cut and dropped into a clear drop zone.
+- **Notch and back cut:** a notch on the side you want the piece to fall toward, and a back cut that leaves a **hinge** of wood to control the fall.
+- **Rigged pieces:** tied off and lowered by the ground crew (see the rigging module).
+
+### Before every cut, ask
+- Where is my rope? Where is my lanyard?
+- Where will this piece go? Is the drop zone clear?
+- Did I call **"Stand clear!"** and get an answer?
+
+> **Safety:** Never cut above shoulder height aloft, and never cut anything you're tied to or standing on.$tic$
+where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Cuts aloft: pruning, notches and pieces$tic$);
+
+update public.lessons set module=$tic$Chainsaw work aloft$tic$, position=505, description=$tic$A sharp, clean saw is a safe saw.$tic$, body=$tic$### Daily
+- Check chain sharpness and tension
+- Check the chain brake, throttle lockout and chain catcher
+- Fill bar oil every time you fuel
+- Clean the air filter and the sprocket area
+
+### Sharpening
+Use the correct file size for your chain, keep the angle consistent, and file every tooth the same number of strokes. A sharp chain pulls itself into the wood and throws chips, not dust.
+
+### Fuel safety
+Fuel the saw on the ground, away from people, with the engine cool. Start it at least 10 feet from where you fueled.
+
+### Module checklist
+- [ ] I can name the saw's safety features and test the chain brake
+- [ ] I know the kickback zone and keep both hands on the saw
+- [ ] I can explain the three-cut pruning method
+- [ ] I've trained with saws on the ground with an experienced climber$tic$ where product_id='course' and title=$tic$Saw care and daily checks$tic$;
+insert into public.lessons (product_id, module, position, title, description, body)
+select 'course', $tic$Chainsaw work aloft$tic$, 505, $tic$Saw care and daily checks$tic$, $tic$A sharp, clean saw is a safe saw.$tic$, $tic$### Daily
+- Check chain sharpness and tension
+- Check the chain brake, throttle lockout and chain catcher
+- Fill bar oil every time you fuel
+- Clean the air filter and the sprocket area
+
+### Sharpening
+Use the correct file size for your chain, keep the angle consistent, and file every tooth the same number of strokes. A sharp chain pulls itself into the wood and throws chips, not dust.
+
+### Fuel safety
+Fuel the saw on the ground, away from people, with the engine cool. Start it at least 10 feet from where you fueled.
+
+### Module checklist
+- [ ] I can name the saw's safety features and test the chain brake
+- [ ] I know the kickback zone and keep both hands on the saw
+- [ ] I can explain the three-cut pruning method
+- [ ] I've trained with saws on the ground with an experienced climber$tic$
+where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Saw care and daily checks$tic$);
+
+update public.lessons set module=$tic$Aerial rescue basics$tic$, position=601, description=$tic$If something goes wrong up high, minutes matter.$tic$, body=$tic$A climber who's injured, unconscious or stuck in a tree can't wait for the fire department. Hanging still in a harness can become dangerous fast, and help may take a long time to arrive.
 
 ### The rule
 **Never climb alone.** Someone on the ground must be trained, equipped and ready to:
@@ -566,7 +737,7 @@ update public.lessons set module=$tic$Aerial rescue basics$tic$, position=501, d
 
 This is why reputable companies train every crew member in aerial rescue and first aid/CPR.$tic$ where product_id='course' and title=$tic$Why every climb needs a trained rescuer on the ground$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
-select 'course', $tic$Aerial rescue basics$tic$, 501, $tic$Why every climb needs a trained rescuer on the ground$tic$, $tic$If something goes wrong up high, minutes matter.$tic$, $tic$A climber who's injured, unconscious or stuck in a tree can't wait for the fire department. Hanging still in a harness can become dangerous fast, and help may take a long time to arrive.
+select 'course', $tic$Aerial rescue basics$tic$, 601, $tic$Why every climb needs a trained rescuer on the ground$tic$, $tic$If something goes wrong up high, minutes matter.$tic$, $tic$A climber who's injured, unconscious or stuck in a tree can't wait for the fire department. Hanging still in a harness can become dangerous fast, and help may take a long time to arrive.
 
 ### The rule
 **Never climb alone.** Someone on the ground must be trained, equipped and ready to:
@@ -577,7 +748,7 @@ select 'course', $tic$Aerial rescue basics$tic$, 501, $tic$Why every climb needs
 This is why reputable companies train every crew member in aerial rescue and first aid/CPR.$tic$
 where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Why every climb needs a trained rescuer on the ground$tic$);
 
-update public.lessons set module=$tic$Aerial rescue basics$tic$, position=502, description=$tic$Answer these questions during the job briefing, every time.$tic$, body=$tic$- **Who** is the rescuer today? Do they have gear ready?
+update public.lessons set module=$tic$Aerial rescue basics$tic$, position=602, description=$tic$Answer these questions during the job briefing, every time.$tic$, body=$tic$- **Who** is the rescuer today? Do they have gear ready?
 - **How** would they get to the climber: on the climber's line, their own line, or a ladder?
 - **Where** is the first-aid kit? Where's the closest hospital?
 - **What's the address,** and how would an ambulance reach the backyard?
@@ -585,7 +756,7 @@ update public.lessons set module=$tic$Aerial rescue basics$tic$, position=502, d
 
 Keep a rescue kit on site: a spare climbing line, saddle, helmet, carabiners and a knife.$tic$ where product_id='course' and title=$tic$Planning the rescue before the climb$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
-select 'course', $tic$Aerial rescue basics$tic$, 502, $tic$Planning the rescue before the climb$tic$, $tic$Answer these questions during the job briefing, every time.$tic$, $tic$- **Who** is the rescuer today? Do they have gear ready?
+select 'course', $tic$Aerial rescue basics$tic$, 602, $tic$Planning the rescue before the climb$tic$, $tic$Answer these questions during the job briefing, every time.$tic$, $tic$- **Who** is the rescuer today? Do they have gear ready?
 - **How** would they get to the climber: on the climber's line, their own line, or a ladder?
 - **Where** is the first-aid kit? Where's the closest hospital?
 - **What's the address,** and how would an ambulance reach the backyard?
@@ -594,7 +765,7 @@ select 'course', $tic$Aerial rescue basics$tic$, 502, $tic$Planning the rescue b
 Keep a rescue kit on site: a spare climbing line, saddle, helmet, carabiners and a knife.$tic$
 where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Planning the rescue before the climb$tic$);
 
-update public.lessons set module=$tic$Aerial rescue basics$tic$, position=503, description=$tic$You won't rise to the occasion. You'll fall to your level of training.$tic$, body=$tic$Run rescue drills regularly with a training dummy or a willing climber, **low to the ground** with an experienced instructor.
+update public.lessons set module=$tic$Aerial rescue basics$tic$, position=603, description=$tic$You won't rise to the occasion. You'll fall to your level of training.$tic$, body=$tic$Run rescue drills regularly with a training dummy or a willing climber, **low to the ground** with an experienced instructor.
 
 ### Drills to practice
 1. **Lowering a climber on their own line** from the ground (when the system allows it)
@@ -609,7 +780,7 @@ update public.lessons set module=$tic$Aerial rescue basics$tic$, position=503, d
 - [ ] I can explain our crew's rescue plan out loud
 - [ ] I've signed up for, or completed, hands-on aerial rescue and first aid/CPR$tic$ where product_id='course' and title=$tic$Practice rescue drills on the ground$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
-select 'course', $tic$Aerial rescue basics$tic$, 503, $tic$Practice rescue drills on the ground$tic$, $tic$You won't rise to the occasion. You'll fall to your level of training.$tic$, $tic$Run rescue drills regularly with a training dummy or a willing climber, **low to the ground** with an experienced instructor.
+select 'course', $tic$Aerial rescue basics$tic$, 603, $tic$Practice rescue drills on the ground$tic$, $tic$You won't rise to the occasion. You'll fall to your level of training.$tic$, $tic$Run rescue drills regularly with a training dummy or a willing climber, **low to the ground** with an experienced instructor.
 
 ### Drills to practice
 1. **Lowering a climber on their own line** from the ground (when the system allows it)
@@ -625,7 +796,7 @@ select 'course', $tic$Aerial rescue basics$tic$, 503, $tic$Practice rescue drill
 - [ ] I've signed up for, or completed, hands-on aerial rescue and first aid/CPR$tic$
 where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Practice rescue drills on the ground$tic$);
 
-update public.lessons set module=$tic$Rigging and groundwork$tic$, position=601, description=$tic$How crews lower heavy wood without dropping it.$tic$, body=$tic$When a limb can't be dropped freely, it's **rigged:** tied off and lowered with a rope.
+update public.lessons set module=$tic$Rigging and groundwork$tic$, position=701, description=$tic$How crews lower heavy wood without dropping it.$tic$, body=$tic$When a limb can't be dropped freely, it's **rigged:** tied off and lowered with a rope.
 
 ### The parts
 - **Rigging line:** a strong rope made for rigging (separate from climbing line, never mixed up)
@@ -638,7 +809,7 @@ A heavy piece falling even a short distance creates huge forces. The lowering de
 
 > **Safety:** Rigging forces can break gear and tie-in points. Rigging is planned by experienced people. When you're learning, you run the rope while someone experienced calls the plan.$tic$ where product_id='course' and title=$tic$Rigging blocks, lowering devices and friction$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
-select 'course', $tic$Rigging and groundwork$tic$, 601, $tic$Rigging blocks, lowering devices and friction$tic$, $tic$How crews lower heavy wood without dropping it.$tic$, $tic$When a limb can't be dropped freely, it's **rigged:** tied off and lowered with a rope.
+select 'course', $tic$Rigging and groundwork$tic$, 701, $tic$Rigging blocks, lowering devices and friction$tic$, $tic$How crews lower heavy wood without dropping it.$tic$, $tic$When a limb can't be dropped freely, it's **rigged:** tied off and lowered with a rope.
 
 ### The parts
 - **Rigging line:** a strong rope made for rigging (separate from climbing line, never mixed up)
@@ -652,7 +823,7 @@ A heavy piece falling even a short distance creates huge forces. The lowering de
 > **Safety:** Rigging forces can break gear and tie-in points. Rigging is planned by experienced people. When you're learning, you run the rope while someone experienced calls the plan.$tic$
 where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Rigging blocks, lowering devices and friction$tic$);
 
-update public.lessons set module=$tic$Rigging and groundwork$tic$, position=602, description=$tic$The knots for tying off pieces, and how a lowering goes.$tic$, body=$tic$### Common rigging knots
+update public.lessons set module=$tic$Rigging and groundwork$tic$, position=702, description=$tic$The knots for tying off pieces, and how a lowering goes.$tic$, body=$tic$### Common rigging knots
 - **Running bowline:** a loop that cinches around the piece
 - **Timber hitch with half hitches:** grabs a log tightly. Good for long pieces.
 - **Clove hitch with a stopper:** quick and adjustable
@@ -663,7 +834,7 @@ update public.lessons set module=$tic$Rigging and groundwork$tic$, position=602,
 3. The piece is released and lowered under control.
 4. Ground crew waits for **"Clear to come in"** before walking under or untying.$tic$ where product_id='course' and title=$tic$Rigging knots and lowering wood safely$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
-select 'course', $tic$Rigging and groundwork$tic$, 602, $tic$Rigging knots and lowering wood safely$tic$, $tic$The knots for tying off pieces, and how a lowering goes.$tic$, $tic$### Common rigging knots
+select 'course', $tic$Rigging and groundwork$tic$, 702, $tic$Rigging knots and lowering wood safely$tic$, $tic$The knots for tying off pieces, and how a lowering goes.$tic$, $tic$### Common rigging knots
 - **Running bowline:** a loop that cinches around the piece
 - **Timber hitch with half hitches:** grabs a log tightly. Good for long pieces.
 - **Clove hitch with a stopper:** quick and adjustable
@@ -675,7 +846,7 @@ select 'course', $tic$Rigging and groundwork$tic$, 602, $tic$Rigging knots and l
 4. Ground crew waits for **"Clear to come in"** before walking under or untying.$tic$
 where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Rigging knots and lowering wood safely$tic$);
 
-update public.lessons set module=$tic$Rigging and groundwork$tic$, position=603, description=$tic$The most important job on the crew: everything the climber can't see.$tic$, body=$tic$A good groundie makes a crew fast and safe.
+update public.lessons set module=$tic$Rigging and groundwork$tic$, position=703, description=$tic$The most important job on the crew: everything the climber can't see.$tic$, body=$tic$A good groundie makes a crew fast and safe.
 
 - **Watch the climber.** Keep eyes up whenever someone is climbing.
 - **Run the lowering line** and send gear up when asked.
@@ -686,7 +857,7 @@ update public.lessons set module=$tic$Rigging and groundwork$tic$, position=603,
 
 Groundies who are reliable, hungry to learn and safe are the ones who get trained to climb.$tic$ where product_id='course' and title=$tic$Groundie duties$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
-select 'course', $tic$Rigging and groundwork$tic$, 603, $tic$Groundie duties$tic$, $tic$The most important job on the crew: everything the climber can't see.$tic$, $tic$A good groundie makes a crew fast and safe.
+select 'course', $tic$Rigging and groundwork$tic$, 703, $tic$Groundie duties$tic$, $tic$The most important job on the crew: everything the climber can't see.$tic$, $tic$A good groundie makes a crew fast and safe.
 
 - **Watch the climber.** Keep eyes up whenever someone is climbing.
 - **Run the lowering line** and send gear up when asked.
@@ -698,7 +869,7 @@ select 'course', $tic$Rigging and groundwork$tic$, 603, $tic$Groundie duties$tic
 Groundies who are reliable, hungry to learn and safe are the ones who get trained to climb.$tic$
 where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Groundie duties$tic$);
 
-update public.lessons set module=$tic$Rigging and groundwork$tic$, position=604, description=$tic$Clear communication stops accidents.$tic$, body=$tic$Chainsaws and chippers are loud. Crews use simple, repeated calls and signals.
+update public.lessons set module=$tic$Rigging and groundwork$tic$, position=704, description=$tic$Clear communication stops accidents.$tic$, body=$tic$Chainsaws and chippers are loud. Crews use simple, repeated calls and signals.
 
 ### Standard calls
 - **"Stand clear!" / "Headache!"**: something is falling
@@ -717,7 +888,7 @@ update public.lessons set module=$tic$Rigging and groundwork$tic$, position=604,
 - [ ] I know every standard call and use command-and-response
 - [ ] I know chipper safety rules by heart$tic$ where product_id='course' and title=$tic$Talking to the climber: calls and hand signals$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
-select 'course', $tic$Rigging and groundwork$tic$, 604, $tic$Talking to the climber: calls and hand signals$tic$, $tic$Clear communication stops accidents.$tic$, $tic$Chainsaws and chippers are loud. Crews use simple, repeated calls and signals.
+select 'course', $tic$Rigging and groundwork$tic$, 704, $tic$Talking to the climber: calls and hand signals$tic$, $tic$Clear communication stops accidents.$tic$, $tic$Chainsaws and chippers are loud. Crews use simple, repeated calls and signals.
 
 ### Standard calls
 - **"Stand clear!" / "Headache!"**: something is falling
@@ -737,9 +908,10 @@ select 'course', $tic$Rigging and groundwork$tic$, 604, $tic$Talking to the clim
 - [ ] I know chipper safety rules by heart$tic$
 where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Talking to the climber: calls and hand signals$tic$);
 
-update public.lessons set module=$tic$Getting paid without a saw$tic$, position=701, description=$tic$Climber, groundie, rigger, storm crew, estimator, sales. Pick your lane.$tic$, body=$tic$You've learned the skills. Now let's turn them into money. Here are the main ways to get paid in tree work without being the person on the saw.
+update public.lessons set module=$tic$Getting paid in tree work$tic$, position=801, description=$tic$Climber, groundie, rigger, storm crew, estimator, sales. Pick your lane.$tic$, body=$tic$You've learned the skills. Now let's turn them into money. Here are the main ways to get paid in tree work, with or without running the saw.
 
 - **Groundie:** the easiest way in. Learn on the job, show up every day and you'll get trained up.
+- **Climber with a saw:** pruning and removals aloft. Usually the best-paid crew role once you're trusted.
 - **Climber (pruning, deadwood, line setting):** many jobs are pruning and canopy work, not removals.
 - **Rigger:** skilled, valued and in demand on removal crews.
 - **Storm crew:** after big storms, crews need extra hands fast. It's hard work in tough conditions.
@@ -749,9 +921,10 @@ update public.lessons set module=$tic$Getting paid without a saw$tic$, position=
 ### How to find what pays in your area
 Call or visit three local tree companies and ask what they pay groundies and climbers. Check job postings for "tree climber," "arborist" and "groundsperson" near you. Pay varies a lot by area and experience.$tic$ where product_id='course' and title=$tic$Roles that pay$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
-select 'course', $tic$Getting paid without a saw$tic$, 701, $tic$Roles that pay$tic$, $tic$Climber, groundie, rigger, storm crew, estimator, sales. Pick your lane.$tic$, $tic$You've learned the skills. Now let's turn them into money. Here are the main ways to get paid in tree work without being the person on the saw.
+select 'course', $tic$Getting paid in tree work$tic$, 801, $tic$Roles that pay$tic$, $tic$Climber, groundie, rigger, storm crew, estimator, sales. Pick your lane.$tic$, $tic$You've learned the skills. Now let's turn them into money. Here are the main ways to get paid in tree work, with or without running the saw.
 
 - **Groundie:** the easiest way in. Learn on the job, show up every day and you'll get trained up.
+- **Climber with a saw:** pruning and removals aloft. Usually the best-paid crew role once you're trusted.
 - **Climber (pruning, deadwood, line setting):** many jobs are pruning and canopy work, not removals.
 - **Rigger:** skilled, valued and in demand on removal crews.
 - **Storm crew:** after big storms, crews need extra hands fast. It's hard work in tough conditions.
@@ -762,7 +935,7 @@ select 'course', $tic$Getting paid without a saw$tic$, 701, $tic$Roles that pay$
 Call or visit three local tree companies and ask what they pay groundies and climbers. Check job postings for "tree climber," "arborist" and "groundsperson" near you. Pay varies a lot by area and experience.$tic$
 where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Roles that pay$tic$);
 
-update public.lessons set module=$tic$Getting paid without a saw$tic$, position=702, description=$tic$What owners actually look for, and how to stand out.$tic$, body=$tic$Tree company owners say the same thing: **finding reliable people is the hardest part of the business.** Here's how to be the person they hire.
+update public.lessons set module=$tic$Getting paid in tree work$tic$, position=802, description=$tic$What owners actually look for, and how to stand out.$tic$, body=$tic$Tree company owners say the same thing: **finding reliable people is the hardest part of the business.** Here's how to be the person they hire.
 
 ### What owners want
 1. **Shows up on time, every day.** This matters more than anything.
@@ -777,7 +950,7 @@ update public.lessons set module=$tic$Getting paid without a saw$tic$, position=
 - Bring your gear and offer a working interview.
 - Follow up in a week.$tic$ where product_id='course' and title=$tic$Getting hired by tree companies$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
-select 'course', $tic$Getting paid without a saw$tic$, 702, $tic$Getting hired by tree companies$tic$, $tic$What owners actually look for, and how to stand out.$tic$, $tic$Tree company owners say the same thing: **finding reliable people is the hardest part of the business.** Here's how to be the person they hire.
+select 'course', $tic$Getting paid in tree work$tic$, 802, $tic$Getting hired by tree companies$tic$, $tic$What owners actually look for, and how to stand out.$tic$, $tic$Tree company owners say the same thing: **finding reliable people is the hardest part of the business.** Here's how to be the person they hire.
 
 ### What owners want
 1. **Shows up on time, every day.** This matters more than anything.
@@ -793,7 +966,7 @@ select 'course', $tic$Getting paid without a saw$tic$, 702, $tic$Getting hired b
 - Follow up in a week.$tic$
 where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Getting hired by tree companies$tic$);
 
-update public.lessons set module=$tic$Getting paid without a saw$tic$, position=703, description=$tic$Working for yourself, climbing for crews that need a climber.$tic$, body=$tic$Once you're experienced and safe on your own, some companies hire **contract (sub) climbers** by the day or job. This is for **experienced climbers only.**
+update public.lessons set module=$tic$Getting paid in tree work$tic$, position=803, description=$tic$Working for yourself, climbing for crews that need a climber.$tic$, body=$tic$Once you're experienced and safe on your own, some companies hire **contract (sub) climbers** by the day or job. This is for **experienced climbers only.**
 
 ### What you need first
 - Real experience under a lead climber
@@ -803,7 +976,7 @@ update public.lessons set module=$tic$Getting paid without a saw$tic$, position=
 ### Getting work
 Build relationships with owners who are short a climber. Show up early, work safe and clean, and they'll call you back.$tic$ where product_id='course' and title=$tic$Contract climbing for other companies$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
-select 'course', $tic$Getting paid without a saw$tic$, 703, $tic$Contract climbing for other companies$tic$, $tic$Working for yourself, climbing for crews that need a climber.$tic$, $tic$Once you're experienced and safe on your own, some companies hire **contract (sub) climbers** by the day or job. This is for **experienced climbers only.**
+select 'course', $tic$Getting paid in tree work$tic$, 803, $tic$Contract climbing for other companies$tic$, $tic$Working for yourself, climbing for crews that need a climber.$tic$, $tic$Once you're experienced and safe on your own, some companies hire **contract (sub) climbers** by the day or job. This is for **experienced climbers only.**
 
 ### What you need first
 - Real experience under a lead climber
@@ -814,7 +987,7 @@ select 'course', $tic$Getting paid without a saw$tic$, 703, $tic$Contract climbi
 Build relationships with owners who are short a climber. Show up early, work safe and clean, and they'll call you back.$tic$
 where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Contract climbing for other companies$tic$);
 
-update public.lessons set module=$tic$Getting paid without a saw$tic$, position=704, description=$tic$Small jobs you can sell and do without a saw.$tic$, body=$tic$Plenty of homeowners need work that doesn't involve removals:
+update public.lessons set module=$tic$Getting paid in tree work$tic$, position=804, description=$tic$Small jobs you can sell and do yourself.$tic$, body=$tic$Plenty of homeowners need work that doesn't involve removals:
 
 - Removing deadwood over a house, driveway or play area
 - Thinning and raising canopies with a handsaw and pole saw
@@ -825,7 +998,7 @@ update public.lessons set module=$tic$Getting paid without a saw$tic$, position=
 ### Pricing basics
 Figure out how long it will take, how many people you need, your costs (gear wear, fuel, disposal) and the profit you need. **Never price just to beat the next guy.** Price for safe, quality work.$tic$ where product_id='course' and title=$tic$Pruning, deadwood and light canopy work you can quote yourself$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
-select 'course', $tic$Getting paid without a saw$tic$, 704, $tic$Pruning, deadwood and light canopy work you can quote yourself$tic$, $tic$Small jobs you can sell and do without a saw.$tic$, $tic$Plenty of homeowners need work that doesn't involve removals:
+select 'course', $tic$Getting paid in tree work$tic$, 804, $tic$Pruning, deadwood and light canopy work you can quote yourself$tic$, $tic$Small jobs you can sell and do yourself.$tic$, $tic$Plenty of homeowners need work that doesn't involve removals:
 
 - Removing deadwood over a house, driveway or play area
 - Thinning and raising canopies with a handsaw and pole saw
@@ -837,7 +1010,7 @@ select 'course', $tic$Getting paid without a saw$tic$, 704, $tic$Pruning, deadwo
 Figure out how long it will take, how many people you need, your costs (gear wear, fuel, disposal) and the profit you need. **Never price just to beat the next guy.** Price for safe, quality work.$tic$
 where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Pruning, deadwood and light canopy work you can quote yourself$tic$);
 
-update public.lessons set module=$tic$Getting paid without a saw$tic$, position=705, description=$tic$Protect yourself before you take a customer's money.$tic$, body=$tic$Rules are different in every state and city. Before you work for yourself:
+update public.lessons set module=$tic$Getting paid in tree work$tic$, position=805, description=$tic$Protect yourself before you take a customer's money.$tic$, body=$tic$Rules are different in every state and city. Before you work for yourself:
 
 - **Business setup:** many people form an LLC. Talk to an accountant about what's right for you.
 - **Insurance:** general liability insurance is a must. Workers' comp is required in most states once you have employees. Ask an insurance agent who covers tree work.
@@ -851,7 +1024,7 @@ update public.lessons set module=$tic$Getting paid without a saw$tic$, position=
 - [ ] I know which role I'm going for first
 - [ ] I know what insurance and licenses my state requires$tic$ where product_id='course' and title=$tic$Insurance, licensing and staying legal$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
-select 'course', $tic$Getting paid without a saw$tic$, 705, $tic$Insurance, licensing and staying legal$tic$, $tic$Protect yourself before you take a customer's money.$tic$, $tic$Rules are different in every state and city. Before you work for yourself:
+select 'course', $tic$Getting paid in tree work$tic$, 805, $tic$Insurance, licensing and staying legal$tic$, $tic$Protect yourself before you take a customer's money.$tic$, $tic$Rules are different in every state and city. Before you work for yourself:
 
 - **Business setup:** many people form an LLC. Talk to an accountant about what's right for you.
 - **Insurance:** general liability insurance is a must. Workers' comp is required in most states once you have employees. Ask an insurance agent who covers tree work.
@@ -866,41 +1039,41 @@ select 'course', $tic$Getting paid without a saw$tic$, 705, $tic$Insurance, lice
 - [ ] I know what insurance and licenses my state requires$tic$
 where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Insurance, licensing and staying legal$tic$);
 
-update public.lessons set module=$tic$Building your own lane$tic$, position=801, description=$tic$You can own the business without running the saw.$tic$, body=$tic$Many successful tree company owners don't run the saw every day. They **sell, plan and manage,** and hire or sub out the cutting.
+update public.lessons set module=$tic$Building your own lane$tic$, position=901, description=$tic$Run the saw yourself, or own the business and hire the cutting.$tic$, body=$tic$Some owners run the saw every day. Many successful owners don't. They **sell, plan and manage,** and hire or sub out the cutting.
 
 ### The model
 1. **You sell and plan the job:** customer relationships, estimates and scheduling.
-2. **You do the no-saw work** yourself or with your crew: pruning, rigging setup, groundwork and clean-up.
-3. **You sub out saw-heavy removals** to a trusted, insured company, or hire an experienced climber.
+2. **You do the work you're trained for** yourself or with your crew: saw work aloft, pruning, rigging and clean-up.
+3. **You hire or sub out what you can't do yet,** like big removals or crane jobs, to a trusted, insured company.
 
 ### Start small
-Begin with pruning, deadwood and clean-up jobs. Build reviews, savings and reputation. Grow into bigger jobs as your crew grows.$tic$ where product_id='course' and title=$tic$Starting a small tree business without being the cutter$tic$;
+Begin with pruning, deadwood and clean-up jobs. Build reviews, savings and reputation. Grow into bigger jobs as your crew grows.$tic$ where product_id='course' and title=$tic$Starting a small tree business$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
-select 'course', $tic$Building your own lane$tic$, 801, $tic$Starting a small tree business without being the cutter$tic$, $tic$You can own the business without running the saw.$tic$, $tic$Many successful tree company owners don't run the saw every day. They **sell, plan and manage,** and hire or sub out the cutting.
+select 'course', $tic$Building your own lane$tic$, 901, $tic$Starting a small tree business$tic$, $tic$Run the saw yourself, or own the business and hire the cutting.$tic$, $tic$Some owners run the saw every day. Many successful owners don't. They **sell, plan and manage,** and hire or sub out the cutting.
 
 ### The model
 1. **You sell and plan the job:** customer relationships, estimates and scheduling.
-2. **You do the no-saw work** yourself or with your crew: pruning, rigging setup, groundwork and clean-up.
-3. **You sub out saw-heavy removals** to a trusted, insured company, or hire an experienced climber.
+2. **You do the work you're trained for** yourself or with your crew: saw work aloft, pruning, rigging and clean-up.
+3. **You hire or sub out what you can't do yet,** like big removals or crane jobs, to a trusted, insured company.
 
 ### Start small
 Begin with pruning, deadwood and clean-up jobs. Build reviews, savings and reputation. Grow into bigger jobs as your crew grows.$tic$
-where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Starting a small tree business without being the cutter$tic$);
+where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Starting a small tree business$tic$);
 
-update public.lessons set module=$tic$Building your own lane$tic$, position=802, description=$tic$Facebook, Google, door-knocking and referrals.$tic$, body=$tic$- **Google Business Profile:** free, and it puts you on the map when people search "tree service near me." Add photos of every job and ask for reviews.
+update public.lessons set module=$tic$Building your own lane$tic$, position=902, description=$tic$Facebook, Google, door-knocking and referrals.$tic$, body=$tic$- **Google Business Profile:** free, and it puts you on the map when people search "tree service near me." Add photos of every job and ask for reviews.
 - **Facebook and Instagram:** post before-and-after photos and short climbing videos. Video gets attention. You already know that.
 - **Neighborhood groups and Nextdoor:** answer people asking for tree help.
 - **Door-knocking:** after a storm, or when you're working on a street, knock on neighbors' doors. "We're working next door this week. Want a free look at your trees?"
 - **Referrals:** ask every happy customer to tell a friend. Thank them when they do.$tic$ where product_id='course' and title=$tic$Finding customers$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
-select 'course', $tic$Building your own lane$tic$, 802, $tic$Finding customers$tic$, $tic$Facebook, Google, door-knocking and referrals.$tic$, $tic$- **Google Business Profile:** free, and it puts you on the map when people search "tree service near me." Add photos of every job and ask for reviews.
+select 'course', $tic$Building your own lane$tic$, 902, $tic$Finding customers$tic$, $tic$Facebook, Google, door-knocking and referrals.$tic$, $tic$- **Google Business Profile:** free, and it puts you on the map when people search "tree service near me." Add photos of every job and ask for reviews.
 - **Facebook and Instagram:** post before-and-after photos and short climbing videos. Video gets attention. You already know that.
 - **Neighborhood groups and Nextdoor:** answer people asking for tree help.
 - **Door-knocking:** after a storm, or when you're working on a street, knock on neighbors' doors. "We're working next door this week. Want a free look at your trees?"
 - **Referrals:** ask every happy customer to tell a friend. Thank them when they do.$tic$
 where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Finding customers$tic$);
 
-update public.lessons set module=$tic$Building your own lane$tic$, position=803, description=$tic$Walk the property, see the risks and write a quote that's fair and profitable.$tic$, body=$tic$### On the walk-through
+update public.lessons set module=$tic$Building your own lane$tic$, position=903, description=$tic$Walk the property, see the risks and write a quote that's fair and profitable.$tic$, body=$tic$### On the walk-through
 - Look at the tree, the target areas (house, fence, cars) and the access
 - Check for hazards and power lines
 - Ask the customer what they want, and what's bugging them about the tree
@@ -911,7 +1084,7 @@ update public.lessons set module=$tic$Building your own lane$tic$, position=803,
 ### Present the quote
 Explain what you'll do, why it matters and how you'll protect their property. Customers pay more for crews they trust. That's selling, and it's a skill you can become an asset with.$tic$ where product_id='course' and title=$tic$Pricing and estimating jobs$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
-select 'course', $tic$Building your own lane$tic$, 803, $tic$Pricing and estimating jobs$tic$, $tic$Walk the property, see the risks and write a quote that's fair and profitable.$tic$, $tic$### On the walk-through
+select 'course', $tic$Building your own lane$tic$, 903, $tic$Pricing and estimating jobs$tic$, $tic$Walk the property, see the risks and write a quote that's fair and profitable.$tic$, $tic$### On the walk-through
 - Look at the tree, the target areas (house, fence, cars) and the access
 - Check for hazards and power lines
 - Ask the customer what they want, and what's bugging them about the tree
@@ -923,7 +1096,7 @@ select 'course', $tic$Building your own lane$tic$, 803, $tic$Pricing and estimat
 Explain what you'll do, why it matters and how you'll protect their property. Customers pay more for crews they trust. That's selling, and it's a skill you can become an asset with.$tic$
 where not exists (select 1 from public.lessons where product_id='course' and title=$tic$Pricing and estimating jobs$tic$);
 
-update public.lessons set module=$tic$Building your own lane$tic$, position=804, description=$tic$Where to go after this course.$tic$, body=$tic$This course gives you the knowledge. These programs give you hands-on skills and credentials:
+update public.lessons set module=$tic$Building your own lane$tic$, position=904, description=$tic$Where to go after this course.$tic$, body=$tic$This course gives you the knowledge. These programs give you hands-on skills and credentials:
 
 - **TCIA (Tree Care Industry Association):** Tree Climber Specialist courses, aerial rescue and safety training
 - **ISA (International Society of Arboriculture):** ISA Certified Arborist and Tree Worker/Climber Specialist certifications
@@ -938,7 +1111,7 @@ update public.lessons set module=$tic$Building your own lane$tic$, position=804,
 
 Congratulations on finishing the course. Now go climb safe, and get paid.$tic$ where product_id='course' and title=$tic$Next steps: certifications and hands-on training$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
-select 'course', $tic$Building your own lane$tic$, 804, $tic$Next steps: certifications and hands-on training$tic$, $tic$Where to go after this course.$tic$, $tic$This course gives you the knowledge. These programs give you hands-on skills and credentials:
+select 'course', $tic$Building your own lane$tic$, 904, $tic$Next steps: certifications and hands-on training$tic$, $tic$Where to go after this course.$tic$, $tic$This course gives you the knowledge. These programs give you hands-on skills and credentials:
 
 - **TCIA (Tree Care Industry Association):** Tree Climber Specialist courses, aerial rescue and safety training
 - **ISA (International Society of Arboriculture):** ISA Certified Arborist and Tree Worker/Climber Specialist certifications
@@ -1002,10 +1175,11 @@ update public.lessons set module=$tic$The "Six Figure" Tree Climber Guide$tic$, 
 
 1. **Groundwork:** the starting point
 2. **Climbing and pruning:** you can now do work most crew members can't
-3. **Rigging:** you're trusted on big removals
-4. **Aerial rescue and first aid:** you make the whole crew safer
-5. **Certifications (ISA, TCIA):** proof of skill for employers, insurers and customers
-6. **Sales:** you bring in the work itself
+3. **Saw work aloft:** often the biggest pay jump for a crew climber
+4. **Rigging:** you're trusted on big removals
+5. **Aerial rescue and first aid:** you make the whole crew safer
+6. **Certifications (ISA, TCIA):** proof of skill for employers, insurers and customers
+7. **Sales:** you bring in the work itself
 
 Each step up is a conversation with your boss about pay, or a reason to raise your own prices.$tic$ where product_id='guide' and title=$tic$Stack your skills to raise your rate$tic$;
 insert into public.lessons (product_id, module, position, title, description, body)
@@ -1013,10 +1187,11 @@ select 'guide', $tic$The "Six Figure" Tree Climber Guide$tic$, 103, $tic$Stack y
 
 1. **Groundwork:** the starting point
 2. **Climbing and pruning:** you can now do work most crew members can't
-3. **Rigging:** you're trusted on big removals
-4. **Aerial rescue and first aid:** you make the whole crew safer
-5. **Certifications (ISA, TCIA):** proof of skill for employers, insurers and customers
-6. **Sales:** you bring in the work itself
+3. **Saw work aloft:** often the biggest pay jump for a crew climber
+4. **Rigging:** you're trusted on big removals
+5. **Aerial rescue and first aid:** you make the whole crew safer
+6. **Certifications (ISA, TCIA):** proof of skill for employers, insurers and customers
+7. **Sales:** you bring in the work itself
 
 Each step up is a conversation with your boss about pay, or a reason to raise your own prices.$tic$
 where not exists (select 1 from public.lessons where product_id='guide' and title=$tic$Stack your skills to raise your rate$tic$);

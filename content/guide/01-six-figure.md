@@ -34,10 +34,11 @@ Every skill you add makes you more valuable to a crew, or lets you charge more o
 
 1. **Groundwork:** the starting point
 2. **Climbing and pruning:** you can now do work most crew members can't
-3. **Rigging:** you're trusted on big removals
-4. **Aerial rescue and first aid:** you make the whole crew safer
-5. **Certifications (ISA, TCIA):** proof of skill for employers, insurers and customers
-6. **Sales:** you bring in the work itself
+3. **Saw work aloft:** often the biggest pay jump for a crew climber
+4. **Rigging:** you're trusted on big removals
+5. **Aerial rescue and first aid:** you make the whole crew safer
+6. **Certifications (ISA, TCIA):** proof of skill for employers, insurers and customers
+7. **Sales:** you bring in the work itself
 
 Each step up is a conversation with your boss about pay, or a reason to raise your own prices.
 

@@ -1,11 +1,12 @@
-# Getting paid without a saw
+# Getting paid in tree work
 
 ## Roles that pay
 > Climber, groundie, rigger, storm crew, estimator, sales. Pick your lane.
 
-You've learned the skills. Now let's turn them into money. Here are the main ways to get paid in tree work without being the person on the saw.
+You've learned the skills. Now let's turn them into money. Here are the main ways to get paid in tree work, with or without running the saw.
 
 - **Groundie:** the easiest way in. Learn on the job, show up every day and you'll get trained up.
+- **Climber with a saw:** pruning and removals aloft. Usually the best-paid crew role once you're trusted.
 - **Climber (pruning, deadwood, line setting):** many jobs are pruning and canopy work, not removals.
 - **Rigger:** skilled, valued and in demand on removal crews.
 - **Storm crew:** after big storms, crews need extra hands fast. It's hard work in tough conditions.
@@ -47,7 +48,7 @@ Once you're experienced and safe on your own, some companies hire **contract (su
 Build relationships with owners who are short a climber. Show up early, work safe and clean, and they'll call you back.
 
 ## Pruning, deadwood and light canopy work you can quote yourself
-> Small jobs you can sell and do without a saw.
+> Small jobs you can sell and do yourself.
 
 Plenty of homeowners need work that doesn't involve removals:
 

@@ -1,14 +1,14 @@
 # Building your own lane
 
-## Starting a small tree business without being the cutter
-> You can own the business without running the saw.
+## Starting a small tree business
+> Run the saw yourself, or own the business and hire the cutting.
 
-Many successful tree company owners don't run the saw every day. They **sell, plan and manage,** and hire or sub out the cutting.
+Some owners run the saw every day. Many successful owners don't. They **sell, plan and manage,** and hire or sub out the cutting.
 
 ### The model
 1. **You sell and plan the job:** customer relationships, estimates and scheduling.
-2. **You do the no-saw work** yourself or with your crew: pruning, rigging setup, groundwork and clean-up.
-3. **You sub out saw-heavy removals** to a trusted, insured company, or hire an experienced climber.
+2. **You do the work you're trained for** yourself or with your crew: saw work aloft, pruning, rigging and clean-up.
+3. **You hire or sub out what you can't do yet,** like big removals or crane jobs, to a trusted, insured company.
 
 ### Start small
 Begin with pruning, deadwood and clean-up jobs. Build reviews, savings and reputation. Grow into bigger jobs as your crew grows.

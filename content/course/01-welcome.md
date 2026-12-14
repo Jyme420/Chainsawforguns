@@ -1,14 +1,15 @@
-# Welcome: the no-saw path into tree work
+# Welcome: two paths into tree work
 
 ## How this course works
 > What you'll learn, how to use the lessons, and the one rule that keeps you alive.
 
-Welcome to Trees Into Cashflow. You probably found this course through the video: a guy in a cowboy hat, up a pine tree, working the rope. This course takes you from that video to your first paid day in a tree, without ever having to run a chainsaw.
+Welcome to Trees Into Cashflow. You probably found this course through the video: a guy in a cowboy hat, up a pine tree, working the rope. This course takes you from that video to your first paid day in a tree. You can run a chainsaw aloft, or build your income without one. Both paths are in here.
 
 ### What you'll be able to do by the end
 - Pick, inspect and wear the right climbing gear
 - Tie the knots every climber uses, without looking
 - Set a line, get up a tree and move around it while staying tied in
+- Run a top-handle chainsaw aloft safely, if you choose that path
 - Help with rigging and groundwork the way a real crew does it
 - Know the jobs that pay climbers and groundies, and how to get hired or quote your own work
 
@@ -21,16 +22,17 @@ Welcome to Trees Into Cashflow. You probably found this course through the video
 > **Online lessons teach the knowledge. They don't replace hands-on training.** Practice every knot, every system and every rescue step on the ground, low and slow, with an experienced climber watching, before you ever work at height. Tree work is one of the most dangerous jobs in the country. Respect it.
 
 ### What this course does not teach
-Felling, chainsaw work, and anything near power lines. Those need in-person training and, for power lines, special certification. We'll tell you where to get that training in the last module.
+Work near power lines (that needs special line-clearance certification), crane removals, and felling big trees from the ground. Saw work of any kind also needs hands-on practice with an experienced trainer. We'll tell you where to get that training in the last module.
 
-## The jobs in tree work that don't need a saw
-> Climbing, groundwork, rigging, sales and more. Where the money is when someone else runs the saw.
+## The jobs in tree work, with and without a saw
+> Saw work aloft, climbing, groundwork, rigging, sales and more. Where the money is.
 
-Most people think tree work means running a chainsaw. On a real crew, the saw is one tool. The money goes to the people who can **climb, rig, move wood safely and sell the job.**
+Most people think tree work means running a chainsaw. On a real crew, the saw is one tool. The money goes to the people who can **climb, cut safely aloft, rig, move wood and sell the job.** Some roles need a saw and some don't. You pick your path.
 
-### Roles you can fill without running a saw
+### Roles on a tree crew
 | Role | What you do | Why it pays |
 |---|---|---|
+| **Climber (saw work)** | Prune and take down trees aloft with a top-handle chainsaw | The most in-demand skill on most crews |
 | **Climber (no-saw tasks)** | Set lines, install rigging, prune with a handsaw and pole saw, remove deadwood | Crews always need people who are comfortable aloft |
 | **Groundie** | Run the lowering line, drag brush, feed the chipper, keep the drop zone clear | Every crew needs them, and good ones get promoted |
 | **Rigger** | Set blocks and lowering devices, manage friction, plan how wood comes down | Rigging skill is what separates pros from hacks |
@@ -39,7 +41,7 @@ Most people think tree work means running a chainsaw. On a real crew, the saw is
 | **Specialty installs** | Holiday lights, swings, cameras, cabling and bracing | Small jobs with strong pay per hour |
 
 ### How the pay works
-Pay depends a lot on your area, your skills and who you work for. Groundies usually start at the bottom of the scale, and climbers and riggers earn more as they prove themselves. Sales roles often pay a base plus commission. In Module 7 you'll learn how to find out what crews pay where you live, and how to price your own jobs.
+Pay depends a lot on your area, your skills and who you work for. Groundies usually start at the bottom of the scale, and climbers and riggers earn more as they prove themselves. Sales roles often pay a base plus commission. In Module 8 you'll learn how to find out what crews pay where you live, and how to price your own jobs.
 
 ### Your action step
 Write down which two roles sound most like you. Keep them in mind as you go through the course.
@@ -60,7 +62,8 @@ Anything that holds your life: **saddle (harness), climbing rope, carabiners, la
 - **Adjustable flip line / lanyard** for your second point of attachment
 - **Climbing helmet** with chin strap, plus **eye and ear protection**
 - **Throw line and throw weights** with a storage cube
-- **Handsaw** and a **pole saw** for no-chainsaw pruning
+- **Handsaw** and a **pole saw** for pruning
+- **When you're ready for saw work:** a top-handle chainsaw, a saw lanyard, and cut-resistant chaps or chainsaw pants
 - **Boots** with good ankle support, and **gloves**
 
 ### What can wait
