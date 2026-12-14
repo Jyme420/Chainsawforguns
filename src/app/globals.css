@@ -45,3 +45,20 @@ th{font-size:14px;color:var(--soft);font-weight:600}
 video{width:100%;max-height:70svh;background:#000;border-radius:10px}
 
 .foot .social{display:flex;flex-wrap:wrap;gap:6px 16px}
+.eyebrow-sm{color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:13px;margin:16px 0 6px}
+.lead{font-size:19px;color:var(--soft);margin:0 0 20px}
+video{width:100%;border-radius:10px;background:#000;max-height:80svh}
+.lesson{font-size:17px;line-height:1.7;margin-top:24px}
+.lesson h2,.lesson h3,.lesson h4{font-family:Inter,sans-serif;font-weight:800;line-height:1.25;margin:32px 0 10px}
+.lesson h3{font-size:22px}.lesson h4{font-size:18px}
+.lesson p,.lesson ul,.lesson ol{margin:0 0 14px}
+.lesson li{margin:4px 0}
+.lesson blockquote{margin:20px 0;padding:14px 18px;border-left:5px solid var(--orange);background:var(--card);border-radius:0 8px 8px 0}
+.lesson .checklist{list-style:none;padding:0}
+.lesson .checklist label{font-weight:400;margin:0;display:flex;gap:10px;align-items:flex-start}
+.lesson .checklist input{width:20px;height:20px;margin-top:4px;flex:none}
+.lesson .table{overflow-x:auto;margin:0 0 16px}
+.lesson-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+.lesson-nav .btn{white-space:normal;text-align:left}
+.lesson-link{display:block;padding:8px 0;border-bottom:1px solid var(--line);font-weight:600;text-decoration:none}
+.lesson-link:hover{color:var(--orange)}

@@ -25,7 +25,7 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
   const [{ data: people }, { data: buys }, { data: lessons }, { data: hatRows }] = await Promise.all([
     db.from("profiles").select("id,email,full_name,role,created_at,agreed_disclaimer_at").order("created_at", { ascending: false }),
     db.from("purchases").select("user_id,product_id,amount_cents,source,revoked_at,created_at"),
-    db.from("lessons").select("id,product_id,module,position,title,description,video_path").order("product_id").order("position").order("id"),
+    db.from("lessons").select("id,product_id,module,position,title,description,body,video_path").order("product_id").order("position").order("id"),
     db.from("hat_interest").select("stage,email,style,color,band,size,qty,created_at").order("created_at", { ascending: false }).limit(5000),
   ]);
   const hatAll = (hatRows ?? []) as Hat[];

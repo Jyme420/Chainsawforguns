@@ -41,12 +41,13 @@ export async function videoUploadUrl(fileName: string) {
   return { path: data.path, token: data.token };
 }
 
-export async function saveLesson(input: { id?: number; product_id: string; module: string; position: number; title: string; description: string; video_path?: string | null }) {
+export async function saveLesson(input: { id?: number; product_id: string; module: string; position: number; title: string; description: string; body?: string; video_path?: string | null }) {
   await requireAdmin();
   if (!isProductId(input.product_id) || !input.title.trim()) throw new Error("Missing title or product");
   const row = {
     product_id: input.product_id, module: input.module.trim() || "Lessons", position: Number(input.position) || 0,
     title: input.title.trim(), description: input.description.trim() || null,
+    ...(input.body !== undefined ? { body: input.body.trim() || null } : {}),
     ...(input.video_path !== undefined ? { video_path: input.video_path } : {}),
   };
   const db = createAdminClient().from("lessons");

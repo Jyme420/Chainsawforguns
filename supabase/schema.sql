@@ -31,6 +31,7 @@ create table if not exists public.lessons (
   position integer not null default 0,
   title text not null,
   description text,
+  body text,
   video_path text,
   created_at timestamptz not null default now()
 );

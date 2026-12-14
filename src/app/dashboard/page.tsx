@@ -38,9 +38,12 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
               <h2>{p.name}</h2>
               {owned.has(pid) ? (
                 list.length ? (
-                  <ol className="mods">{list.map((l) => (
-                    <li key={l.id}><span className="muted">{l.module}</span><br /><Link href={`/learn/${l.id}`}>{l.title}</Link></li>
-                  ))}</ol>
+                  <div className="mods">{list.map((l, i) => (
+                    <div key={l.id}>
+                      {(i === 0 || list[i - 1].module !== l.module) && <p className="eyebrow-sm">{l.module}</p>}
+                      <Link className="lesson-link" href={`/learn/${l.id}`}>{l.title}</Link>
+                    </div>
+                  ))}</div>
                 ) : <p className="muted">Lessons are on the way.</p>
               ) : (
                 <>
