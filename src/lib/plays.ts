@@ -35,3 +35,16 @@ export async function addPlays(userId: string, sessionId: string, plays: number,
   await db.from("game_credits").upsert({ user_id: userId, free_used: data?.free_used ?? FREE_PLAYS, credits: (data?.credits ?? 0) + plays, updated_at: new Date().toISOString() });
   return true;
 }
+
+export const APP_PRICE_CENTS = 500;
+
+/** Bought the $1 Widowmaker Run app: unlimited play everywhere. */
+export async function ownsGame(userId: string) {
+  const { data } = await createAdminClient().from("game_owners").select("user_id").eq("user_id", userId).maybeSingle();
+  return !!data;
+}
+
+export async function addGameOwner(userId: string, sessionId: string, cents: number) {
+  const { error } = await createAdminClient().from("game_owners").upsert({ user_id: userId, stripe_session_id: sessionId, amount_cents: cents }, { onConflict: "user_id", ignoreDuplicates: true });
+  return !error;
+}

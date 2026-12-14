@@ -299,6 +299,16 @@ alter table public.game_credits enable row level security;
 alter table public.game_credit_purchases enable row level security;
 grant select, insert, update, delete on public.game_credits, public.game_credit_purchases to service_role;
 
+-- Widowmaker Run app: $1 one-time purchase for unlimited play (installable app, works offline).
+create table if not exists public.game_owners (
+  user_id uuid primary key references public.profiles(id) on delete cascade,
+  stripe_session_id text unique,
+  amount_cents integer not null default 0,
+  created_at timestamptz not null default now()
+);
+alter table public.game_owners enable row level security;
+grant select, insert, update, delete on public.game_owners to service_role;
+
 -- Private bucket for lesson videos. Students get short-lived links from the app, never the files directly.
 insert into storage.buckets (id, name, public) values ('lessons', 'lessons', false)
   on conflict (id) do nothing;

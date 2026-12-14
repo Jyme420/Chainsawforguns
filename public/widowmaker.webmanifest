@@ -1,0 +1,15 @@
+{
+  "name": "Widowmaker Run",
+  "short_name": "Widowmaker",
+  "description": "Dodge the widowmakers, grab the chainsaw. A Trees Into Cashflow game.",
+  "start_url": "/widowmaker?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06140e",
+  "theme_color": "#14452f",
+  "icons": [
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

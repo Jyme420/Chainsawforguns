@@ -409,10 +409,30 @@
     btn.textContent = isIn ? (payOn === false ? "Coming soon" : "Get 3 games for $1") : "Log in to keep playing";
     btn.onclick = (e) => { e.stopImmediatePropagation(); if (isIn && payOn === false) return; location.href = isIn ? "/buy/plays" : "/login?next=" + encodeURIComponent("/#play"); };
   }
+  // The installable app (/widowmaker): $5 once, then unlimited play, even offline.
+  const APP = !!window.TIC_APP;
+  let owner = localStorage.getItem("sd-owner") === "1";
+  if (APP && location.protocol.startsWith("http")) {
+    fetch("/api/game/owner", { credentials: "same-origin", cache: "no-store" }).then((r) => r.json()).then((d) => {
+      owner = !!d.owner;
+      if (owner) localStorage.setItem("sd-owner", "1"); else if (d.loggedIn) localStorage.removeItem("sd-owner");
+      if (owner) { loggedIn = true; }
+    }).catch(() => {});
+  }
+  function appPaywall() {
+    overlay.hidden = false;
+    overlay.querySelector("h3").textContent = "Get the app";
+    overlay.querySelector("p").textContent = "Unlock Widowmaker Run for $5, one time. Unlimited games, install it on your phone or computer, and play offline.";
+    const btn = $("sd-play");
+    btn.textContent = "Unlock for $5";
+    btn.onclick = (e) => { e.stopImmediatePropagation(); location.href = "/buy/game"; };
+  }
   async function requestPlay() {
     const btn = $("sd-play");
     if (btn.onclick) return; // paywall button handles itself
     if (!location.protocol.startsWith("http")) return start();
+    if (APP) return owner ? start() : appPaywall();
+    if (owner && loggedIn) return start();
     if (!loggedIn) {
       if (anonUsed() >= FREE) return paywall(false);
       localStorage.setItem("sd-free", anonUsed() + 1);
