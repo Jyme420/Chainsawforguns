@@ -241,7 +241,7 @@
     overlay.querySelector("p").innerHTML = `You scored <b>${score}</b>. Best: <b>${best}</b>.<br>In real life, always look up for dead limbs before you climb.`;
     $("sd-play").textContent = "Play again";
     const n = loggedIn ? left : Math.max(0, FREE - anonUsed());
-    overlay.querySelectorAll(".sd-left").forEach((x) => x.remove());
+    overlay.querySelectorAll(".sd-left,.sd-dl").forEach((x) => x.remove());
     if (n != null) { const sp = el("span", "sd-left", n > 0 ? `${n} game${n === 1 ? "" : "s"} left` : loggedIn ? "Out of games: $1 gets 3 more" : "Free games used up"); overlay.querySelector("p").after(sp); }
     postScore(score);
   }
@@ -408,6 +408,7 @@
     const btn = $("sd-play");
     btn.textContent = isIn ? (payOn === false ? "Coming soon" : "Get 3 games for $1") : "Log in to keep playing";
     btn.onclick = (e) => { e.stopImmediatePropagation(); if (isIn && payOn === false) return; location.href = isIn ? "/buy/plays" : "/login?next=" + encodeURIComponent("/#play"); };
+    if (!overlay.querySelector(".sd-dl")) { const a = el("a", "sd-dl", "Or download the app for $5: unlimited games"); a.href = "/widowmaker"; a.style.cssText = "display:block;margin-top:10px;color:#ff6a13;font-weight:700"; btn.after(a); }
   }
   // The installable app (/widowmaker): $5 once, then unlimited play, even offline.
   const APP = !!window.TIC_APP;
@@ -421,10 +422,10 @@
   }
   function appPaywall() {
     overlay.hidden = false;
-    overlay.querySelector("h3").textContent = "Get the app";
-    overlay.querySelector("p").textContent = "Unlock Widowmaker Run for $5, one time. Unlimited games, install it on your phone or computer, and play offline.";
+    overlay.querySelector("h3").textContent = "Download the app";
+    overlay.querySelector("p").textContent = "Download Widowmaker Run for $5, one time. Unlimited games, install it on your phone or computer, and play offline.";
     const btn = $("sd-play");
-    btn.textContent = "Unlock for $5";
+    btn.textContent = "Download for $5";
     btn.onclick = (e) => { e.stopImmediatePropagation(); location.href = "/buy/game"; };
   }
   async function requestPlay() {
