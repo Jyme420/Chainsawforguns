@@ -86,6 +86,16 @@
     .sd-full .sd-board{display:none}
     @media (hover:none),(pointer:coarse){.sd-full .sd-hud,.sd-full .sd-stage{width:min(96vw,calc(100svh - 290px))}}
     .sd-overlay .sd-alt{background:none;border:2px solid #fff;color:#fff;border-radius:12px;font:700 15px Inter,sans-serif;padding:10px 20px;cursor:pointer;text-decoration:none}
+    .sd-gate{position:absolute;inset:0;z-index:3;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:14px 16px;background:rgba(8,26,18,.95);color:#fff;text-align:center;font:14px/1.4 Inter,sans-serif}
+    .sd-gate[hidden]{display:none}
+    .sd-gate h3{font:400 30px/1 Anton,Impact,sans-serif;margin:0;color:#ff6a13;text-transform:uppercase}
+    .sd-gate p{margin:0 auto 2px;color:#d3e4d9;max-width:34ch}
+    .sd-gate .r{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+    .sd-gate input{width:100%;box-sizing:border-box;border:0;border-radius:9px;padding:9px 11px;font:16px Inter,sans-serif;color:#14201a;background:#fff}
+    .sd-gate button{background:#ff6a13;color:#1a0d04;border:0;border-radius:10px;font:800 16px Inter,sans-serif;padding:11px;cursor:pointer}
+    .sd-gate small{color:#a9c4b3;font-size:11.5px}
+    .sd-gate .err{color:#ffb703;font-weight:700;min-height:1em}
+    .sd-gate .hp{position:absolute;left:-9999px}
     .sd-overlay .sd-left{font-size:13px;color:#ffb703;font-weight:700}
     .sd-board{margin-top:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;color:#d3e4d9;font:15px/1.45 Inter,sans-serif}
     .sd-board:empty{display:none}
@@ -240,9 +250,9 @@
     overlay.querySelector("h3").textContent = "Game over";
     overlay.querySelector("p").innerHTML = `You scored <b>${score}</b>. Best: <b>${best}</b>.<br>In real life, always look up for dead limbs before you climb.`;
     $("sd-play").textContent = "Play again";
-    const n = loggedIn ? left : Math.max(0, FREE - anonUsed());
+    const n = loggedIn || unlocked() ? null : Math.max(0, FREE - anonUsed());
     overlay.querySelectorAll(".sd-left,.sd-dl").forEach((x) => x.remove());
-    if (n != null) { const sp = el("span", "sd-left", n > 0 ? `${n} game${n === 1 ? "" : "s"} left` : loggedIn ? "Out of games: $1 gets 3 more" : "Free games used up"); overlay.querySelector("p").after(sp); }
+    if (n != null) { const sp = el("span", "sd-left", n > 0 ? `${n} free game${n === 1 ? "" : "s"} left` : "Free game used: sign up free to keep playing"); overlay.querySelector("p").after(sp); }
     postScore(score);
   }
 
@@ -396,19 +406,48 @@
   document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && wrap.classList.contains("sd-full")) setFull(false); });
   window.addEventListener("keydown", (e) => { if (e.key === "Escape" && wrap.classList.contains("sd-full") && !document.fullscreenElement) setFull(false); });
 
-  // ---------- 1 free game, then $1 for 3 more ----------
+  // ---------- 1 free game, then name, email and phone to keep playing (Jyme, 2026-12-14) ----------
   const FREE = 1;
   const anonUsed = () => +(localStorage.getItem("sd-free") || 0);
-  function paywall(isIn, payOn) {
+  const unlocked = () => localStorage.getItem("sd-unlocked") === "1";
+  let gateEl = null;
+  function paywall() {
     running = false;
-    overlay.hidden = false;
-    overlay.querySelector("h3").textContent = "Keep climbing";
-    const p = overlay.querySelector("p");
-    p.textContent = isIn ? "You've used your free game. Keep climbing: $1 gets you 3 more games." : "That was your free game. Keep climbing: $1 gets you 3 more games, and your score goes on the leaderboard.";
-    const btn = $("sd-play");
-    btn.textContent = payOn === false ? "Coming soon" : "Play again for $1";
-    btn.onclick = (e) => { e.stopImmediatePropagation(); if (isIn && payOn === false) return; location.href = isIn ? "/buy/plays" : "/signup?next=" + encodeURIComponent("/buy/plays"); };
-    if (!overlay.querySelector(".sd-dl")) { const a = el("a", "sd-dl", "Or download the app for $5: unlimited games"); a.href = "/widowmaker"; a.style.cssText = "display:block;margin-top:10px;color:#ff6a13;font-weight:700"; btn.after(a); }
+    overlay.hidden = true;
+    if (!gateEl) {
+      gateEl = el("form", "sd-gate");
+      gateEl.noValidate = true;
+      gateEl.innerHTML = `<h3>Keep climbing</h3><p>That was your free game. Tell us who you are and play as much as you want.</p>
+<div class="r"><input name="first" autocomplete="given-name" placeholder="First name" maxlength="60" required><input name="last" autocomplete="family-name" placeholder="Last name" maxlength="60" required></div>
+<input name="email" type="email" autocomplete="email" placeholder="Email" maxlength="200" required>
+<input name="phone" type="tel" autocomplete="tel" placeholder="Phone number" maxlength="30" required>
+<input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit">Keep playing free</button><span class="err" role="alert"></span>
+<small>We'll send climbing tips and course news. No spam. See our <a href="/#privacy" style="color:#a9c4b3">privacy</a> section.</small>`;
+      overlay.parentNode.appendChild(gateEl);
+      gateEl.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const f = new FormData(gateEl), err = gateEl.querySelector(".err"), btn = gateEl.querySelector("button");
+        const d = { first_name: String(f.get("first") || "").trim(), last_name: String(f.get("last") || "").trim(), email: String(f.get("email") || "").trim(), phone: String(f.get("phone") || "").trim(), website: f.get("website") || "", page: "game" };
+        if (!d.first_name || !d.last_name) { err.textContent = "Please enter your first and last name."; return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { err.textContent = "Please enter a real email."; return; }
+        if (d.phone.replace(/\D/g, "").length < 10) { err.textContent = "Please enter your phone number."; return; }
+        btn.disabled = true; err.textContent = "";
+        let ok = false;
+        try { const r = await fetch("/api/leads", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(d) }); ok = r.ok; } catch {}
+        btn.disabled = false;
+        if (!ok) { err.textContent = "That didn't go through. Please try again."; return; }
+        try { localStorage.setItem("sd-unlocked", "1"); localStorage.setItem("tic-welcome", JSON.stringify({ at: Date.now(), done: true })); } catch {}
+        gateEl.hidden = true;
+        overlay.hidden = false;
+        overlay.querySelector("h3").textContent = "You're in";
+        overlay.querySelector("p").textContent = "Play as much as you want. Can you beat the instructor?";
+        overlay.querySelectorAll(".sd-left,.sd-dl").forEach((x) => x.remove());
+        $("sd-play").textContent = "Play";
+      });
+    }
+    gateEl.hidden = false;
+    const first = gateEl.querySelector("input"); if (first && matchMedia("(hover:hover)").matches) first.focus();
   }
   // The installable app (/widowmaker): $5 once, then unlimited play, even offline.
   const APP = !!window.TIC_APP;
@@ -434,24 +473,11 @@
     if (!location.protocol.startsWith("http")) return start();
     if (APP) return owner ? start() : appPaywall();
     if (owner && loggedIn) return start();
-    if (!loggedIn) {
-      if (anonUsed() >= FREE) return paywall(false);
-      localStorage.setItem("sd-free", anonUsed() + 1);
-      return start();
-    }
-    btn.disabled = true;
-    let d = null;
-    try { const r = await fetch("/api/game/play", { method: "POST", credentials: "same-origin" }); d = await r.json(); } catch {}
-    btn.disabled = false;
-    if (!d || d.ok || !d.loggedIn) {
-      if (d && d.loggedIn === false) { loggedIn = false; return requestPlay(); }
-      start();
-      if (d && !d.unlimited && d.free != null) left = d.free + d.credits;
-      return;
-    }
-    paywall(true, d.payOn);
+    if (loggedIn || unlocked()) return start();
+    if (anonUsed() >= FREE) return paywall();
+    localStorage.setItem("sd-free", anonUsed() + 1);
+    return start();
   }
-  let left = null;
   if (/[?&]plays=added/.test(location.search)) setTimeout(() => { overlay.querySelector("p").textContent = "Thanks! 3 more games added. Good luck up there."; }, 50);
   if (/[?&]plays=soon/.test(location.search)) setTimeout(() => { overlay.querySelector("p").textContent = "Buying more games is almost ready. Check back soon!"; }, 50);
 

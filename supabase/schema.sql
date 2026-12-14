@@ -329,3 +329,6 @@ where not exists (select 1 from public.lessons);
 
 -- LAST STEP: make yourself the admin. Sign up on the site first, then run this with your email:
 -- update public.profiles set role = 'admin' where email = 'you@example.com';
+
+-- Game sign-up (after the free game) asks for last name too.
+alter table public.leads add column if not exists last_name text;

@@ -10,8 +10,8 @@ const cell = (v: unknown) => {
 
 export async function GET() {
   await requireAdmin();
-  const { data } = await createAdminClient().from("leads").select("first_name,email,phone,path,experience,page,created_at").order("created_at", { ascending: false }).limit(50000);
-  const rows = [["first_name", "email", "phone", "interest", "experience", "page", "signed_up"], ...(data ?? []).map((r) => [r.first_name, r.email, r.phone, r.path, r.experience, r.page, r.created_at])];
+  const { data } = await createAdminClient().from("leads").select("*").order("created_at", { ascending: false }).limit(50000);
+  const rows = [["first_name", "last_name", "email", "phone", "interest", "experience", "page", "signed_up"], ...(data ?? []).map((r) => [r.first_name, r.last_name ?? "", r.email, r.phone, r.path, r.experience, r.page, r.created_at])];
   return new Response(rows.map((r) => r.map(cell).join(",")).join("\n") + "\n", {
     headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="trees-into-cashflow-signups.csv"', "cache-control": "no-store" },
   });

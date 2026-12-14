@@ -20,7 +20,7 @@ function tally(rows: Hat[], key: "style" | "color" | "band" | "size") {
 type App = { user_id: string; status: string; goal: string; experience: string; commitment: string; city: string | null; state: string | null; phone: string | null; why: string; created_at: string };
 const COMMIT: Record<string, string> = { weekends: "Weekends/evenings", parttime: "Part time", fulltime: "Full time" };
 type Help = { id: number; name: string | null; email: string; topic: string; message: string; page: string | null; handled: boolean; created_at: string };
-type Lead = { first_name: string | null; email: string; phone: string | null; path: string; experience: string; created_at: string };
+type Lead = { first_name: string | null; last_name?: string | null; page?: string | null; email: string; phone: string | null; path: string; experience: string; created_at: string };
 const PATH: Record<string, string> = { saw: "Climb with a saw", nosaw: "Climb without a saw", sales: "Sales", unsure: "Not sure yet" };
 const EXPN: Record<string, string> = { none: "New", some: "Some", pro: "Already in tree work" };
 const TOPIC: Record<string, string> = { course: "Course", login: "Login", payment: "Payment", hats: "Hats", other: "Other" };
@@ -37,7 +37,7 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
     db.from("lessons").select("id,product_id,module,position,title,video_path").order("product_id").order("position").order("id"),
     db.from("hat_interest").select("stage,email,style,color,band,size,qty,created_at").order("created_at", { ascending: false }).limit(5000),
     db.from("support_messages").select("id,name,email,topic,message,page,handled,created_at").order("created_at", { ascending: false }).limit(300),
-    db.from("leads").select("first_name,email,phone,path,experience,created_at", { count: "exact" }).order("created_at", { ascending: false }).limit(200),
+    db.from("leads").select("*", { count: "exact" }).order("created_at", { ascending: false }).limit(200),
     db.from("course_applications").select("user_id,status,goal,experience,commitment,city,state,phone,why,created_at").order("created_at", { ascending: false }).limit(300),
   ]);
   const apps = (appRows ?? []) as App[];
@@ -133,9 +133,9 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
         <details>
           <summary>See the newest {leads.length} · <a href="/admin/leads.csv">Download all as a spreadsheet (CSV)</a></summary>
           <div className="scroll"><table>
-            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Interested in</th><th>Experience</th><th>When</th></tr></thead>
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Interested in</th><th>Experience</th><th>From</th><th>When</th></tr></thead>
             <tbody>{leads.map((l, i) => (
-              <tr key={i}><td>{l.first_name ?? ""}</td><td><a href={`mailto:${l.email}`}>{l.email}</a></td><td>{l.phone ?? ""}</td><td>{PATH[l.path] ?? l.path}</td><td>{EXPN[l.experience] ?? l.experience}</td><td style={{ whiteSpace: "nowrap" }}>{day(l.created_at)}</td></tr>
+              <tr key={i}><td>{[l.first_name, l.last_name].filter(Boolean).join(" ")}</td><td><a href={`mailto:${l.email}`}>{l.email}</a></td><td>{l.phone ?? ""}</td><td>{PATH[l.path] ?? l.path}</td><td>{EXPN[l.experience] ?? l.experience}</td><td>{l.page === "game" ? "Game" : "Welcome popup"}</td><td style={{ whiteSpace: "nowrap" }}>{day(l.created_at)}</td></tr>
             ))}</tbody>
           </table></div>
         </details>
