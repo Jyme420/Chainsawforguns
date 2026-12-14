@@ -281,6 +281,24 @@ create index if not exists live_sessions_seen_idx on public.live_sessions (last_
 alter table public.live_sessions enable row level security;
 grant select, insert, update, delete on public.live_sessions to service_role;
 
+-- Widowmaker Run plays: 3 free games, then $1 buys 3 more.
+create table if not exists public.game_credits (
+  user_id uuid primary key references public.profiles(id) on delete cascade,
+  free_used integer not null default 0,
+  credits integer not null default 0 check (credits >= 0),
+  updated_at timestamptz not null default now()
+);
+create table if not exists public.game_credit_purchases (
+  stripe_session_id text primary key,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  plays integer not null,
+  amount_cents integer not null,
+  created_at timestamptz not null default now()
+);
+alter table public.game_credits enable row level security;
+alter table public.game_credit_purchases enable row level security;
+grant select, insert, update, delete on public.game_credits, public.game_credit_purchases to service_role;
+
 -- Private bucket for lesson videos. Students get short-lived links from the app, never the files directly.
 insert into storage.buckets (id, name, public) values ('lessons', 'lessons', false)
   on conflict (id) do nothing;

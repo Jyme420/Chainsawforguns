@@ -46,7 +46,7 @@
   // ---------- DOM ----------
   mount.innerHTML = `
     <div class="sd-wrap">
-      <div class="sd-hud"><span>Score <b id="sd-score">0</b></span><span>Best <b id="sd-best">0</b></span><span>Level <b id="sd-level">1</b></span><span id="sd-lives" aria-label="Lives"></span></div>
+      <div class="sd-hud"><span>Score <b id="sd-score">0</b></span><span>Best <b id="sd-best">0</b></span><span>Level <b id="sd-level">1</b></span><span id="sd-lives" aria-label="Lives"></span><button class="sd-fs" id="sd-fs" type="button" aria-label="Full screen">⛶</button></div>
       <div class="sd-stage">
         <canvas id="sd-canvas" width="420" height="420" aria-label="Widowmaker Run game board"></canvas>
         <div class="sd-overlay" id="sd-overlay">
@@ -78,6 +78,15 @@
     .sd-pad button{height:54px;border-radius:12px;border:0;background:#1d5a3e;color:#fff;font-size:20px;touch-action:manipulation}
     .sd-pad [data-d=up]{grid-area:u}.sd-pad [data-d=left]{grid-area:l}.sd-pad [data-d=down]{grid-area:d}.sd-pad [data-d=right]{grid-area:r}
     @media (hover:hover) and (pointer:fine){.sd-pad{display:none}}
+    .sd-hud{align-items:center}
+    .sd-fs{background:#1d5a3e;color:#fff;border:0;border-radius:8px;width:36px;height:32px;font-size:18px;cursor:pointer;line-height:1}
+    .sd-fs:hover{background:#ff6a13;color:#1a0d04}
+    .sd-wrap.sd-full{position:fixed;inset:0;z-index:10001;max-width:none;margin:0;background:#06140e;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;overflow:auto}
+    .sd-full .sd-hud,.sd-full .sd-stage{width:min(96vw,calc(100svh - 120px))}
+    .sd-full .sd-board{display:none}
+    @media (hover:none),(pointer:coarse){.sd-full .sd-hud,.sd-full .sd-stage{width:min(96vw,calc(100svh - 290px))}}
+    .sd-overlay .sd-alt{background:none;border:2px solid #fff;color:#fff;border-radius:12px;font:700 15px Inter,sans-serif;padding:10px 20px;cursor:pointer;text-decoration:none}
+    .sd-overlay .sd-left{font-size:13px;color:#ffb703;font-weight:700}
     .sd-board{margin-top:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;color:#d3e4d9;font:15px/1.45 Inter,sans-serif}
     .sd-board:empty{display:none}
     .sd-board h4{margin:0 0 10px;font:400 22px Anton,Impact,sans-serif;color:#fff;text-transform:uppercase;letter-spacing:.3px}
@@ -231,6 +240,9 @@
     overlay.querySelector("h3").textContent = "Game over";
     overlay.querySelector("p").innerHTML = `You scored <b>${score}</b>. Best: <b>${best}</b>.<br>In real life, always look up for dead limbs before you climb.`;
     $("sd-play").textContent = "Play again";
+    const n = loggedIn ? left : Math.max(0, FREE - anonUsed());
+    overlay.querySelectorAll(".sd-left").forEach((x) => x.remove());
+    if (n != null) { const sp = el("span", "sd-left", n > 0 ? `${n} game${n === 1 ? "" : "s"} left` : loggedIn ? "Out of games: $1 gets 3 more" : "Free games used up"); overlay.querySelector("p").after(sp); }
     postScore(score);
   }
 
@@ -367,6 +379,61 @@
   }
   if (location.protocol.startsWith("http")) loadBoard();
 
+  // ---------- full screen ----------
+  const wrap = mount.querySelector(".sd-wrap");
+  function setFull(on) {
+    wrap.classList.toggle("sd-full", on);
+    document.documentElement.style.overflow = on ? "hidden" : "";
+    $("sd-fs").textContent = on ? "✕" : "⛶";
+    $("sd-fs").setAttribute("aria-label", on ? "Exit full screen" : "Full screen");
+    requestAnimationFrame(() => { resize(); if (!running) draw(performance.now()); });
+  }
+  $("sd-fs").addEventListener("click", async () => {
+    const on = !wrap.classList.contains("sd-full");
+    if (on) { try { await wrap.requestFullscreen?.({ navigationUI: "hide" }); } catch {} setFull(true); }
+    else { if (document.fullscreenElement) { try { await document.exitFullscreen(); } catch {} } setFull(false); }
+  });
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && wrap.classList.contains("sd-full")) setFull(false); });
+  window.addEventListener("keydown", (e) => { if (e.key === "Escape" && wrap.classList.contains("sd-full") && !document.fullscreenElement) setFull(false); });
+
+  // ---------- 3 free games, then $1 for 3 more ----------
+  const FREE = 3;
+  const anonUsed = () => +(localStorage.getItem("sd-free") || 0);
+  function paywall(isIn, payOn) {
+    running = false;
+    overlay.hidden = false;
+    overlay.querySelector("h3").textContent = "Keep climbing";
+    const p = overlay.querySelector("p");
+    p.textContent = isIn ? "You've used your free games. Get 3 more games for $1." : "You've played your 3 free games. Log in to keep playing: $1 gets you 3 more games, and your scores go on the leaderboard.";
+    const btn = $("sd-play");
+    btn.textContent = isIn ? (payOn === false ? "Coming soon" : "Get 3 games for $1") : "Log in to keep playing";
+    btn.onclick = (e) => { e.stopImmediatePropagation(); if (isIn && payOn === false) return; location.href = isIn ? "/buy/plays" : "/login?next=" + encodeURIComponent("/#play"); };
+  }
+  async function requestPlay() {
+    const btn = $("sd-play");
+    if (btn.onclick) return; // paywall button handles itself
+    if (!location.protocol.startsWith("http")) return start();
+    if (!loggedIn) {
+      if (anonUsed() >= FREE) return paywall(false);
+      localStorage.setItem("sd-free", anonUsed() + 1);
+      return start();
+    }
+    btn.disabled = true;
+    let d = null;
+    try { const r = await fetch("/api/game/play", { method: "POST", credentials: "same-origin" }); d = await r.json(); } catch {}
+    btn.disabled = false;
+    if (!d || d.ok || !d.loggedIn) {
+      if (d && d.loggedIn === false) { loggedIn = false; return requestPlay(); }
+      start();
+      if (d && !d.unlimited && d.free != null) left = d.free + d.credits;
+      return;
+    }
+    paywall(true, d.payOn);
+  }
+  let left = null;
+  if (/[?&]plays=added/.test(location.search)) setTimeout(() => { overlay.querySelector("p").textContent = "Thanks! 3 more games added. Good luck up there."; }, 50);
+  if (/[?&]plays=soon/.test(location.search)) setTimeout(() => { overlay.querySelector("p").textContent = "Buying more games is almost ready. Check back soon!"; }, 50);
+
   // ---------- input ----------
   const setDir = (d) => { if (player) player.next = d; };
   const KEYS = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", w: "up", s: "down", a: "left", d: "right", W: "up", S: "down", A: "left", D: "right" };
@@ -385,7 +452,7 @@
     e.preventDefault();
   }, { passive: false });
   mount.querySelectorAll(".sd-pad button").forEach((b) => b.addEventListener("pointerdown", (e) => { e.preventDefault(); setDir(b.dataset.d); }));
-  $("sd-play").addEventListener("click", start);
+  $("sd-play").addEventListener("click", requestPlay);
 
   resize(); grid = MAP.map((r) => r.split("")); draw(0);
   window.addEventListener("resize", () => { resize(); if (!running) draw(0); });

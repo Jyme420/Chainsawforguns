@@ -4,6 +4,7 @@ import { stripe, stripeCrypto } from "@/lib/stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isProductId } from "@/lib/products";
 import { payoutLead, payoutSeller } from "@/lib/leadpay";
+import { addPlays } from "@/lib/plays";
 
 // Stripe calls this after a payment. This, not the success page, is what unlocks the course,
 // because only Stripe can sign these messages.
@@ -19,6 +20,13 @@ export async function POST(request: NextRequest) {
 
   if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
     const s = event.data.object as Stripe.Checkout.Session;
+    if (s.metadata?.kind === "plays") {
+      if (s.payment_status === "paid" && s.metadata.user_id) {
+        const ok = await addPlays(s.metadata.user_id, s.id, Number(s.metadata.plays) || 3, s.amount_total ?? 0);
+        if (!ok) return NextResponse.json({ error: "save failed" }, { status: 500 });
+      }
+      return NextResponse.json({ received: true });
+    }
     if (s.metadata?.kind === "lead") {
       // A won job lead was paid for: unlock it for the winner and pay the seller.
       const leadId = Number(s.metadata.lead_id);
