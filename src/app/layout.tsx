@@ -32,7 +32,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="foot">
           <span>Trees Into Cashflow · Tree climbing course and cowboy hats by chainsawforguns.</span>
           <span className="social"><a href="https://www.youtube.com/@chainsawforguns" target="_blank" rel="noopener">YouTube: chainsawforguns</a><a href="https://www.instagram.com/jyme420" target="_blank" rel="noopener">Instagram: @jyme420</a><a href="https://www.tiktok.com/@jyme420" target="_blank" rel="noopener">TikTok: @jyme420</a></span>
-          <a href="/#disclaimer">Safety disclaimer</a>
+          <a href="/#disclaimer">Safety disclaimer &amp; copyright</a>
+          <span style={{ flexBasis: "100%", fontSize: 13, opacity: 0.85 }}>© {new Date().getFullYear()} Jyme Mclaurin · Trees Into Cashflow. All rights reserved. Course content is for enrolled students only. Do not copy or share.</span>
         </footer>
       </body>
     </html>
