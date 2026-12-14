@@ -7,6 +7,8 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Chainsawsforguns",
   description: "Learn to climb trees and get paid without picking up a chainsaw.",
+  icons: { icon: [{ url: "/logo.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }], apple: "/apple-touch-icon.png" },
+  openGraph: { siteName: "Chainsawsforguns", images: ["https://treesintocashflow.com/og.png"] },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -19,7 +21,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         <nav className="nav">
-          <a className="logo" href="/">Chainsaws<b>for</b>guns</a>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <a className="logo" href="/"><img src="/logo.svg" alt="" width={40} height={40} /><span>Chainsaws<b>for</b>guns</span></a>
           <a href="/">Home</a>
           <a href="/#hats">Cowboy hats</a>
           <Link href="/dashboard">My courses</Link>

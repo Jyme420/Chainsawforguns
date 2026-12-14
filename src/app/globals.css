@@ -9,7 +9,7 @@ h3{font-size:22px;font-weight:800}
 a{color:inherit}
 .nav{background:var(--green);color:#fff;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding:12px max(5vw,16px)}
 .nav a{text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
-.nav .logo{font:900 26px "Big Shoulders Display",Impact,sans-serif;margin-right:auto}
+.nav .logo{font:900 26px "Big Shoulders Display",Impact,sans-serif;margin-right:auto;display:inline-flex;align-items:center;gap:10px}
 .nav .logo b{color:var(--orange)}
 .foot{background:var(--green);color:#d3e4d9;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:20px max(5vw,16px);font-size:14px}
 .page{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto;width:100%}
