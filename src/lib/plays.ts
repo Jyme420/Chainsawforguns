@@ -1,8 +1,8 @@
 import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-// Widowmaker Run: 3 free games, then $1 for every 3 more (Jyme's choice).
-export const FREE_PLAYS = 3;
+// Widowmaker Run: 1 free game, then $1 for every 3 more (Jyme's choice, 2026-12-14).
+export const FREE_PLAYS = 1;
 export const PACK = { plays: 3, cents: 100 };
 
 export async function playsLeft(userId: string) {

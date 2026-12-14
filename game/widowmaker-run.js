@@ -396,18 +396,18 @@
   document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && wrap.classList.contains("sd-full")) setFull(false); });
   window.addEventListener("keydown", (e) => { if (e.key === "Escape" && wrap.classList.contains("sd-full") && !document.fullscreenElement) setFull(false); });
 
-  // ---------- 3 free games, then $1 for 3 more ----------
-  const FREE = 3;
+  // ---------- 1 free game, then $1 for 3 more ----------
+  const FREE = 1;
   const anonUsed = () => +(localStorage.getItem("sd-free") || 0);
   function paywall(isIn, payOn) {
     running = false;
     overlay.hidden = false;
     overlay.querySelector("h3").textContent = "Keep climbing";
     const p = overlay.querySelector("p");
-    p.textContent = isIn ? "You've used your free games. Get 3 more games for $1." : "You've played your 3 free games. Log in to keep playing: $1 gets you 3 more games, and your scores go on the leaderboard.";
+    p.textContent = isIn ? "You've used your free game. Keep climbing: $1 gets you 3 more games." : "That was your free game. Keep climbing: $1 gets you 3 more games, and your score goes on the leaderboard.";
     const btn = $("sd-play");
-    btn.textContent = isIn ? (payOn === false ? "Coming soon" : "Get 3 games for $1") : "Log in to keep playing";
-    btn.onclick = (e) => { e.stopImmediatePropagation(); if (isIn && payOn === false) return; location.href = isIn ? "/buy/plays" : "/login?next=" + encodeURIComponent("/#play"); };
+    btn.textContent = payOn === false ? "Coming soon" : "Play again for $1";
+    btn.onclick = (e) => { e.stopImmediatePropagation(); if (isIn && payOn === false) return; location.href = isIn ? "/buy/plays" : "/signup?next=" + encodeURIComponent("/buy/plays"); };
     if (!overlay.querySelector(".sd-dl")) { const a = el("a", "sd-dl", "Or download the app for $5: unlimited games"); a.href = "/widowmaker"; a.style.cssText = "display:block;margin-top:10px;color:#ff6a13;font-weight:700"; btn.after(a); }
   }
   // The installable app (/widowmaker): $5 once, then unlimited play, even offline.

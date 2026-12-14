@@ -162,6 +162,9 @@
     });
   }
 
-  const start = () => setTimeout(build, DELAY);
+  const start = () => {
+    if (window.TIC_GAME_POPUP) addEventListener("tic-game-closed", () => setTimeout(build, DELAY), { once: true });
+    else setTimeout(build, DELAY);
+  };
   if (document.readyState === "complete") start(); else addEventListener("load", start);
 })();
