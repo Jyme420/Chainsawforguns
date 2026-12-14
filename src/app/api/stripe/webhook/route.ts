@@ -3,6 +3,7 @@ import type Stripe from "stripe";
 import { stripe, stripeCrypto } from "@/lib/stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isProductId } from "@/lib/products";
+import { payoutLead, payoutSeller } from "@/lib/leadpay";
 
 // Stripe calls this after a payment. This, not the success page, is what unlocks the course,
 // because only Stripe can sign these messages.
@@ -18,6 +19,20 @@ export async function POST(request: NextRequest) {
 
   if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
     const s = event.data.object as Stripe.Checkout.Session;
+    if (s.metadata?.kind === "lead") {
+      // A won job lead was paid for: unlock it for the winner and pay the seller.
+      const leadId = Number(s.metadata.lead_id);
+      if (s.payment_status === "paid" && Number.isInteger(leadId) && typeof s.payment_intent === "string") {
+        const pi = await stripe().paymentIntents.retrieve(s.payment_intent);
+        const charge = typeof pi.latest_charge === "string" ? pi.latest_charge : pi.latest_charge?.id ?? null;
+        const { error } = await createAdminClient().from("job_leads").update({
+          paid_at: new Date().toISOString(), stripe_session_id: s.id, charge_id: charge, fee_cents: Number(s.metadata.fee_cents) || 0,
+        }).eq("id", leadId).eq("winner_id", s.metadata.user_id ?? "").is("paid_at", null);
+        if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+        try { await payoutLead(leadId); } catch (e) { console.error("payout later", e); }
+      }
+      return NextResponse.json({ received: true });
+    }
     const userId = s.metadata?.user_id;
     const productId = s.metadata?.product_id ?? "";
     if (s.payment_status === "paid" && userId && isProductId(productId)) {
@@ -27,6 +42,12 @@ export async function POST(request: NextRequest) {
       );
       if (error) return NextResponse.json({ error: error.message }, { status: 500 }); // Stripe retries
     }
+  }
+  if (event.type === "account.updated") {
+    // A seller finished payout setup: send what they're owed.
+    const a = event.data.object as Stripe.Account;
+    const uid = a.metadata?.user_id;
+    if (uid && a.capabilities?.transfers === "active") { try { await payoutSeller(uid); } catch (e) { console.error(e); } }
   }
   return NextResponse.json({ received: true });
 }

@@ -32,7 +32,7 @@ export async function proxy(request: NextRequest) {
     console.error("Could not reach Supabase", e); // never take the whole site down over this
   }
   const path = request.nextUrl.pathname;
-  if (!user && (path.startsWith("/dashboard") || path.startsWith("/admin") || path.startsWith("/learn"))) {
+  if (!user && (path.startsWith("/dashboard") || path.startsWith("/admin") || path.startsWith("/learn") || path.startsWith("/leads") || path.startsWith("/community"))) {
     const dest = request.nextUrl.clone();
     dest.pathname = "/login";
     dest.search = `?next=${encodeURIComponent(path)}`;
@@ -43,5 +43,5 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // Only pages that use logins. The landing page never goes through here, so it stays up no matter what.
-  matcher: ["/dashboard/:path*", "/admin/:path*", "/learn/:path*", "/login", "/signup", "/reset-password", "/buy/:path*"],
+  matcher: ["/dashboard/:path*", "/admin/:path*", "/learn/:path*", "/leads/:path*", "/community/:path*", "/login", "/signup", "/reset-password", "/buy/:path*"],
 };

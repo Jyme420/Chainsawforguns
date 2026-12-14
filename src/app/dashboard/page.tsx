@@ -2,6 +2,7 @@ import Link from "next/link";
 import { leaderboard, myStanding, playerName } from "@/lib/game";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { GameProfile } from "./GameProfile";
+import { PortalNav } from "@/app/portal/PortalNav";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { PRODUCTS, SALE, isProductId, money, priceFor, saleActive, type ProductId } from "@/lib/products";
@@ -29,6 +30,8 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
 
   return (
     <main className="page">
+      <PortalNav on="courses" />
+      {sp.portal === "locked" && <p className="err">The lead board and community are for enrolled students. Get the course or the guide to join.</p>}
       <div className="row" style={{ justifyContent: "space-between" }}>
         <h1>Hey {me.full_name?.split(" ")[0] || "climber"}</h1>
         <div className="row">

@@ -166,6 +166,88 @@ insert into public.game_scores (user_id, best)
   select id, 12450 from public.profiles where role = 'admin'
   on conflict (user_id) do update set best = greatest(public.game_scores.best, excluded.best);
 
+-- Student portal: job leads from driving for dollars, local bidding, and the community page.
+-- Only the server reads and writes these tables; it checks who is allowed before every action.
+alter table public.profiles add column if not exists city text;
+alter table public.profiles add column if not exists state text;
+alter table public.profiles add column if not exists country text;
+alter table public.profiles add column if not exists zip text;
+
+create table if not exists public.job_leads (
+  id bigint generated always as identity primary key,
+  seller_id uuid not null references public.profiles(id) on delete cascade,
+  title text not null check (char_length(title) between 3 and 80),
+  description text not null check (char_length(description) between 10 and 2000),
+  job_type text not null default 'removal' check (job_type in ('removal','trim','deadwood','storm','stump','other')),
+  city text not null,
+  state text not null,
+  country text not null default 'US',
+  zip text,
+  address text not null,            -- private: only the seller, the winner and the admin see it
+  contact text,                     -- private: homeowner name / phone, if the seller has it
+  min_bid_cents integer not null default 0 check (min_bid_cents between 0 and 10000000),
+  ends_at timestamptz not null,
+  status text not null default 'open' check (status in ('open','won','no_bids','cancelled')),
+  winner_id uuid references public.profiles(id) on delete set null,
+  winning_bid_cents integer,
+  created_at timestamptz not null default now()
+);
+create index if not exists job_leads_area_idx on public.job_leads (country, state, status);
+
+create table if not exists public.job_lead_photos (
+  id bigint generated always as identity primary key,
+  lead_id bigint not null references public.job_leads(id) on delete cascade,
+  path text not null,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.job_bids (
+  id bigint generated always as identity primary key,
+  lead_id bigint not null references public.job_leads(id) on delete cascade,
+  bidder_id uuid not null references public.profiles(id) on delete cascade,
+  amount_cents integer not null check (amount_cents between 100 and 10000000),
+  created_at timestamptz not null default now()
+);
+create index if not exists job_bids_lead_idx on public.job_bids (lead_id, amount_cents desc);
+
+create table if not exists public.community_posts (
+  id bigint generated always as identity primary key,
+  author_id uuid not null references public.profiles(id) on delete cascade,
+  body text not null check (char_length(body) between 1 and 3000),
+  photo_path text,
+  created_at timestamptz not null default now()
+);
+create table if not exists public.community_comments (
+  id bigint generated always as identity primary key,
+  post_id bigint not null references public.community_posts(id) on delete cascade,
+  author_id uuid not null references public.profiles(id) on delete cascade,
+  body text not null check (char_length(body) between 1 and 1000),
+  created_at timestamptz not null default now()
+);
+
+alter table public.job_leads enable row level security;
+alter table public.job_lead_photos enable row level security;
+alter table public.job_bids enable row level security;
+alter table public.community_posts enable row level security;
+alter table public.community_comments enable row level security;
+grant select, insert, update, delete on public.job_leads, public.job_lead_photos, public.job_bids,
+  public.community_posts, public.community_comments to service_role;
+
+-- Paying for won leads through Stripe. The site collects the winning bid, keeps its fee,
+-- and sends the rest to the seller's Stripe payout account (Stripe Connect).
+alter table public.profiles add column if not exists stripe_account_id text;
+alter table public.job_leads add column if not exists pay_by timestamptz;
+alter table public.job_leads add column if not exists paid_at timestamptz;
+alter table public.job_leads add column if not exists stripe_session_id text;
+alter table public.job_leads add column if not exists charge_id text;
+alter table public.job_leads add column if not exists fee_cents integer;
+alter table public.job_leads add column if not exists paid_out_at timestamptz;
+alter table public.job_leads add column if not exists transfer_id text;
+
+-- Private bucket for lead and community photos. Students see them through short-lived links.
+insert into storage.buckets (id, name, public) values ('portal', 'portal', false)
+  on conflict (id) do nothing;
+
 -- Private bucket for lesson videos. Students get short-lived links from the app, never the files directly.
 insert into storage.buckets (id, name, public) values ('lessons', 'lessons', false)
   on conflict (id) do nothing;
