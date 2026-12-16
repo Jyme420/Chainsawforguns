@@ -451,7 +451,7 @@
     gateEl.hidden = false;
     const first = gateEl.querySelector("input"); if (first && matchMedia("(hover:hover)").matches) first.focus();
   }
-  // The installable app (/widowmaker): $5 once, then unlimited play, even offline.
+  // The installable app (/widowmaker): free (Jyme, 2026-12-16: no charge for the game). Same sign-up rule as the website.
   const APP = !!window.TIC_APP;
   let owner = localStorage.getItem("sd-owner") === "1";
   if (APP && location.protocol.startsWith("http")) {
@@ -461,19 +461,10 @@
       if (owner) { loggedIn = true; }
     }).catch(() => {});
   }
-  function appPaywall() {
-    overlay.hidden = false;
-    overlay.querySelector("h3").textContent = "Download the app";
-    overlay.querySelector("p").textContent = "Download Widowmaker Run for $5, one time. Unlimited games, install it on your phone or computer, and play offline.";
-    const btn = $("sd-play");
-    btn.textContent = "Download for $5";
-    btn.onclick = (e) => { e.stopImmediatePropagation(); location.href = "/buy/game"; };
-  }
   async function requestPlay() {
     const btn = $("sd-play");
     if (btn.onclick) return; // paywall button handles itself
     if (!location.protocol.startsWith("http")) return start();
-    if (APP) return owner ? start() : appPaywall();
     if (owner && loggedIn) return start();
     if (loggedIn || unlocked()) return start();
     if (anonUsed() >= FREE) return paywall();
