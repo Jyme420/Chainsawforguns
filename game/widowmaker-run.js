@@ -86,7 +86,13 @@
     .sd-full .sd-board{display:none}
     .sd-wrap.sd-full{padding:calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
     @media (hover:none),(pointer:coarse){.sd-wrap{max-width:min(460px,max(260px,calc(100svh - 210px)))}}
-    @media (hover:none),(pointer:coarse){.sd-full .sd-hud,.sd-full .sd-stage{width:min(96vw,calc(100svh - 290px))}}
+    @media (hover:none),(pointer:coarse){
+      .sd-full .sd-hud,.sd-full .sd-stage,.sd-full .sd-pad{width:min(calc(100vw - 16px),calc(100svh - 250px))}
+      .sd-wrap.sd-full{padding-left:8px;padding-right:8px}
+      .sd-pad{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;max-width:100%}
+      .sd-pad button{height:64px;font-size:28px;border-radius:14px;-webkit-tap-highlight-color:transparent}
+      .sd-pad button:active,.sd-pad button.on{background:#ff6a13;color:#1a0d04}
+    }
     .sd-overlay .sd-alt{background:none;border:2px solid #fff;color:#fff;border-radius:12px;font:700 15px Inter,sans-serif;padding:10px 20px;cursor:pointer;text-decoration:none}
     .sd-gate{position:absolute;inset:0;z-index:3;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:14px 16px;background:rgba(8,26,18,.95);color:#fff;text-align:center;font:14px/1.4 Inter,sans-serif}
     .sd-gate[hidden]{display:none}
@@ -151,6 +157,8 @@
     readyUntil = performance.now() + 1400; msg = "Ready!";
   }
   function start() {
+    // Phones: playing on the page goes full screen so the board is as big as possible (Jyme, 2026-12-16).
+    if (matchMedia("(hover:none),(pointer:coarse)").matches && !window.TIC_APP && !window.TIC_GAME_POPUP && !wrap.classList.contains("sd-full")) setFull(true);
     score = 0; lives = 3; level = 1;
     newLevel(); hud();
     overlay.hidden = true; running = true; last = performance.now();
@@ -491,7 +499,10 @@
     if (Math.hypot(dx, dy) > 18) { setDir(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up")); touch = [e.touches[0].clientX, e.touches[0].clientY]; }
     e.preventDefault();
   }, { passive: false });
-  mount.querySelectorAll(".sd-pad button").forEach((b) => b.addEventListener("pointerdown", (e) => { e.preventDefault(); setDir(b.dataset.d); }));
+  mount.querySelectorAll(".sd-pad button").forEach((b) => {
+    b.addEventListener("pointerdown", (e) => { e.preventDefault(); setDir(b.dataset.d); b.classList.add("on"); if (navigator.vibrate) navigator.vibrate(8); });
+    ["pointerup", "pointercancel", "pointerleave"].forEach((t) => b.addEventListener(t, () => b.classList.remove("on")));
+  });
   $("sd-play").addEventListener("click", requestPlay);
 
   resize(); grid = MAP.map((r) => r.split("")); draw(0);

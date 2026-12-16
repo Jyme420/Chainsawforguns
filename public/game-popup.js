@@ -24,9 +24,7 @@
 #tic-g .sd-overlay small,#tic-g .sd-overlay .sd-help{font-size:11.5px}
 #tic-g .sd-hud{font-size:14px;padding-bottom:6px}
 @media (hover:none),(pointer:coarse){
-  #tic-g .sd-wrap{max-width:max(280px,min(100%,calc(100svh - 312px)))}
-  #tic-g .sd-pad{grid-template-columns:repeat(3,58px);gap:6px;margin-top:8px}
-  #tic-g .sd-pad button{height:44px}
+  #tic-g .sd-wrap{max-width:max(280px,min(100%,calc(100svh - 190px)))}
 }
 @media (max-width:600px){
   #tic-g-back{padding:0}
@@ -38,6 +36,8 @@
 }
 #tic-g .sd-board{display:none}
 #tic-g .later{display:block;margin:10px auto 0;background:none;border:0;color:#a9c4b3;font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer}
+#tic-g.playing .tag,#tic-g.playing h2,#tic-g.playing .sub,#tic-g.playing .later{display:none}
+#tic-g.playing{display:flex;flex-direction:column;justify-content:center}
 @keyframes ticgf{from{opacity:0}}@keyframes ticgu{from{transform:translateY(24px) scale(.96);opacity:0}}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -73,6 +73,9 @@
     fitting = false;
   }
   const refit = () => requestAnimationFrame(fitBoard);
+  // While a game is on, hide the title so the board can use the whole popup.
+  const ov = mount.querySelector("#sd-overlay");
+  if (ov) new MutationObserver(() => { box.classList.toggle("playing", ov.hidden && !mount.querySelector(".sd-gate:not([hidden])")); refit(); }).observe(ov, { attributes: true, attributeFilter: ["hidden"] });
   addEventListener("resize", () => { if (!fitting) refit(); });
   if (window.visualViewport) visualViewport.addEventListener("resize", refit);
   function close() {
