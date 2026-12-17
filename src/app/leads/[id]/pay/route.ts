@@ -1,3 +1,4 @@
+import { LEADS_ENABLED } from "@/lib/portal";
 import { NextResponse, type NextRequest } from "next/server";
 import { requireStudent } from "@/lib/portal";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -6,6 +7,7 @@ import { feeFor } from "@/lib/leadpay";
 
 // /leads/123/pay: the winning bidder pays for the lead through Stripe Checkout.
 export async function GET(request: NextRequest, ctx: RouteContext<"/leads/[id]/pay">) {
+  if (!LEADS_ENABLED) return Response.redirect(new URL("/leads", process.env.NEXT_PUBLIC_SITE_URL ?? request.nextUrl.origin), 303);
   const me = await requireStudent();
   const id = Number((await ctx.params).id);
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? request.nextUrl.origin;

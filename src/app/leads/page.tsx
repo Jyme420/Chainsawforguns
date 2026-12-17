@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { money } from "@/lib/products";
-import { JOB_TYPES, US_STATES, area, closeEndedLeads, hasArea, photoUrls, requireStudent, timeLeft } from "@/lib/portal";
+import { LEADS_ENABLED, JOB_TYPES, US_STATES, area, closeEndedLeads, hasArea, photoUrls, requireStudent, timeLeft } from "@/lib/portal";
 import { feePercent } from "@/lib/leadpay";
 import { saveArea } from "@/app/portal/actions";
 import { PortalNav } from "@/app/portal/PortalNav";
+import { LeadsPreview } from "./Preview";
 
 export const metadata = { title: "Lead board · Trees Into Cashflow" };
 
@@ -29,6 +30,7 @@ function AreaForm({ me }: { me: { city: string | null; state: string | null; cou
 
 export default async function Leads({ searchParams }: PageProps<"/leads">) {
   const me = await requireStudent();
+  if (!LEADS_ENABLED) return <LeadsPreview />;
   const sp = await searchParams;
   await closeEndedLeads().catch(() => {});
   const db = createAdminClient();

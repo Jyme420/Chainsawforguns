@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { LEADS_ENABLED } from "@/lib/portal";
 import { area, hasArea, requireStudent } from "@/lib/portal";
 import { PortalNav } from "@/app/portal/PortalNav";
 import { NewLeadForm } from "./NewLeadForm";
@@ -6,6 +7,7 @@ import { NewLeadForm } from "./NewLeadForm";
 export const metadata = { title: "Post a lead · Trees Into Cashflow" };
 
 export default async function NewLead() {
+  if (!LEADS_ENABLED) redirect("/leads");
   const me = await requireStudent();
   if (!hasArea(me)) redirect("/leads");
   return (

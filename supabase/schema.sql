@@ -332,3 +332,13 @@ where not exists (select 1 from public.lessons);
 
 -- Game sign-up (after the free game) asks for last name too.
 alter table public.leads add column if not exists last_name text;
+
+-- Community likes (heart button).
+create table if not exists public.community_likes (
+  post_id bigint not null references public.community_posts(id) on delete cascade,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (post_id, user_id)
+);
+alter table public.community_likes enable row level security;
+grant select, insert, update, delete on public.community_likes to service_role;

@@ -36,7 +36,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
     <main className="page">
       <PortalNav on="courses" />
       {sp.pay === "unavailable" && <p className="err">Online payment is being set up. Check back soon.</p>}
-      {sp.portal === "locked" && <p className="err">The lead board and community are for enrolled students. Get the course or the guide to join.</p>}
+      {sp.portal === "locked" && <p className="err">The community is for enrolled students. Get the course or the guide to join.</p>}
       <div className="row" style={{ justifyContent: "flex-end", marginBottom: 10 }}>
         {me.role === "admin" && <Link className="btn small" href="/admin">Admin</Link>}
         <form action="/auth/signout" method="post"><button className="btn ghost small">Log out</button></form>

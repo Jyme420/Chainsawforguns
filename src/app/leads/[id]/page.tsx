@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+import { LEADS_ENABLED } from "@/lib/portal";
 import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { money } from "@/lib/products";
@@ -17,6 +19,7 @@ const BID_MSG: Record<string, [string, string]> = {
 };
 
 export default async function LeadPage({ params, searchParams }: PageProps<"/leads/[id]">) {
+  if (!LEADS_ENABLED) redirect("/leads");
   const me = await requireStudent();
   const id = Number((await params).id);
   const sp = await searchParams;

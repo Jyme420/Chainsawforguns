@@ -22,7 +22,7 @@ export default async function Apply({ searchParams }: PageProps<"/apply">) {
       <ol className="steps">
         <li><b>Apply</b> in about 2 minutes. It&apos;s free and there&apos;s no obligation.</li>
         <li><b>Get approved.</b> Every application is read by hand.</li>
-        <li><b>Enroll</b> and start climbing: 9 modules, 38 lessons, the student lead board and the crew community.</li>
+        <li><b>Enroll</b> and start climbing: 9 modules, 38 lessons, the crew community, and the student lead board when it opens (coming soon).</li>
       </ol>
       {saleOn && <p className="xmas-note">🎄 <b>Apply by Dec 25 to lock in the {money(SALE.priceCents)} Christmas price</b> (regular {money(PRODUCTS.course.priceCents)}), even if you&apos;re approved after Christmas.</p>}
     </section>
@@ -47,7 +47,7 @@ export default async function Apply({ searchParams }: PageProps<"/apply">) {
         {app.status === "approved" ? (<>
           <p className="eyebrow-sm">You&apos;re approved</p>
           <h1>Welcome to the crew 🤠</h1>
-          <p className="lead">Your application was approved. Enroll now to unlock all 9 modules, the lead board and the community.</p>
+          <p className="lead">Your application was approved. Enroll now to unlock all 9 modules and the crew community.</p>
           <a className="btn xl" href="/buy/course">Enroll for {money(price)}</a>
           {price < PRODUCTS.course.priceCents && <p className="muted" style={{ marginTop: 10 }}>Your Christmas price is locked in (regular {money(PRODUCTS.course.priceCents)}).</p>}
         </>) : (<>

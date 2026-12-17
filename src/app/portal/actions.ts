@@ -1,4 +1,5 @@
 "use server";
+import { LEADS_ENABLED } from "@/lib/portal";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -35,6 +36,7 @@ export async function saveArea(fd: FormData) {
 const DURATIONS: Record<string, number> = { "24": 24, "48": 48, "72": 72, "168": 168 };
 
 export async function createLead(input: { title: string; description: string; jobType: string; address: string; city: string; zip: string; contact: string; minBid: number; hours: string; photos: string[] }) {
+  if (!LEADS_ENABLED) throw new Error("The lead board is coming soon.");
   const me = await requireStudent();
   if (!me.state || !me.country) throw new Error("Set your area first");
   const photos = (input.photos ?? []).filter((p) => typeof p === "string" && p.startsWith(`${me.id}/`)).slice(0, 8);
@@ -56,6 +58,7 @@ export async function createLead(input: { title: string; description: string; jo
 }
 
 export async function placeBid(fd: FormData) {
+  if (!LEADS_ENABLED) throw new Error("The lead board is coming soon.");
   const me = await requireStudent();
   const id = Number(fd.get("lead_id"));
   const dollars = Math.round(Number(fd.get("amount")));
@@ -75,6 +78,7 @@ export async function placeBid(fd: FormData) {
 }
 
 export async function cancelLead(fd: FormData) {
+  if (!LEADS_ENABLED) throw new Error("The lead board is coming soon.");
   const me = await requireStudent();
   const id = Number(fd.get("lead_id"));
   const db = createAdminClient();
@@ -90,7 +94,7 @@ export async function cancelLead(fd: FormData) {
 
 export async function createPost(input: { body: string; photo?: string | null }) {
   const me = await requireStudent();
-  const body = String(input.body ?? "").trim().slice(0, 3000);
+  const body = String(input.body ?? "").trim().slice(0, 500);
   if (!body) throw new Error("Write something first");
   const photo = input.photo && input.photo.startsWith(`${me.id}/`) ? input.photo : null;
   const db = createAdminClient();
@@ -110,6 +114,18 @@ export async function addComment(fd: FormData) {
   revalidatePath("/community");
 }
 
+/** Like or unlike a community post (Twitter-style heart). */
+export async function toggleLike(fd: FormData) {
+  const me = await requireStudent();
+  const postId = Number(fd.get("post_id"));
+  if (!Number.isInteger(postId)) return;
+  const db = createAdminClient();
+  const { data } = await db.from("community_likes").select("post_id").eq("post_id", postId).eq("user_id", me.id).maybeSingle();
+  if (data) await db.from("community_likes").delete().eq("post_id", postId).eq("user_id", me.id);
+  else await db.from("community_likes").insert({ post_id: postId, user_id: me.id });
+  revalidatePath("/community");
+}
+
 export async function deletePost(fd: FormData) {
   const me = await requireStudent();
   const id = Number(fd.get("id"));
@@ -123,6 +139,7 @@ export async function deletePost(fd: FormData) {
 
 /** If the winner hasn't paid in time, the seller (or admin) passes the lead to the next highest bidder. */
 export async function passToNextBidder(fd: FormData) {
+  if (!LEADS_ENABLED) throw new Error("The lead board is coming soon.");
   const me = await requireStudent();
   const id = Number(fd.get("lead_id"));
   const db = createAdminClient();

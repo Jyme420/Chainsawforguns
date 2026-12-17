@@ -5,6 +5,9 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { playerName } from "@/lib/game";
 import { PAY_HOURS } from "@/lib/leadpay";
 
+/** Lead board is a "coming soon" preview for now (Jyme, 2026-12-17). Set to true to switch posting and bidding on. */
+export const LEADS_ENABLED = false;
+
 // Student portal helpers: who counts as a student, where they are, and how lead auctions close.
 
 export type Student = Profile & { display_name: string | null; avatar_url: string | null; city: string | null; state: string | null; country: string | null; zip: string | null };
