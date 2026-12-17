@@ -3,6 +3,7 @@ import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { PRODUCTS, money, type ProductId } from "@/lib/products";
 import { grantAccess, revokeAccess, setRole, setSupportHandled, reviewApplication } from "./actions";
+import { deletePost } from "../portal/actions";
 import { LiveVisitors } from "./LiveVisitors";
 import { LessonForm, type LessonRow } from "./LessonForm";
 
@@ -31,7 +32,7 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
   const me = await requireAdmin();
   const q = String((await searchParams).q ?? "").toLowerCase().trim();
   const db = createAdminClient();
-  const [{ data: people }, { data: buys }, { data: lessons }, { data: hatRows }, { data: helpRows }, { data: leadRows, count: leadCount }, { data: appRows }] = await Promise.all([
+  const [{ data: people }, { data: buys }, { data: lessons }, { data: hatRows }, { data: helpRows }, { data: leadRows, count: leadCount }, { data: appRows }, { data: postRows, count: postCount }, { count: replyCount }] = await Promise.all([
     db.from("profiles").select("id,email,full_name,role,created_at,agreed_disclaimer_at").order("created_at", { ascending: false }),
     db.from("purchases").select("user_id,product_id,amount_cents,source,revoked_at,created_at"),
     db.from("lessons").select("id,product_id,module,position,title,video_path").order("product_id").order("position").order("id"),
@@ -39,7 +40,10 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
     db.from("support_messages").select("id,name,email,topic,message,page,handled,created_at").order("created_at", { ascending: false }).limit(300),
     db.from("leads").select("*", { count: "exact" }).order("created_at", { ascending: false }).limit(200),
     db.from("course_applications").select("user_id,status,goal,experience,commitment,city,state,phone,why,created_at").order("created_at", { ascending: false }).limit(300),
+    db.from("community_posts").select("id,author_id,body,created_at", { count: "exact" }).order("created_at", { ascending: false }).limit(5),
+    db.from("community_comments").select("id", { count: "exact", head: true }),
   ]);
+  const posts = (postRows ?? []) as { id: number; author_id: string; body: string; created_at: string }[];
   const apps = (appRows ?? []) as App[];
   const pendingApps = apps.filter((a) => a.status === "pending");
   const leads = (leadRows ?? []) as Lead[];
@@ -106,6 +110,32 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
           })}</tbody>
         </table></div>
       ) : <p className="muted">No applications yet.</p>}
+
+      <div className="row" style={{ justifyContent: "space-between", marginTop: 40 }}>
+        <h2 style={{ margin: 0 }}>Community (The Crew)</h2>
+        <Link className="btn small" href="/community">Open community</Link>
+      </div>
+      <div className="stats">
+        <div className="stat"><b>{postCount ?? 0}</b>posts</div>
+        <div className="stat"><b>{replyCount ?? 0}</b>replies</div>
+      </div>
+      {posts.length ? (
+        <div className="scroll"><table>
+          <thead><tr><th>From</th><th>Post</th><th>When</th><th></th></tr></thead>
+          <tbody>{posts.map((p) => {
+            const who = all.find((x) => x.id === p.author_id);
+            return (
+              <tr key={p.id}>
+                <td>{who?.full_name || who?.email || "Student"}</td>
+                <td style={{ whiteSpace: "pre-wrap", minWidth: 240 }}>{p.body.length > 180 ? p.body.slice(0, 180) + "…" : p.body}</td>
+                <td style={{ whiteSpace: "nowrap" }}>{day(p.created_at)}</td>
+                <td><form action={deletePost}><input type="hidden" name="id" value={p.id} />
+                  <button className="btn ghost small">Delete</button></form></td>
+              </tr>
+            );
+          })}</tbody>
+        </table></div>
+      ) : <p className="muted">No posts yet. Students' posts show up here (newest 5). You can delete any post here or on the community page.</p>}
 
       <h2 style={{ marginTop: 40 }}>Support messages{openHelp.length ? ` (${openHelp.length} new)` : ""}</h2>
       {help.length ? (

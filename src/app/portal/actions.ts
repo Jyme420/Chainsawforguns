@@ -135,6 +135,7 @@ export async function deletePost(fd: FormData) {
   if (!data || (data.author_id !== me.id && me.role !== "admin")) return;
   await db.from(kind).delete().eq("id", id);
   revalidatePath("/community");
+  revalidatePath("/admin");
 }
 
 /** If the winner hasn't paid in time, the seller (or admin) passes the lead to the next highest bidder. */
