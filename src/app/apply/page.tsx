@@ -30,9 +30,9 @@ export default async function Apply({ searchParams }: PageProps<"/apply">) {
 
   if (!me) {
     return (
-      <main className="page narrow">
+      <main className="page apply-wide">
         <Pitch />
-        <div className="panel">
+        <div className="panel apply-side">
           <h2>Step 1: create your free account</h2>
           <p className="muted">Your application is saved to your account, so we can let you know when you&apos;re approved.</p>
           <div className="row"><Link className="btn" href="/signup?next=/apply">Create account and apply</Link><Link className="btn ghost" href="/login?next=/apply">I have an account</Link></div>
@@ -43,7 +43,7 @@ export default async function Apply({ searchParams }: PageProps<"/apply">) {
 
   if (app && app.status !== "declined") {
     return (
-      <main className="page narrow">
+      <main className="page apply-done">
         {app.status === "approved" ? (<>
           <p className="eyebrow-sm">You&apos;re approved</p>
           <h1>Welcome to the crew 🤠</h1>
@@ -63,8 +63,9 @@ export default async function Apply({ searchParams }: PageProps<"/apply">) {
   }
 
   return (
-    <main className="page narrow">
+    <main className="page apply-wide">
       <Pitch />
+      <div className="apply-side">
       {app?.status === "declined" && <p className="err">Your last application wasn&apos;t approved. You&apos;re welcome to tell us more and apply again.</p>}
       {sp.error === "why" && <p className="err">Tell us a little more about why you want in (at least a sentence).</p>}
       <form action={submitApplication} className="panel apply-form">
@@ -90,6 +91,7 @@ export default async function Apply({ searchParams }: PageProps<"/apply">) {
         <button className="btn xl" style={{ marginTop: 18, width: "100%" }}>Send my application</button>
         <p className="muted small" style={{ marginTop: 10 }}>Applying is free. You only pay if you&apos;re approved and choose to enroll.</p>
       </form>
+      </div>
     </main>
   );
 }

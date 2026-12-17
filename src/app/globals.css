@@ -172,3 +172,12 @@ span.c-av{width:40px;height:40px}
 .live-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2ecc71;margin-right:8px;vertical-align:middle;box-shadow:0 0 0 4px rgba(46,204,113,.25);animation:livep 1.6s infinite}
 @keyframes livep{50%{box-shadow:0 0 0 8px rgba(46,204,113,0)}}
 .live-lists{display:grid;grid-template-columns:1fr 1fr;gap:16px}.live-lists ul{list-style:none;padding:0;margin:6px 0}.live-lists li{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)}
+
+/* Apply page: pitch on the left, form on the right on computers; stacked on phones. */
+.apply-wide{max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.apply-wide .apply-pitch{position:sticky;top:24px}
+.apply-wide .apply-pitch h1{font-size:clamp(40px,5vw,68px);line-height:1.02}
+.apply-side{min-width:0}
+.apply-side.panel,.apply-side .panel{margin-top:0}
+.apply-done{max-width:720px}
+@media(max-width:860px){.apply-wide{grid-template-columns:1fr;max-width:560px}.apply-wide .apply-pitch{position:static}}
