@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MarkComplete } from "./MarkComplete";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -48,6 +49,7 @@ export default async function Lesson({ params }: PageProps<"/learn/[lessonId]">)
         // Escaped by renderMarkdown, so this is safe to insert.
         <article className="lesson" dangerouslySetInnerHTML={{ __html: renderMarkdown(lesson.body, { figPrefix: code }) }} />
       )}
+      <MarkComplete id={lesson.id} next={next ? { id: next.id, title: next.title } : null} />
       <nav className="lesson-nav">
         {prev ? <Link className="btn ghost" href={`/learn/${prev.id}`}>← {prev.title}</Link> : <span />}
         {next ? <Link className="btn" href={`/learn/${next.id}`}>Next: {next.title} →</Link> : <Link className="btn" href="/dashboard">Back to my courses</Link>}

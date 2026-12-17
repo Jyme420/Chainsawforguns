@@ -67,6 +67,11 @@ export default async function Leads({ searchParams }: PageProps<"/leads">) {
 
   const Card = ({ l }: { l: L }) => (
     <Link className="lead-card" href={`/leads/${l.id}`}>
+      <span className="lead-badges">
+        {l.status === "open" && new Date(l.ends_at).getTime() - Date.now() < 6 * 36e5 && <span className="lb-hot">🔥 Ending soon</span>}
+        {l.status === "open" && (count.get(l.id) ?? 0) >= 2 && <span className="lb-war">⚡ Bidding war</span>}
+        {l.status === "open" && Date.now() - new Date(l.created_at).getTime() < 12 * 36e5 && <span className="lb-new">✨ New</span>}
+      </span>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {urls[cover.get(l.id) ?? ""] ? <img src={urls[cover.get(l.id)!]} alt="" /> : <span className="lead-noimg" aria-hidden="true">🌲</span>}
       <span className="lead-body">
@@ -83,10 +88,11 @@ export default async function Leads({ searchParams }: PageProps<"/leads">) {
   return (
     <main className="page">
       <PortalNav on="leads" />
-      <div className="row" style={{ justifyContent: "space-between" }}>
-        <h1>Lead board</h1>
-        <Link className="btn" href="/leads/new">+ Post a lead</Link>
-      </div>
+      <section className="portal-hero ph-leads">
+        <div><p className="hero-hi">Driving for dollars</p><h1>Lead board 🪓</h1>
+          <p>Spot a tree that needs work, snap a photo, and sell the lead to a local climber. Or win jobs near you.</p></div>
+        <div className="ph-side"><b>{openLeads.length}</b><span>open lead{openLeads.length === 1 ? "" : "s"} in {me.state}</span><Link className="btn" href="/leads/new">+ Post a lead</Link></div>
+      </section>
       <p className="muted">Showing leads in <b>{area(me)}</b>. Only students in the same state can bid. When bidding ends, the highest bidder pays through the site, and the full address and contact unlock for them. The seller gets the winning bid minus a {feePercent()}% site fee.</p>
       {sp.payouts === "1" && <p className="ok">Payout setup saved. Money from leads you sell goes to your Stripe account.</p>}
       {sp.payouts === "unavailable" && <p className="err">Payouts aren&apos;t switched on yet. Check back soon.</p>}

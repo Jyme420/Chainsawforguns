@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CourseMap, Hero } from "./CourseMap";
 import { leaderboard, myStanding, playerName } from "@/lib/game";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { GameProfile } from "./GameProfile";
@@ -36,30 +37,22 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
       <PortalNav on="courses" />
       {sp.pay === "unavailable" && <p className="err">Online payment is being set up. Check back soon.</p>}
       {sp.portal === "locked" && <p className="err">The lead board and community are for enrolled students. Get the course or the guide to join.</p>}
-      <div className="row" style={{ justifyContent: "space-between" }}>
-        <h1>Hey {me.full_name?.split(" ")[0] || "climber"}</h1>
-        <div className="row">
-          {me.role === "admin" && <Link className="btn" href="/admin">Admin</Link>}
-          <form action="/auth/signout" method="post"><button className="btn ghost small">Log out</button></form>
-        </div>
+      <div className="row" style={{ justifyContent: "flex-end", marginBottom: 10 }}>
+        {me.role === "admin" && <Link className="btn small" href="/admin">Admin</Link>}
+        <form action="/auth/signout" method="post"><button className="btn ghost small">Log out</button></form>
       </div>
+      <Hero name={me.full_name?.split(" ")[0] || "climber"} isAdmin={me.role === "admin"} best={standing.best} gameRank={standing.rank}
+        lessonIds={((lessons ?? []) as Lesson[]).filter((l) => owned.has(l.product_id)).map((l) => l.id)} />
       {paid && !owned.has(paid) && <p className="ok">Payment received. Your access unlocks in a few seconds. Refresh this page if you don&apos;t see it yet.</p>}
-      <div className="grid">
+      <div className="grid dash-grid">
         {(Object.keys(PRODUCTS) as ProductId[]).map((pid) => {
           const p = PRODUCTS[pid];
           const list = ((lessons ?? []) as Lesson[]).filter((l) => l.product_id === pid);
           return (
-            <section key={pid} className="panel">
+            <section key={pid} className={`panel prod-panel${owned.has(pid) ? " owned" : " locked"}`}>
               <h2>{p.name}</h2>
               {owned.has(pid) ? (
-                list.length ? (
-                  <div className="mods">{list.map((l, i) => (
-                    <div key={l.id}>
-                      {(i === 0 || list[i - 1].module !== l.module) && <p className="eyebrow-sm">{l.module}</p>}
-                      <Link className="lesson-link" href={`/learn/${l.id}`}>{l.title}</Link>
-                    </div>
-                  ))}</div>
-                ) : <p className="muted">Lessons are on the way.</p>
+                list.length ? <CourseMap lessons={list} kind={pid} /> : <p className="muted">Lessons are on the way.</p>
               ) : (
                 <>
                   <p className="muted">{p.blurb}</p>

@@ -38,8 +38,11 @@ export default async function Community() {
   return (
     <main className="page" style={{ maxWidth: 760 }}>
       <PortalNav on="community" />
-      <h1>Community</h1>
-      <p className="muted">Ask questions, share your climbs and wins, and help each other out. Keep it respectful. No selling leads here: use the lead board for that.</p>
+      <section className="portal-hero ph-comm">
+        <div><p className="hero-hi">The crew</p><h1>Community 💬</h1>
+          <p>Ask questions, share your climbs and wins, and help each other out. Keep it respectful. No selling leads here: use the lead board for that.</p></div>
+        <div className="ph-side"><b>{list.length}</b><span>post{list.length === 1 ? "" : "s"}</span></div>
+      </section>
       <PostForm />
       <div className="c-feed">
         {list.length ? list.map((p) => {
