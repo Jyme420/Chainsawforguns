@@ -25,14 +25,16 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/buy/[product
 
   if (!process.env.STRIPE_SECRET_KEY) return NextResponse.redirect(new URL("/dashboard?pay=unavailable", site));
   const p = PRODUCTS[product];
-  const amount = product === "course" ? coursePriceFor(app) : priceFor(product);
-  const onSale = amount < p.priceCents;
+  // Admin-only $1 test purchase (/buy/guide?test=1) to prove live payments + the webhook work end to end.
+  const test = profile.role === "admin" && request.nextUrl.searchParams.get("test") === "1";
+  const amount = test ? 100 : product === "course" ? coursePriceFor(app) : priceFor(product);
+  const onSale = !test && amount < p.priceCents;
   const session = await stripe().checkout.sessions.create({
     mode: "payment",
     customer_email: profile.email,
     client_reference_id: profile.id,
     metadata: { user_id: profile.id, product_id: product },
-    line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: amount, product_data: { name: onSale ? `${p.name} (${SALE.label})` : p.name, description: p.blurb } } }],
+    line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: amount, product_data: { name: test ? `${p.name} (TEST $1, admin only)` : onSale ? `${p.name} (${SALE.label})` : p.name, description: p.blurb } } }],
     success_url: `${site}/dashboard?paid=${product}`,
     cancel_url: `${site}/`,
   });
