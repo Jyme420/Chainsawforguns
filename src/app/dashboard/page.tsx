@@ -7,7 +7,7 @@ import { PortalNav } from "@/app/portal/PortalNav";
 import { coursePriceFor, getApplication, needsApproval } from "@/lib/apply";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { PRODUCTS, SALE, isProductId, money, priceFor, saleActive, type ProductId } from "@/lib/products";
+import { PRODUCTS, isProductId, money, type ProductId } from "@/lib/products";
 
 export const metadata = { title: "My courses · Trees Into Cashflow" };
 
@@ -58,10 +58,10 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
                   <p className="muted">{p.blurb}</p>
                   {pid === "course" && needsApproval(pid, me.role, app) ? (
                     app?.status === "pending" ? <p className="ok">Application received. The Enroll button shows up here once you&apos;re approved.</p>
-                    : <><p className="muted">The course is by application only.{saleActive(pid) ? " Apply by Dec 25 to lock in the Christmas price." : ""}</p><Link className="btn" href="/apply">Apply to join</Link></>
+                    : <><p className="muted">The course is by application only.</p><Link className="btn" href="/apply">Apply to join</Link></>
                   ) : (<>
-                    {(pid === "course" ? coursePriceFor(app) : priceFor(pid)) < p.priceCents && <p className="muted"><b>{SALE.label}:</b> <s>{money(p.priceCents)}</s> {money(pid === "course" ? coursePriceFor(app) : priceFor(pid))}{app && !saleActive(pid) ? " (locked in)" : " through Dec 25"}.</p>}
-                    <a className="btn" href={`/buy/${pid}`}>{pid === "course" && app?.status === "approved" ? "You're approved! Enroll for" : "Get it for"} {money(pid === "course" ? coursePriceFor(app) : priceFor(pid))}</a>
+                    {pid === "course" && coursePriceFor(app) < p.priceCents && <p className="muted"><b>Christmas price locked in:</b> <s>{money(p.priceCents)}</s> {money(coursePriceFor(app))}.</p>}
+                    <a className="btn" href={`/buy/${pid}`}>{pid === "course" && app?.status === "approved" ? "You're approved! Enroll for" : "Get it for"} {money(pid === "course" ? coursePriceFor(app) : p.priceCents)}</a>
                   </>)}
                 </>
               )}

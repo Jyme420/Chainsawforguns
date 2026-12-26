@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getProfile } from "@/lib/auth";
-import { PRODUCTS, SALE, isProductId, priceFor } from "@/lib/products";
+import { PRODUCTS, isProductId } from "@/lib/products";
 import { stripe } from "@/lib/stripe";
 import { coursePriceFor, getApplication, needsApproval } from "@/lib/apply";
 import { createClient } from "@/lib/supabase/server";
@@ -27,14 +27,14 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/buy/[product
   const p = PRODUCTS[product];
   // Admin-only $1 test purchase (/buy/guide?test=1) to prove live payments + the webhook work end to end.
   const test = profile.role === "admin" && request.nextUrl.searchParams.get("test") === "1";
-  const amount = test ? 100 : product === "course" ? coursePriceFor(app) : priceFor(product);
+  const amount = test ? 100 : product === "course" ? coursePriceFor(app) : PRODUCTS[product].priceCents;
   const onSale = !test && amount < p.priceCents;
   const session = await stripe().checkout.sessions.create({
     mode: "payment",
     customer_email: profile.email,
     client_reference_id: profile.id,
     metadata: { user_id: profile.id, product_id: product },
-    line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: amount, product_data: { name: test ? `${p.name} (TEST $1, admin only)` : onSale ? `${p.name} (${SALE.label})` : p.name, description: p.blurb } } }],
+    line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: amount, product_data: { name: test ? `${p.name} (TEST $1, admin only)` : onSale ? `${p.name} (Christmas price, locked in)` : p.name, description: p.blurb } } }],
     success_url: `${site}/dashboard?paid=${product}`,
     cancel_url: `${site}/`,
   });

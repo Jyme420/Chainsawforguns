@@ -88,8 +88,6 @@ ul.check small{display:block;color:#4b5a52}
 </main>
 <script>
 document.querySelector('.yr').textContent=new Date().getFullYear();
-/* Christmas special, must match SALE in src/lib/products.ts */
-if(Date.now()<Date.parse('2026-12-26T05:00:00Z'))document.getElementById('kbuy').textContent='🎄 Apply by Dec 25 to lock in $597 (reg. $750)';
 const boxes=[...document.querySelectorAll('ul.check input')];
 let saved=[];try{saved=JSON.parse(localStorage.getItem('tic-kit')||'[]')}catch{}
 boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener('change',()=>{try{localStorage.setItem('tic-kit',JSON.stringify(boxes.map(x=>x.checked)))}catch{}})});

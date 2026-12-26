@@ -1,8 +1,10 @@
 import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { PRODUCTS, SALE, type ProductId } from "@/lib/products";
+import { PRODUCTS, type ProductId } from "@/lib/products";
 
-// Everyone applies before they can buy the course. Applying during the Christmas special locks in the sale price.
+// Everyone applies before they can buy the course.
+// The Christmas special is over (ended 2026-12-26). People who applied before it ended were promised $597, so they keep it.
+export const XMAS_LOCK = { priceCents: 59700, appliedBefore: Date.parse("2026-12-26T05:00:00Z") };
 
 export type Application = { status: "pending" | "approved" | "declined"; created_at: string; reviewed_at: string | null };
 
@@ -13,10 +15,10 @@ export async function getApplication(userId: string): Promise<Application | null
   } catch { return null; }
 }
 
-/** Course price for this student: the sale price if the sale is on now, or if they applied while it was on. */
-export function coursePriceFor(app: Application | null, now = Date.now()) {
+/** Course price for this student: $750, or the locked-in $597 if they applied before the Christmas special ended. */
+export function coursePriceFor(app: Application | null) {
   const applied = app ? Date.parse(app.created_at) : NaN;
-  return now < SALE.endsAt || applied < SALE.endsAt ? SALE.priceCents : PRODUCTS.course.priceCents;
+  return applied < XMAS_LOCK.appliedBefore ? XMAS_LOCK.priceCents : PRODUCTS.course.priceCents;
 }
 
 export function needsApproval(pid: ProductId, role: string, app: Application | null) {

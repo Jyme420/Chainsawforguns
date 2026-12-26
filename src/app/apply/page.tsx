@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getProfile } from "@/lib/auth";
 import { getApplication, coursePriceFor } from "@/lib/apply";
-import { PRODUCTS, SALE, money } from "@/lib/products";
+import { PRODUCTS, money } from "@/lib/products";
 import { US_STATES } from "@/lib/portal";
 import { submitApplication } from "./actions";
 
@@ -11,7 +11,6 @@ export default async function Apply({ searchParams }: PageProps<"/apply">) {
   const sp = await searchParams;
   const me = await getProfile();
   const app = me ? await getApplication(me.id) : null;
-  const saleOn = Date.now() < SALE.endsAt;
   const price = coursePriceFor(app);
 
   const Pitch = () => (
@@ -24,7 +23,6 @@ export default async function Apply({ searchParams }: PageProps<"/apply">) {
         <li><b>Get approved.</b> Every application is read by hand.</li>
         <li><b>Enroll</b> and start climbing: 9 modules, 38 lessons, the crew community, and the student lead board when it opens (coming soon).</li>
       </ol>
-      {saleOn && <p className="xmas-note">🎄 <b>Apply by Dec 25 to lock in the {money(SALE.priceCents)} Christmas price</b> (regular {money(PRODUCTS.course.priceCents)}), even if you&apos;re approved after Christmas.</p>}
     </section>
   );
 
@@ -55,7 +53,7 @@ export default async function Apply({ searchParams }: PageProps<"/apply">) {
           <h1>You&apos;re on the list</h1>
           {sp.sent === "1" && <p className="ok">Thanks for applying! Your application is in.</p>}
           <p className="lead">We review every application by hand. Check back on your <Link href="/dashboard">dashboard</Link>: the Enroll button appears there as soon as you&apos;re approved.</p>
-          {price < PRODUCTS.course.priceCents && <p className="xmas-note">🎄 Your {money(SALE.priceCents)} Christmas price is locked in.</p>}
+          {price < PRODUCTS.course.priceCents && <p className="xmas-note">🎄 Your {money(price)} Christmas price is locked in.</p>}
           <p className="muted">While you wait: grab the <a href="/starter-kit.html">free starter gear checklist</a>, or play <a href="/#play">Widowmaker Run</a>.</p>
         </>)}
       </main>
